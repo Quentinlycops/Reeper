@@ -574,9 +574,9 @@
 
   var DEFAULT_ACCOUNTS = [
     { key: "citizen_berger", type: "citizen", username: "mberger", password: REEPER_DEFAULT_PW_HASH, displayName: "M. Berger", firstName: "M.", lastName: "Berger", email: "m.berger@example.ch", phone: "", address: "", initials: "MB", avBg: "#1B2A41", role: "Espace citoyen", status: "active", pendingCommune: null, points: 40 },
-    { key: "agent_rochat", type: "agent", username: "srochat", password: REEPER_DEFAULT_PW_HASH, displayName: "Sandrine Rochat", firstName: "Sandrine", lastName: "Rochat", email: "s.rochat@nyon.ch", phone: "", address: "", initials: "SR", avBg: "#D62839", commune: "Nyon", role: "Service voirie · Administratrice", status: "active", service: "Voirie", notifyByEmail: true },
-    { key: "agent_blanc", type: "agent", username: "ablanc", password: REEPER_DEFAULT_PW_HASH, displayName: "Antoine Blanc", firstName: "Antoine", lastName: "Blanc", email: "a.blanc@rolle.ch", phone: "", address: "", initials: "AB", avBg: "#3F8F63", commune: "Rolle", role: "Agent commune · Administrateur", status: "active", service: "Voirie", notifyByEmail: true },
-    { key: "agent_martin", type: "agent", username: "smartin", password: REEPER_DEFAULT_PW_HASH, displayName: "Steve Martin", firstName: "Steve", lastName: "Martin", email: "s.martin@nyon.ch", phone: "", address: "", initials: "SM", avBg: "#5A6B7E", commune: "Nyon", role: "Agent d'entretien", status: "active", service: "Voirie", notifyByEmail: false },
+    { key: "admin_aubonne", type: "agent", username: "test.admin.aubonne", password: REEPER_DEFAULT_PW_HASH, displayName: "Administrateur - Aubonne", firstName: "Administrateur", lastName: "Aubonne", email: "test.admin.aubonne@test-reeper.ch", phone: "", address: "", initials: "AD", avBg: "#A96A16", commune: "Aubonne", role: "Agent commune · Administrateur", status: "active", service: "Voirie", notifyByEmail: true },
+    { key: "chef_aubonne", type: "agent", username: "test.chef.aubonne", password: REEPER_DEFAULT_PW_HASH, displayName: "Chef de service - Aubonne", firstName: "Chef de service", lastName: "Aubonne", email: "test.chef.aubonne@test-reeper.ch", phone: "", address: "", initials: "CS", avBg: "#31506F", commune: "Aubonne", role: "Chef de service", status: "active", service: "Voirie", notifyByEmail: true },
+    { key: "agent_aubonne", type: "agent", username: "test.agent.aubonne", password: REEPER_DEFAULT_PW_HASH, displayName: "Agent - Aubonne", firstName: "Agent", lastName: "Aubonne", email: "test.agent.aubonne@test-reeper.ch", phone: "", address: "", initials: "AG", avBg: "#5A6B7E", commune: "Aubonne", role: "Agent", status: "active", service: "Voirie", notifyByEmail: true },
     { key: "gerant_lycops", type: "gerant", username: "qlycops", password: REEPER_DEFAULT_PW_HASH, displayName: "Quentin Lycops", firstName: "Quentin", lastName: "Lycops", email: "q.lycops@reeper.ch", phone: "", address: "", initials: "QL", avBg: "#1B2A41", role: "Gérant", status: "active", primary: true }
   ];
 
@@ -909,7 +909,7 @@
       service: o.service, status: o.status, commune: o.commune, place: o.place, address: o.place + ", " + o.commune,
       lat: o.lat, lon: o.lon, desc: o.desc,
       photoUrl: o.photoUrl || null, photos: o.photoUrl ? [o.photoUrl] : [], closePhotoUrl: null, closeNote: "",
-      agentsIn: o.status === "Traité" ? ["Sandrine Rochat"] : [],
+      agentsIn: o.status === "Traité" ? ["Agent - Aubonne"] : [],
       reporterAccount: "citizen_berger", createdAt: createdAt, closedAt: closedAt,
       deleted: false, deletedAt: null, timeline: timeline
     };

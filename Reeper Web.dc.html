@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#1B2A41">
+<meta name="theme-color" content="#F5F7FA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -21,10 +21,8 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#E7ECF0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1B2A41}
-a{color:#1B2A41}a:hover{color:#D62839}
-button{font-family:inherit;cursor:pointer}
-input,textarea,select{font-family:inherit}
+body{margin:0}
+a{color:var(--ink)}a:hover{color:var(--accent)}
 .rp-page{padding:0;max-width:1600px;margin:0 auto}
 .rp-shell{width:100%}
 .rp-header{padding:0 34px;gap:26px;height:70px;position:sticky;top:0;z-index:20}
@@ -49,10 +47,11 @@ input,textarea,select{font-family:inherit}
   .rp-mobile-nav{display:flex;position:sticky;bottom:0;z-index:20}
   .rp-hero{grid-template-columns:minmax(0,1fr)}
   .rp-hero-intro{padding:26px 18px 26px !important}
-  .rp-hero-title{font-size:25px !important;margin-top:8px !important;letter-spacing:-.6px !important}
+  .rp-hero-title{font-size:32px !important;margin-top:16px !important;letter-spacing:-.035em !important}
+  .rp-steps3{grid-template-columns:minmax(0,1fr) !important}
   .rp-hero-sub{font-size:14px !important;margin-top:10px !important}
   .rp-cta-row{flex-direction:column !important;align-items:stretch !important;gap:0 !important;margin-top:20px !important}
-  .rp-cta-btn{width:100% !important;justify-content:center !important;padding:16px 20px !important;font-size:16px !important;border-radius:13px !important}
+  .rp-cta-btn{width:100% !important;justify-content:center !important;padding:17px 20px !important;font-size:16px !important}
   .rp-tagline{display:none !important}
   .rp-hero-note{font-size:11.5px !important;margin-top:12px !important;text-align:center}
   .rp-steps3{margin-top:26px !important;padding-top:18px !important;gap:12px !important}
@@ -79,44 +78,44 @@ input,textarea,select{font-family:inherit}
 
     <div class="rp-shell" style="background:#fff;display:flex;flex-direction:column">
 
-      <div class="rp-header" style="flex:none;background:#fff;border-bottom:1px solid rgba(27,42,65,.1);display:flex;align-items:center">
+      <div class="rp-header" style="flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center">
         <button onClick="{{ goHome }}" style="border:none;background:none;padding:6px 2px;display:flex;align-items:flex-end;gap:8px" style-hover="opacity:.72">
           <span style="display:flex;align-items:flex-end;gap:3px">
-            <span style="font-family:Georgia,Cambria,serif;font-size:25px;font-weight:700;line-height:1;color:#1B2A41">R</span>
-            <span style="width:7px;height:7px;border-radius:50%;background:#D62839;margin-bottom:3px"></span>
+            <span style="font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.04em">R</span>
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);margin-bottom:3px"></span>
           </span>
-          <span class="rp-wordmark-text" style="font-family:Georgia,Cambria,serif;font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1;color:#1B2A41">Reeper</span>
+          <span class="rp-wordmark-text" style="font-family:var(--font-display);font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)">Reeper</span>
         </button>
         <div class="rp-nav">
           <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
-            <button onClick="{{ n.onClick }}" style="border:none;background:none;font-size:13.5px;font-weight:{{ n.weight }};color:{{ n.fg }};border-bottom:2px solid {{ n.under }};border-radius:0">{{ n.label }}</button>
+            <button onClick="{{ n.onClick }}" style="border:none;background:{{ n.bg }};font-size:13.5px;font-weight:{{ n.weight }};color:{{ n.fg }};border-radius:var(--r-pill)">{{ n.label }}</button>
           </sc-for>
         </div>
         <div style="flex:1"></div>
 
         <sc-if value="{{ notLoggedIn }}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{ authClick }}" style="border:1px solid #1B2A41;background:#1B2A41;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600">Se connecter</button>
+          <button onClick="{{ authClick }}" style="border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:var(--r-md);padding:10px 16px;font-size:13px;font-weight:600">Se connecter</button>
         </sc-if>
 
         <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ toggleProfile }}" style="border:1px solid {{ profileBorder }};background:#fff;border-radius:999px;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:10px;color:#1B2A41">
+          <button onClick="{{ toggleProfile }}" style="border:1px solid {{ profileBorder }};background:#fff;border-radius:var(--r-xl);padding:5px 12px 5px 6px;display:flex;align-items:center;gap:10px;color:var(--ink)">
             <span style="width:32px;height:32px;border-radius:50%;background:{{ meAvBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ meInitials }}</span>
             <span style="font-size:13px;font-weight:600">{{ meFirstName }}</span>
-            <span style="font-size:13px;color:#5A6B7E">▾</span>
+            <span style="font-size:13px;color:var(--ink-3)">▾</span>
           </button>
           <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute;top:64px;right:28px;width:250px;background:#fff;border:1px solid rgba(27,42,65,.14);border-radius:12px;box-shadow:0 16px 38px rgba(27,42,65,.2);overflow:hidden;z-index:20">
-              <div style="padding:15px 17px;border-bottom:1px solid rgba(27,42,65,.08)">
-                <div style="font-size:14.5px;font-weight:600;color:#1B2A41">{{ meName }}</div>
-                <div style="font-size:12.5px;color:#8A98A8;margin-top:2px">{{ meRole }}</div>
-                <button onClick="{{ goRewards }}" style="margin-top:10px;display:flex;align-items:center;gap:6px;border:none;background:#FDF6E9;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#A96A16">
+            <div style="position:absolute;top:64px;right:28px;width:250px;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);overflow:hidden;z-index:20">
+              <div style="padding:15px 17px;border-bottom:1px solid var(--line)">
+                <div style="font-size:14.5px;font-weight:600;color:var(--ink)">{{ meName }}</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px">{{ meRole }}</div>
+                <button onClick="{{ goRewards }}" style="margin-top:10px;display:flex;align-items:center;gap:6px;border:none;background:var(--warn-soft);border-radius:var(--r-xl);padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--warn)">
                   <span>⭐</span><span>{{ mePoints }} points</span>
                 </button>
               </div>
               <sc-for list="{{ profileItems }}" as="p" hint-placeholder-count="3">
-                <button onClick="{{ p.onClick }}" style="width:100%;border:none;border-bottom:1px solid rgba(27,42,65,.06);background:#fff;padding:12px 17px;text-align:left;font-size:13.5px;color:#1B2A41" style-hover="background:#FAFBFC">{{ p.label }}</button>
+                <button onClick="{{ p.onClick }}" style="width:100%;border:none;border-bottom:1px solid var(--line);background:#fff;padding:12px 17px;text-align:left;font-size:13.5px;color:var(--ink)" style-hover="background:var(--surface-hover)">{{ p.label }}</button>
               </sc-for>
-              <button onClick="{{ authClick }}" style="width:100%;border:none;background:#FDF2F3;padding:13px 17px;text-align:left;font-size:13.5px;font-weight:600;color:#D62839">Se déconnecter</button>
+              <button onClick="{{ authClick }}" style="width:100%;border:none;background:var(--accent-soft);padding:13px 17px;text-align:left;font-size:13.5px;font-weight:600;color:var(--accent)">Se déconnecter</button>
             </div>
           </sc-if>
         </sc-if>
@@ -126,53 +125,54 @@ input,textarea,select{font-family:inherit}
 
         <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
           <div class="rp-hero">
-            <div class="rp-hero-intro" style="padding:56px 44px 48px">
-              <h1 class="rp-hero-title" style="margin:16px 0 0;font-family:Georgia,Cambria,serif;font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-1.2px;text-wrap:pretty">La commune<br>dans votre navigateur.</h1>
-              <p class="rp-hero-sub" style="margin:18px 0 0;font-size:16px;line-height:1.65;color:#48566B;max-width:46ch;text-wrap:pretty">Un lampadaire éteint, un dépôt sauvage, un nid-de-poule ? Signalez-le en moins d'une minute. Le bon service de votre commune le reçoit directement.</p>
-              <div class="rp-cta-row" style="margin-top:30px;display:flex;align-items:center;gap:16px">
-                <button class="rp-cta-btn" onClick="{{ startReport }}" style="border:none;background:#D62839;color:#fff;border-radius:12px;padding:19px 30px;font-size:17px;font-weight:600;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(214,40,57,.28)">
-                  <span style="font-size:21px;line-height:1">+</span><span>Signaler</span>
+            <div class="rp-hero-intro" style="padding:68px 44px 52px">
+              <span style="display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:var(--r-pill);padding:7px 14px;font-size:12.5px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></span>Signalement citoyen</span>
+              <h1 class="rp-hero-title" style="margin:22px 0 0;font-family:var(--font-display);font-size:56px;line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:pretty">La commune<br>dans votre navigateur.</h1>
+              <p class="rp-hero-sub" style="margin:22px 0 0;font-size:17px;line-height:1.65;color:var(--ink-2);max-width:46ch;text-wrap:pretty">Un lampadaire éteint, un dépôt sauvage, un nid-de-poule ? Signalez-le en moins d'une minute. Le bon service de votre commune le reçoit directement.</p>
+              <div class="rp-cta-row" style="margin-top:34px;display:flex;align-items:center;gap:18px">
+                <button class="rp-cta-btn" onClick="{{ startReport }}" style="border:none;background:var(--accent);color:#fff;border-radius:var(--r-pill);padding:18px 32px;font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:12px">
+                  <span style="font-size:22px;line-height:1;font-weight:500">+</span><span>Signaler</span>
                 </button>
-                <span class="rp-tagline" style="font-family:Georgia,serif;font-style:italic;font-size:15px;color:#5A6B7E">Reep'it</span>
+                <span class="rp-tagline" style="font-size:14.5px;font-weight:700;color:var(--muted)">Reep'it</span>
               </div>
-              <p class="rp-hero-note" style="margin:18px 0 0;font-size:13px;color:#8A98A8">Aucun compte nécessaire pour signaler. Un compte est requis pour suivre vos Reeps.</p>
+              <p class="rp-hero-note" style="margin:20px 0 0;font-size:13px;color:var(--muted)">Aucun compte nécessaire pour signaler. Un compte est requis pour suivre vos Reeps.</p>
 
-              <div class="rp-grid3 rp-steps3" style="margin-top:40px;border-top:1px solid rgba(27,42,65,.1);padding-top:26px;gap:22px">
+              <div class="rp-grid3 rp-steps3" style="margin-top:44px;border-top:1px solid var(--line);padding-top:28px;gap:24px">
                 <sc-for list="{{ steps3 }}" as="s" hint-placeholder-count="3">
                   <div>
-                    <div style="font-family:Georgia,Cambria,serif;font-size:15px;font-weight:700;color:#D62839">{{ s.num }}</div>
-                    <div class="step-title" style="font-size:14.5px;font-weight:600;margin-top:7px">{{ s.title }}</div>
-                    <p class="step-body" style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#5A6B7E;text-wrap:pretty">{{ s.body }}</p>
+                    <div style="width:30px;height:30px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--accent)">{{ s.num }}</div>
+                    <div class="step-title" style="font-size:15px;font-weight:700;margin-top:12px">{{ s.title }}</div>
+                    <p class="step-body" style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink-3);text-wrap:pretty">{{ s.body }}</p>
                   </div>
                 </sc-for>
               </div>
             </div>
 
             <div style="padding:40px 36px 44px;display:flex;flex-direction:column;gap:20px">
-              <div style="background:#13202F;color:#fff;border-radius:16px;padding:24px 26px">
-                <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700">Urgence en cours</div>
-                <p style="margin:10px 0 16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.72);text-wrap:pretty">Reeper n'est pas un service d'urgence. En cas de danger immédiat, appelez directement :</p>
+              <div style="background:var(--accent-soft);border-radius:var(--r-xl);padding:24px 26px">
+                <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800">Urgence en cours</div>
+                <p style="margin:10px 0 16px;font-size:13.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty">Reeper n'est pas un service d'urgence. En cas de danger immédiat, appelez directement :</p>
                 <div class="rp-grid3" style="gap:10px">
                   <sc-for list="{{ emergency }}" as="e" hint-placeholder-count="3">
-                    <a href="{{ e.tel }}" style="text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:13px 12px;display:block">
-                      <span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:700">{{ e.num }}</span>
-                      <span style="display:block;font-size:11.5px;color:rgba(255,255,255,.6);margin-top:3px">{{ e.label }}</span>
+                    <a href="{{ e.tel }}" style="text-decoration:none;color:var(--ink);background:#fff;border-radius:var(--r-lg);padding:14px 14px;display:block;box-shadow:0 1px 2px rgba(20,33,61,.05)">
+                      <span style="display:block;font-family:var(--font-display);font-size:23px;font-weight:800;letter-spacing:-.02em">{{ e.num }}</span>
+                      <span style="display:block;font-size:12px;color:var(--muted);margin-top:3px;font-weight:600">{{ e.label }}</span>
                     </a>
                   </sc-for>
                 </div>
               </div>
 
-              <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;padding:22px 24px">
+              <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 24px">
                 <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">
                   <span class="rp-ic rp-ic-red" style="width:30px;height:30px;font-size:14px">📍</span>
-                  <span style="font-family:Georgia,Cambria,serif;font-size:18px;font-weight:700;flex:1">Signalements reçus</span>
+                  <span style="font-family:var(--font-display);font-size:18px;font-weight:700;flex:1">Signalements reçus</span>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
                   <sc-for list="{{ homeCounts }}" as="c" hint-placeholder-count="3">
-                    <div style="background:#F3F6F8;border-radius:12px;padding:14px 14px 13px">
-                      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8A98A8;font-weight:700">{{ c.label }}</div>
-                      <div style="font-family:Georgia,Cambria,serif;font-size:32px;font-weight:700;line-height:1.1;margin-top:8px;color:#1B2A41">{{ c.value }}</div>
-                      <div style="font-size:11.5px;color:#5A6B7E;margin-top:3px">{{ c.unit }}</div>
+                    <div style="background:var(--surface-2);border-radius:var(--r-lg);padding:14px 14px 13px">
+                      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">{{ c.label }}</div>
+                      <div style="font-family:var(--font-display);font-size:32px;font-weight:700;line-height:1.1;margin-top:8px;color:var(--ink)">{{ c.value }}</div>
+                      <div style="font-size:11.5px;color:var(--ink-3);margin-top:3px">{{ c.unit }}</div>
                     </div>
                   </sc-for>
                 </div>
@@ -183,37 +183,37 @@ input,textarea,select{font-family:inherit}
 
         <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
           <div class="rp-report" style="align-items:start">
-            <div class="rp-wizard-nav" style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:20px 20px 14px">
-              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:14px">Votre signalement</div>
+            <div class="rp-wizard-nav" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 14px">
+              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px">Votre signalement</div>
               <sc-for list="{{ wizSteps }}" as="w" hint-placeholder-count="4">
                 <button onClick="{{ w.onClick }}" style="display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;width:100%;border:none;background:none;text-align:left">
                   <span style="width:26px;height:26px;border-radius:50%;flex:none;background:{{ w.dotBg }};color:{{ w.dotFg }};border:1px solid {{ w.dotBorder }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ w.mark }}</span>
                   <span style="flex:1;min-width:0;padding-top:4px">
                     <span style="display:block;font-size:13.5px;font-weight:{{ w.weight }};color:{{ w.fg }}">{{ w.label }}</span>
-                    <span style="display:block;font-size:11.5px;color:#8A98A8;margin-top:2px">{{ w.value }}</span>
+                    <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px">{{ w.value }}</span>
                   </span>
                 </button>
               </sc-for>
-              <div style="border-top:1px solid rgba(27,42,65,.08);padding-top:13px;font-size:11.5px;line-height:1.55;color:#8A98A8">Signalement anonyme. Votre identité n'est pas transmise à la commune.<br><br>Un signalement Reeper n'est pas un dépôt de plainte. Pour porter plainte, adressez-vous à la police.</div>
+              <div style="border-top:1px solid var(--line);padding-top:13px;font-size:11.5px;line-height:1.55;color:var(--muted)">Signalement anonyme. Votre identité n'est pas transmise à la commune.<br><br>Un signalement Reeper n'est pas un dépôt de plainte. Pour porter plainte, adressez-vous à la police.</div>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:18px">
-              <div id="sec-photo" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:18px 20px">
+              <div id="sec-photo" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
                 <div style="display:flex;align-items:center;gap:12px">
                   <span class="rp-ic rp-ic-red">📷</span>
                   <div style="flex:1;min-width:0">
                     <div style="display:flex;align-items:center;gap:8px">
-                      <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:17.5px;font-weight:700">Photos</h2>
-                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:#D62839;background:#FDF2F3;border-radius:999px;padding:2px 8px">Obligatoire</span>
+                      <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Photos</h2>
+                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-xl);padding:2px 8px">Obligatoire</span>
                     </div>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:#5A6B7E;max-width:62ch;text-wrap:pretty">Une photo suffit, jusqu'à {{ photoMax }} possibles.</p>
+                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Une photo suffit, jusqu'à {{ photoMax }} possibles.</p>
                   </div>
                 </div>
 
                 <sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
                   <div class="photo-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;margin-bottom:10px">
                     <sc-for list="{{ photoThumbs }}" as="p" hint-placeholder-count="2">
-                      <div style="position:relative;height:72px;border-radius:14px;overflow:hidden;border:1px solid rgba(27,42,65,.14)">
+                      <div style="position:relative;height:72px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-strong)">
                         <img src="{{ p.url }}" style="width:100%;height:100%;object-fit:cover;display:block" />
                         <button onClick="{{ p.onRemove }}" title="Retirer" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(27,42,65,.75);color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center">×</button>
                       </div>
@@ -223,90 +223,90 @@ input,textarea,select{font-family:inherit}
 
                 <sc-if value="{{ canAddPhoto }}" hint-placeholder-val="{{ true }}">
                   <div class="photo-actions" style="display:flex;gap:8px;margin-top:14px">
-                    <button onClick="{{ onCameraZoneClick }}" title="Prendre une photo" style="width:44px;height:44px;flex:none;border:none;background:#F3F6F8;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#1B2A41;font-size:18px" style-hover="background:#EAEFF3">📷</button>
-                    <button onClick="{{ onPhotoZoneClick }}" title="Choisir depuis mes fichiers" style="width:44px;height:44px;flex:none;border:none;background:#F3F6F8;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#1B2A41;font-size:21px;font-weight:600;line-height:1" style-hover="background:#EAEFF3">+</button>
+                    <button onClick="{{ onCameraZoneClick }}" title="Prendre une photo" style="width:44px;height:44px;flex:none;border:none;background:var(--surface-2);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:18px" style-hover="background:var(--surface-3)">📷</button>
+                    <button onClick="{{ onPhotoZoneClick }}" title="Choisir depuis mes fichiers" style="width:44px;height:44px;flex:none;border:none;background:var(--surface-2);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:21px;font-weight:600;line-height:1" style-hover="background:var(--surface-3)">+</button>
                   </div>
                 </sc-if>
                 <sc-if value="{{ photoLimitReached }}" hint-placeholder-val="{{ false }}">
-                  <div style="font-size:12px;color:#8A98A8">Maximum {{ photoMax }} photos atteint.</div>
+                  <div style="font-size:12px;color:var(--muted)">Maximum {{ photoMax }} photos atteint.</div>
                 </sc-if>
                 <input type="file" accept="image/*" capture="environment" onChange="{{ onPhotoFile }}" id="web-camera-input" style="display:none">
                 <input type="file" accept="image/png,image/jpeg,image/webp" multiple="{{ true }}" onChange="{{ onPhotoFile }}" id="web-photo-input" style="display:none">
 
                 <sc-if value="{{ hasPhotoStepError }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:8px;font-size:12px;color:#D62839">{{ photoStepError }}</div>
+                  <div style="margin-top:8px;font-size:12px;color:var(--accent)">{{ photoStepError }}</div>
                 </sc-if>
               </div>
 
-              <div id="sec-loc" class="rp-sec" style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;overflow:visible">
+              <div id="sec-loc" class="rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:visible">
                 <div style="padding:18px 20px 12px;display:flex;align-items:center;gap:12px">
                   <span class="rp-ic rp-ic-navy">📍</span>
                   <div style="flex:1;min-width:0">
                     <div style="display:flex;align-items:center;gap:8px">
-                      <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:17.5px;font-weight:700">Adresse</h2>
-                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:#D62839;background:#FDF2F3;border-radius:999px;padding:2px 8px">Obligatoire</span>
+                      <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Adresse</h2>
+                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-xl);padding:2px 8px">Obligatoire</span>
                     </div>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:#5A6B7E;max-width:62ch;text-wrap:pretty">Votre navigateur peut détecter la position, ou vous choisissez la commune, puis la rue.</p>
+                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Votre navigateur peut détecter la position, ou vous choisissez la commune, puis la rue.</p>
                   </div>
                 </div>
-                <div style="height:260px;position:relative;overflow:hidden;border-top:1px solid rgba(27,42,65,.08);border-bottom:1px solid rgba(27,42,65,.08)">
+                <div style="height:260px;position:relative;overflow:hidden;margin:0 20px;border-radius:var(--r-lg);isolation:isolate">
                   <reeper-map data-role="loc-picker" center="{{ mapCenter }}" zoom="{{ mapZoom }}" draggable-marker click-to-place></reeper-map>
                 </div>
                 <div style="padding:16px 20px 20px">
-                  <button onClick="{{ detect }}" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);background:#fff;border-radius:14px;padding:13px 18px;font-size:13.5px;font-weight:600;color:#1B2A41;display:flex;align-items:center;justify-content:center;gap:8px">📍 {{ detectLabel }}</button>
+                  <button onClick="{{ detect }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-lg);padding:13px 18px;font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px">📍 {{ detectLabel }}</button>
                   <sc-if value="{{ hasGeoError }}" hint-placeholder-val="{{ false }}">
-                    <div style="margin-top:9px;font-size:12px;color:#D62839">{{ geoError }}</div>
+                    <div style="margin-top:9px;font-size:12px;color:var(--accent)">{{ geoError }}</div>
                   </sc-if>
                   <div style="margin-top:14px">
-                    <label style="display:block;font-size:11.5px;font-weight:600;color:#5A6B7E;margin-bottom:5px">1. Commune</label>
+                    <label style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:5px">1. Commune</label>
                     <div style="position:relative">
-                      <input value="{{ communeInput }}" onChange="{{ onCommuneText }}" onKeyDown="{{ onCommuneKeyDown }}" onBlur="{{ onCommuneBlur }}" placeholder="Saisir la commune" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:11px;padding:15px 16px;font-size:14.5px;color:#1B2A41;outline:none;background:#fff">
+                      <input value="{{ communeInput }}" onChange="{{ onCommuneText }}" onKeyDown="{{ onCommuneKeyDown }}" onBlur="{{ onCommuneBlur }}" placeholder="Saisir la commune" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 16px;font-size:14.5px;color:var(--ink);outline:none;background:#fff">
                       <sc-if value="{{ hasCommuneSuggestions }}" hint-placeholder-val="{{ false }}">
-                        <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid rgba(27,42,65,.16);border-radius:11px;box-shadow:0 10px 26px rgba(27,42,65,.16);overflow:hidden;z-index:11">
+                        <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-pop);overflow:hidden;z-index:11">
                           <sc-for list="{{ communeSuggestions }}" as="c" hint-placeholder-count="3">
-                            <button onClick="{{ c.onClick }}" style="width:100%;border:none;border-bottom:1px solid rgba(27,42,65,.07);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:#1B2A41" style-hover="background:#FAFBFC">{{ c.label }}</button>
+                            <button onClick="{{ c.onClick }}" style="width:100%;border:none;border-bottom:1px solid var(--line);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:var(--ink)" style-hover="background:var(--surface-hover)">{{ c.label }}</button>
                           </sc-for>
                         </div>
                       </sc-if>
                     </div>
                     <sc-if value="{{ noCommuneMatch }}" hint-placeholder-val="{{ false }}">
-                      <div style="margin-top:7px;font-size:12px;color:#8A98A8">Aucune commune ne correspond : Reeper n'est pas encore disponible dans cette commune.</div>
+                      <div style="margin-top:7px;font-size:12px;color:var(--muted)">Aucune commune ne correspond : Reeper n'est pas encore disponible dans cette commune.</div>
                     </sc-if>
                   </div>
                   <div style="margin-top:12px">
-                    <label style="display:block;font-size:11.5px;font-weight:600;color:#5A6B7E;margin-bottom:5px">2. Rue et numéro</label>
+                    <label style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:5px">2. Rue et numéro</label>
                     <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
                       <div style="position:relative;flex:1;min-width:200px">
-                        <input value="{{ addrText }}" onChange="{{ onAddrText }}" onFocus="{{ onAddrFocus }}" onBlur="{{ onAddrBlur }}" disabled="{{ streetDisabled }}" placeholder="{{ streetPlaceholder }}" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:11px;padding:15px 16px;font-size:14.5px;color:#1B2A41;outline:none;background:{{ streetBg }}">
+                        <input value="{{ addrText }}" onChange="{{ onAddrText }}" onFocus="{{ onAddrFocus }}" onBlur="{{ onAddrBlur }}" disabled="{{ streetDisabled }}" placeholder="{{ streetPlaceholder }}" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 16px;font-size:14.5px;color:var(--ink);outline:none;background:{{ streetBg }}">
                         <sc-if value="{{ hasAddrSuggestions }}" hint-placeholder-val="{{ false }}">
-                          <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid rgba(27,42,65,.16);border-radius:11px;box-shadow:0 10px 26px rgba(27,42,65,.16);overflow:hidden;z-index:10;max-height:280px;overflow-y:auto">
+                          <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-pop);overflow:hidden;z-index:10;max-height:280px;overflow-y:auto">
                             <sc-for list="{{ addrSuggestions }}" as="a" hint-placeholder-count="3">
-                              <button onClick="{{ a.onClick }}" style="width:100%;border:none;border-bottom:1px solid rgba(27,42,65,.07);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:#1B2A41" style-hover="background:#FAFBFC">{{ a.label }}</button>
+                              <button onClick="{{ a.onClick }}" style="width:100%;border:none;border-bottom:1px solid var(--line);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:var(--ink)" style-hover="background:var(--surface-hover)">{{ a.label }}</button>
                             </sc-for>
                           </div>
                         </sc-if>
                       </div>
-                      <input value="{{ addrNum }}" onChange="{{ onAddrNum }}" onBlur="{{ onAddrNumBlur }}" disabled="{{ streetDisabled }}" placeholder="N°" style="width:90px;flex:none;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:11px;padding:15px 14px;font-size:14.5px;color:#1B2A41;outline:none;background:{{ streetBg }}">
+                      <input value="{{ addrNum }}" onChange="{{ onAddrNum }}" onBlur="{{ onAddrNumBlur }}" disabled="{{ streetDisabled }}" placeholder="N°" style="width:90px;flex:none;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 14px;font-size:14.5px;color:var(--ink);outline:none;background:{{ streetBg }}">
                     </div>
                     <sc-if value="{{ noStreetMatch }}" hint-placeholder-val="{{ false }}">
-                      <div style="margin-top:7px;font-size:12px;color:#8A98A8">Cette rue n'est pas dans la liste : vous pouvez tout de même la saisir telle quelle.</div>
+                      <div style="margin-top:7px;font-size:12px;color:var(--muted)">Cette rue n'est pas dans la liste : vous pouvez tout de même la saisir telle quelle.</div>
                     </sc-if>
                   </div>
-                  <button onClick="{{ validateAddress }}" style="width:100%;box-sizing:border-box;border:none;background:{{ validateAddressBg }};color:#fff;border-radius:11px;padding:13px 16px;font-size:13.5px;font-weight:700;margin-top:12px">{{ validateAddressLabel }}</button>
+                  <button onClick="{{ validateAddress }}" style="width:100%;box-sizing:border-box;border:none;background:{{ validateAddressBg }};color:#fff;border-radius:var(--r-md);padding:13px 16px;font-size:13.5px;font-weight:700;margin-top:12px">{{ validateAddressLabel }}</button>
                 </div>
               </div>
 
-              <div id="sec-cat" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:18px 20px">
+              <div id="sec-cat" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
                   <span class="rp-ic rp-ic-purple">🗂️</span>
                   <div style="flex:1;min-width:0">
-                    <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:17.5px;font-weight:700">De quoi s'agit-il ?</h2>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:#5A6B7E;max-width:62ch;text-wrap:pretty">Choisissez la famille, puis la nature exacte.</p>
+                    <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">De quoi s'agit-il ?</h2>
+                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Choisissez la famille, puis la nature exacte.</p>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-                  <button onClick="{{ catUp }}" style="border:1px solid rgba(27,42,65,.16);background:#fff;border-radius:14px;padding:8px 12px;font-size:12.5px;font-weight:600;color:{{ catUpFg }}">‹ Retour</button>
-                  <span style="font-size:13px;color:#5A6B7E">{{ catCrumb }}</span>
+                  <button onClick="{{ catUp }}" style="border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-lg);padding:8px 12px;font-size:12.5px;font-weight:600;color:{{ catUpFg }}">‹ Retour</button>
+                  <span style="font-size:13px;color:var(--ink-3)">{{ catCrumb }}</span>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:9px">
                   <sc-for list="{{ catItems }}" as="c" hint-placeholder-count="6">
@@ -314,34 +314,34 @@ input,textarea,select{font-family:inherit}
                   </sc-for>
                 </div>
                 <sc-if value="{{ catPicked }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:12px;background:#F3F6F8;border:1px solid rgba(27,42,65,.12);border-radius:11px;padding:12px 15px;font-size:13px;color:#1B2A41">Anomalie sélectionnée : <strong>{{ catFull }}</strong> · service {{ catService }}</div>
+                  <div style="margin-top:12px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:12px 15px;font-size:13px;color:var(--ink)">Anomalie sélectionnée : <strong>{{ catFull }}</strong> · service {{ catService }}</div>
                 </sc-if>
               </div>
 
-              <div id="sec-desc" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:18px 20px">
+              <div id="sec-desc" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
                   <span class="rp-ic rp-ic-green">💬</span>
                   <div style="flex:1;min-width:0">
-                    <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:17.5px;font-weight:700">Décrivez en quelques mots</h2>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:#5A6B7E;max-width:62ch;text-wrap:pretty">Facultatif, mais utile : depuis quand, quelle ampleur, quel risque pour les passants.</p>
+                    <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Décrivez en quelques mots</h2>
+                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Facultatif, mais utile : depuis quand, quelle ampleur, quel risque pour les passants.</p>
                   </div>
                 </div>
-                <div style="margin-bottom:12px;background:#FDF1CF;border-radius:10px;padding:11px 14px;font-size:12.5px;line-height:1.55;color:#8A5A0B">Pour optimiser le traitement, indiquez si possible le numéro ou le repère de l'élément concerné (lampadaire, borne, banc, panneau, conteneur…) lorsqu'il est affiché dessus.</div>
-                <textarea value="{{ desc }}" onChange="{{ onDesc }}" rows="4" placeholder="Ex. Le lampadaire est éteint depuis lundi, le trottoir est très sombre le soir." style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:11px;padding:14px 15px;font-size:14px;line-height:1.6;color:#1B2A41;outline:none;resize:none"></textarea>
+                <div style="margin-bottom:12px;background:var(--warn-soft);border-radius:var(--r-md);padding:11px 14px;font-size:12.5px;line-height:1.55;color:#8A5A0B">Pour optimiser le traitement, indiquez si possible le numéro ou le repère de l'élément concerné (lampadaire, borne, banc, panneau, conteneur…) lorsqu'il est affiché dessus.</div>
+                <textarea value="{{ desc }}" onChange="{{ onDesc }}" rows="4" placeholder="Ex. Le lampadaire est éteint depuis lundi, le trottoir est très sombre le soir." style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px 15px;font-size:14px;line-height:1.6;color:var(--ink);outline:none;resize:none"></textarea>
                 <sc-if value="{{ hasEmergencyWarning }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:12px;background:#FDF2F3;border:1px solid rgba(214,40,57,.3);border-radius:11px;padding:13px 16px;font-size:13px;line-height:1.55;color:#8A2530">En cas de danger immédiat (fuite d'eau importante, incendie, gaz, explosion), n'attendez pas Reeper : appelez directement la Police (117), les Pompiers (118) ou l'Ambulance (144).</div>
+                  <div style="margin-top:12px;background:var(--accent-soft);border:1px solid rgba(214,40,57,.3);border-radius:var(--r-md);padding:13px 16px;font-size:13px;line-height:1.55;color:#8A2530">En cas de danger immédiat (fuite d'eau importante, incendie, gaz, explosion), n'attendez pas Reeper : appelez directement la Police (117), les Pompiers (118) ou l'Ambulance (144).</div>
                 </sc-if>
-                <div style="margin-top:16px;border:1px solid rgba(27,42,65,.1);border-radius:12px;overflow:hidden">
+                <div style="margin-top:16px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden">
                   <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4">
-                    <div style="padding:12px 16px;border-bottom:1px solid rgba(27,42,65,.07);display:flex;gap:14px;align-items:center">
-                      <span style="flex:none;width:150px;font-size:11.5px;color:#8A98A8;font-weight:600">{{ r.label }}</span>
+                    <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center">
+                      <span style="flex:none;width:150px;font-size:11.5px;color:var(--muted);font-weight:600">{{ r.label }}</span>
                       <span style="flex:1;min-width:0;font-size:13.5px">{{ r.value }}</span>
                     </div>
                   </sc-for>
                 </div>
                 <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
-                  <button onClick="{{ send }}" style="border:none;background:#D62839;color:#fff;border-radius:11px;padding:16px 28px;font-size:15px;font-weight:600;box-shadow:0 8px 20px rgba(214,40,57,.24)">Envoyer mon Reep</button>
-                  <button onClick="{{ goHome }}" style="border:1px solid rgba(27,42,65,.16);background:#fff;border-radius:11px;padding:16px 22px;font-size:14.5px;font-weight:600">Annuler</button>
+                  <button onClick="{{ send }}" style="border:none;background:var(--accent);color:#fff;border-radius:var(--r-pill);padding:16px 34px;font-size:15px;font-weight:700">Envoyer mon Reep</button>
+                  <button onClick="{{ goHome }}" style="border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-md);padding:16px 22px;font-size:14.5px;font-weight:600">Annuler</button>
                 </div>
               </div>
             </div>
@@ -349,19 +349,19 @@ input,textarea,select{font-family:inherit}
 
           <sc-if value="{{ stepDone }}" hint-placeholder-val="{{ false }}">
             <div style="position:fixed;inset:0;background:rgba(27,42,65,.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px">
-              <div style="background:#fff;border-radius:18px;padding:44px 32px;text-align:center;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(27,42,65,.32)">
-                <div style="width:64px;height:64px;border-radius:50%;background:#EFF6F1;color:#3F8F63;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px">✓</div>
-                <h2 style="margin:20px 0 0;font-family:Georgia,Cambria,serif;font-size:27px;font-weight:700">Merci pour votre signalement !</h2>
-                <p style="margin:10px auto 0;font-size:14.5px;line-height:1.65;color:#5A6B7E;max-width:52ch;text-wrap:pretty">Le service compétent de la commune de {{ createdCommune }} l'a reçu. Conservez ce numéro pour en suivre l'avancement.</p>
-                <div style="margin:20px auto 0;display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:19px;letter-spacing:.06em;background:#F3F6F8;border:1px solid rgba(27,42,65,.12);border-radius:11px;padding:14px 22px">{{ createdId }}</div>
+              <div style="background:#fff;border-radius:var(--r-xl);padding:44px 32px;text-align:center;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(27,42,65,.32)">
+                <div style="width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px">✓</div>
+                <h2 style="margin:20px 0 0;font-family:var(--font-display);font-size:27px;font-weight:700">Merci pour votre signalement !</h2>
+                <p style="margin:10px auto 0;font-size:14.5px;line-height:1.65;color:var(--ink-3);max-width:52ch;text-wrap:pretty">Le service compétent de la commune de {{ createdCommune }} l'a reçu. Conservez ce numéro pour en suivre l'avancement.</p>
+                <div style="margin:20px auto 0;display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:19px;letter-spacing:.06em;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px 22px">{{ createdId }}</div>
                 <sc-if value="{{ hasCreatedPoints }}" hint-placeholder-val="{{ false }}">
-                  <button onClick="{{ goRewardsFromDone }}" style="margin:16px auto 0;display:flex;align-items:center;gap:8px;border:none;background:#FDF6E9;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;color:#A96A16">
+                  <button onClick="{{ goRewardsFromDone }}" style="margin:16px auto 0;display:flex;align-items:center;gap:8px;border:none;background:var(--warn-soft);border-radius:var(--r-xl);padding:9px 16px;font-size:13px;font-weight:700;color:var(--warn)">
                     <span>⭐</span><span>+{{ createdPoints }} points — {{ mePoints }} au total</span>
                   </button>
                 </sc-if>
                 <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-                  <button onClick="{{ goTrack }}" style="border:none;background:#1B2A41;color:#fff;border-radius:11px;padding:15px 24px;font-size:14.5px;font-weight:600">Suivre mes Reeps</button>
-                  <button onClick="{{ goHome }}" style="border:1px solid rgba(27,42,65,.16);background:#fff;border-radius:11px;padding:15px 22px;font-size:14.5px;font-weight:600">Retour à l'accueil</button>
+                  <button onClick="{{ goTrack }}" style="border:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:15px 24px;font-size:14.5px;font-weight:600">Suivre mes Reeps</button>
+                  <button onClick="{{ goHome }}" style="border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-md);padding:15px 22px;font-size:14.5px;font-weight:600">Retour à l'accueil</button>
                 </div>
               </div>
             </div>
@@ -370,21 +370,21 @@ input,textarea,select{font-family:inherit}
 
         <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
           <div class="rp-center-page rp-auth-page" style="display:flex;justify-content:center;gap:60px;align-items:flex-start">
-            <div style="width:520px;max-width:100%;background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;padding:34px 36px 30px">
-              <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8A98A8;font-weight:700">Compte</div>
-              <h2 style="margin:12px 0 0;font-family:Georgia,Cambria,serif;font-size:28px;font-weight:700">{{ authTitle }}</h2>
-              <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:#5A6B7E;text-wrap:pretty">{{ authSubtitle }}</p>
+            <div style="width:520px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:34px 36px 30px">
+              <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700">Compte</div>
+              <h2 style="margin:12px 0 0;font-family:var(--font-display);font-size:28px;font-weight:700">{{ authTitle }}</h2>
+              <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:var(--ink-3);text-wrap:pretty">{{ authSubtitle }}</p>
 
-              <div style="display:flex;background:#F3F6F8;border-radius:10px;padding:3px;gap:2px;margin-bottom:22px">
-                <button onClick="{{ authTabLogin }}" style="flex:1;border:none;background:{{ tabLoginBg }};color:{{ tabLoginFg }};border-radius:8px;padding:10px;font-size:13px;font-weight:700">Se connecter</button>
-                <button onClick="{{ authTabSignup }}" style="flex:1;border:none;background:{{ tabSignupBg }};color:{{ tabSignupFg }};border-radius:8px;padding:10px;font-size:13px;font-weight:700">Créer un compte</button>
+              <div style="display:flex;background:var(--surface-2);border-radius:var(--r-md);padding:3px;gap:2px;margin-bottom:22px">
+                <button onClick="{{ authTabLogin }}" style="flex:1;border:none;background:{{ tabLoginBg }};color:{{ tabLoginFg }};border-radius:var(--r-md);padding:10px;font-size:13px;font-weight:700">Se connecter</button>
+                <button onClick="{{ authTabSignup }}" style="flex:1;border:none;background:{{ tabSignupBg }};color:{{ tabSignupFg }};border-radius:var(--r-md);padding:10px;font-size:13px;font-weight:700">Créer un compte</button>
               </div>
 
               <sc-if value="{{ isAuthLogin }}" hint-placeholder-val="{{ true }}">
                 <form onSubmit="{{ onLoginSubmit }}">
                 <div>
-                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Compte</div>
-                  <select value="{{ account }}" onChange="{{ onAccountSelect }}" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;background:#fff">
+                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Compte</div>
+                  <select value="{{ account }}" onChange="{{ onAccountSelect }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;background:#fff">
                     <option value="">Choisir un compte…</option>
                     <sc-for list="{{ accountOptions }}" as="a" hint-placeholder-count="4">
                       <option value="{{ a.key }}">{{ a.label }}</option>
@@ -393,17 +393,17 @@ input,textarea,select{font-family:inherit}
                 </div>
                 <sc-if value="{{ showPwdFields }}" hint-placeholder-val="{{ true }}">
                 <div style="margin-top:14px">
-                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Mot de passe</div>
+                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Mot de passe</div>
                   <div style="position:relative">
-                    <input type="{{ pwdFieldType }}" value="{{ pwd }}" onChange="{{ onPwd }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 44px 13px 15px;font-size:14px;outline:none">
-                    <button onClick="{{ togglePwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:#8A98A8;font-size:12.5px;font-weight:600">{{ pwdToggleLabel }}</button>
+                    <input type="{{ pwdFieldType }}" value="{{ pwd }}" onChange="{{ onPwd }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 44px 13px 15px;font-size:14px;outline:none">
+                    <button onClick="{{ togglePwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ pwdToggleLabel }}</button>
                   </div>
                 </div>
                 </sc-if>
                 <sc-if value="{{ hasLoginError }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:10px;font-size:12.5px;color:#D62839">{{ loginError }}</div>
+                  <div style="margin-top:10px;font-size:12.5px;color:var(--accent)">{{ loginError }}</div>
                 </sc-if>
-                <button type="submit" style="margin-top:16px;width:100%;border:none;background:#1B2A41;color:#fff;border-radius:11px;padding:16px;font-size:15px;font-weight:600">Se connecter</button>
+                <button type="submit" style="margin-top:16px;width:100%;border:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:600">Se connecter</button>
                 </form>
               </sc-if>
 
@@ -412,99 +412,99 @@ input,textarea,select{font-family:inherit}
                 <div style="display:flex;flex-direction:column;gap:14px">
                   <div class="rp-2col" style="gap:12px">
                     <div>
-                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Prénom</div>
-                      <input value="{{ suFirst }}" onChange="{{ onSuFirst }}" placeholder="Marie" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Prénom</div>
+                      <input value="{{ suFirst }}" onChange="{{ onSuFirst }}" placeholder="Marie" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                     </div>
                     <div>
-                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Nom</div>
-                      <input value="{{ suLast }}" onChange="{{ onSuLast }}" placeholder="Dubois" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Nom</div>
+                      <input value="{{ suLast }}" onChange="{{ onSuLast }}" placeholder="Dubois" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                     </div>
                   </div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Adresse e-mail</div>
-                    <input value="{{ suEmail }}" onChange="{{ onSuEmail }}" placeholder="marie.dubois@exemple.ch" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Adresse e-mail</div>
+                    <input value="{{ suEmail }}" onChange="{{ onSuEmail }}" placeholder="marie.dubois@exemple.ch" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                   <sc-if value="{{ showPwdFields }}" hint-placeholder-val="{{ true }}">
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Mot de passe</div>
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Mot de passe</div>
                     <div style="position:relative">
-                      <input id="su-pwd" type="{{ suPwdFieldType }}" value="{{ suPwd }}" onChange="{{ onSuPwd }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 44px 13px 15px;font-size:14px;outline:none">
-                      <button onClick="{{ toggleSuPwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:#8A98A8;font-size:12.5px;font-weight:600">{{ suPwdToggleLabel }}</button>
+                      <input id="su-pwd" type="{{ suPwdFieldType }}" value="{{ suPwd }}" onChange="{{ onSuPwd }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 44px 13px 15px;font-size:14px;outline:none">
+                      <button onClick="{{ toggleSuPwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ suPwdToggleLabel }}</button>
                     </div>
                   </div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Confirmer le mot de passe</div>
-                    <input id="su-pwd2" type="{{ suPwdFieldType }}" value="{{ suPwd2 }}" onChange="{{ onSuPwd2 }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Confirmer le mot de passe" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Confirmer le mot de passe</div>
+                    <input id="su-pwd2" type="{{ suPwdFieldType }}" value="{{ suPwd2 }}" onChange="{{ onSuPwd2 }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Confirmer le mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                   </sc-if>
-                  <div style="border-top:1px solid rgba(27,42,65,.08);padding-top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8A98A8;font-weight:700">Facultatif</div>
+                  <div style="border-top:1px solid var(--line);padding-top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">Facultatif</div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Identifiant</div>
-                    <input value="{{ suUsername }}" onChange="{{ onSuUsername }}" placeholder="Généré depuis l'e-mail si vide" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Identifiant</div>
+                    <input value="{{ suUsername }}" onChange="{{ onSuUsername }}" placeholder="Généré depuis l'e-mail si vide" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Code commune</div>
-                    <input value="{{ suCode }}" onChange="{{ onSuCode }}" placeholder="Commune de référence ou de résidence" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
-                    <div style="font-size:11.5px;line-height:1.5;color:#8A98A8;margin-top:6px">Avec un code valide, un profil commune est créé (administrateur d'office si la commune n'a encore personne, sinon en attente de validation). Sans code, un profil citoyen est créé immédiatement.</div>
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Code commune</div>
+                    <input value="{{ suCode }}" onChange="{{ onSuCode }}" placeholder="Commune de référence ou de résidence" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:6px">Avec un code valide, un profil commune est créé (administrateur d'office si la commune n'a encore personne, sinon en attente de validation). Sans code, un profil citoyen est créé immédiatement.</div>
                   </div>
                   <div class="rp-2col" style="gap:12px">
                     <div>
-                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Téléphone</div>
-                      <input value="{{ suPhone }}" onChange="{{ onSuPhone }}" placeholder="079 000 00 00" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Téléphone</div>
+                      <input value="{{ suPhone }}" onChange="{{ onSuPhone }}" placeholder="079 000 00 00" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                     </div>
                     <div>
-                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Adresse</div>
-                      <input value="{{ suAddress }}" onChange="{{ onSuAddress }}" placeholder="Rue et numéro" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                      <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Adresse</div>
+                      <input value="{{ suAddress }}" onChange="{{ onSuAddress }}" placeholder="Rue et numéro" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                     </div>
                   </div>
                 </div>
                 <sc-if value="{{ hasSignupError }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:10px;font-size:12.5px;color:#D62839">{{ signupError }}</div>
+                  <div style="margin-top:10px;font-size:12.5px;color:var(--accent)">{{ signupError }}</div>
                 </sc-if>
-                <button onClick="{{ doSignup }}" style="margin-top:16px;width:100%;border:none;background:#D62839;color:#fff;border-radius:11px;padding:16px;font-size:15px;font-weight:600">Créer le compte</button>
+                <button onClick="{{ doSignup }}" style="margin-top:16px;width:100%;border:none;background:var(--accent);color:#fff;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:600">Créer le compte</button>
                 </sc-if>
 
                 <sc-if value="{{ signupDone }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-direction:column;gap:14px">
-                    <div style="display:flex;align-items:flex-start;gap:12px;background:#EFF7F2;border:1px solid rgba(46,107,72,.25);border-radius:12px;padding:16px 18px">
+                    <div style="display:flex;align-items:flex-start;gap:12px;background:var(--ok-soft);border:1px solid rgba(46,107,72,.25);border-radius:var(--r-lg);padding:16px 18px">
                       <span style="font-size:18px;line-height:1">✅</span>
                       <span style="font-size:13.5px;line-height:1.55;color:#2E6B48">{{ signupMsg }}</span>
                     </div>
                     <sc-if value="{{ hasSignupEmail }}" hint-placeholder-val="{{ false }}">
-                      <div style="border:1px solid rgba(27,42,65,.14);border-radius:14px;overflow:hidden">
-                        <div style="background:#F4F6F8;padding:12px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(27,42,65,.1)">
+                      <div style="border:1px solid var(--line-strong);border-radius:var(--r-lg);overflow:hidden">
+                        <div style="background:var(--surface-2);padding:12px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)">
                           <span style="font-size:14px">📧</span>
-                          <span style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A98A8;font-weight:700">E-mail envoyé (aperçu)</span>
+                          <span style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">E-mail envoyé (aperçu)</span>
                         </div>
                         <div style="padding:16px 18px">
-                          <div style="font-size:12px;color:#8A98A8;margin-bottom:2px">De : info@reeper.ch</div>
-                          <div style="font-size:12px;color:#8A98A8;margin-bottom:10px">À : {{ signupEmailTo }}</div>
+                          <div style="font-size:12px;color:var(--muted);margin-bottom:2px">De : info@reeper.ch</div>
+                          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">À : {{ signupEmailTo }}</div>
                           <div style="font-size:15px;font-weight:700;margin-bottom:8px">{{ signupEmailSubject }}</div>
-                          <div style="font-size:13.5px;line-height:1.7;color:#3E5064;white-space:pre-wrap">{{ signupEmailBody }}</div>
+                          <div style="font-size:13.5px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap">{{ signupEmailBody }}</div>
                         </div>
                       </div>
                     </sc-if>
-                    <button onClick="{{ afterSignupContinue }}" style="width:100%;border:none;background:#1B2A41;color:#fff;border-radius:11px;padding:16px;font-size:15px;font-weight:600">Continuer</button>
+                    <button onClick="{{ afterSignupContinue }}" style="width:100%;border:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:600">Continuer</button>
                   </div>
                 </sc-if>
               </sc-if>
             </div>
 
             <div class="rp-auth-panel" style="width:380px;max-width:100%;padding-top:10px">
-              <span style="font-family:Georgia,serif;font-style:italic;font-size:15px;color:#5A6B7E">Reep'it</span>
-              <h3 style="margin:14px 0 0;font-family:Georgia,Cambria,serif;font-size:22px;font-weight:700">Comment ça marche</h3>
+              <span style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)">Reep'it</span>
+              <h3 style="margin:14px 0 0;font-family:var(--font-display);font-size:22px;font-weight:700">Comment ça marche</h3>
               <div style="display:flex;flex-direction:column;gap:24px;margin-top:24px">
                 <sc-for list="{{ steps3 }}" as="s" hint-placeholder-count="3">
                   <div style="display:flex;gap:14px;align-items:flex-start">
-                    <span style="font-family:Georgia,Cambria,serif;font-size:15px;font-weight:700;color:#D62839;flex:none;width:26px">{{ s.num }}</span>
+                    <span style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--accent);flex:none;width:26px">{{ s.num }}</span>
                     <div style="min-width:0">
                       <div style="font-size:14.5px;font-weight:600">{{ s.title }}</div>
-                      <p style="margin:5px 0 0;font-size:13px;line-height:1.55;color:#5A6B7E;text-wrap:pretty">{{ s.body }}</p>
+                      <p style="margin:5px 0 0;font-size:13px;line-height:1.55;color:var(--ink-3);text-wrap:pretty">{{ s.body }}</p>
                     </div>
                   </div>
                 </sc-for>
               </div>
-              <div style="margin-top:30px;padding-top:22px;border-top:1px solid rgba(27,42,65,.1);font-size:12.5px;line-height:1.55;color:#8A98A8">Aucun compte nécessaire pour signaler une anomalie. Un compte permet de suivre l'avancement de vos Reeps et de collecter des points.</div>
+              <div style="margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)">Aucun compte nécessaire pour signaler une anomalie. Un compte permet de suivre l'avancement de vos Reeps et de collecter des points.</div>
             </div>
           </div>
         </sc-if>
@@ -512,43 +512,43 @@ input,textarea,select{font-family:inherit}
         <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
           <div class="rp-center-page" style="display:flex;justify-content:center">
             <div style="width:520px;max-width:100%;display:flex;flex-direction:column;gap:20px">
-              <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;padding:34px 36px 30px">
-                <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8A98A8;font-weight:700">Paramètres</div>
-                <h2 style="margin:12px 0 0;font-family:Georgia,Cambria,serif;font-size:26px;font-weight:700">Passer côté commune</h2>
-                <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:#5A6B7E;text-wrap:pretty">Si vous rejoignez une commune en tant qu'agent, saisissez ici le code qui vous a été communiqué. Votre demande sera soumise à l'administrateur de cette commune.</p>
-                <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Code commune</div>
-                <input value="{{ settingsCode }}" onChange="{{ onSettingsCode }}" placeholder="Code commune" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+              <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:34px 36px 30px">
+                <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700">Paramètres</div>
+                <h2 style="margin:12px 0 0;font-family:var(--font-display);font-size:26px;font-weight:700">Passer côté commune</h2>
+                <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:var(--ink-3);text-wrap:pretty">Si vous rejoignez une commune en tant qu'agent, saisissez ici le code qui vous a été communiqué. Votre demande sera soumise à l'administrateur de cette commune.</p>
+                <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Code commune</div>
+                <input value="{{ settingsCode }}" onChange="{{ onSettingsCode }}" placeholder="Code commune" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                 <sc-if value="{{ hasSettingsMsg }}" hint-placeholder-val="{{ false }}">
                   <div style="margin-top:10px;font-size:12.5px;color:{{ settingsMsgColor }}">{{ settingsMsg }}</div>
                 </sc-if>
-                <button onClick="{{ doSettingsCode }}" style="margin-top:16px;width:100%;border:none;background:#1B2A41;color:#fff;border-radius:11px;padding:16px;font-size:15px;font-weight:600">Envoyer la demande</button>
+                <button onClick="{{ doSettingsCode }}" style="margin-top:16px;width:100%;border:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:600">Envoyer la demande</button>
               </div>
 
-              <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;padding:34px 36px 30px">
-                <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8A98A8;font-weight:700">Sécurité</div>
-                <h2 style="margin:12px 0 0;font-family:Georgia,Cambria,serif;font-size:26px;font-weight:700">Changer de mot de passe</h2>
-                <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:#5A6B7E;text-wrap:pretty">Saisissez votre mot de passe actuel puis le nouveau, deux fois, pour confirmation.</p>
+              <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:34px 36px 30px">
+                <div style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700">Sécurité</div>
+                <h2 style="margin:12px 0 0;font-family:var(--font-display);font-size:26px;font-weight:700">Changer de mot de passe</h2>
+                <p style="margin:10px 0 20px;font-size:14px;line-height:1.65;color:var(--ink-3);text-wrap:pretty">Saisissez votre mot de passe actuel puis le nouveau, deux fois, pour confirmation.</p>
                 <div style="display:flex;flex-direction:column;gap:14px">
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Mot de passe actuel</div>
-                    <input type="password" value="{{ pwdOld }}" onChange="{{ onPwdOld }}" placeholder="Mot de passe actuel" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Mot de passe actuel</div>
+                    <input type="password" value="{{ pwdOld }}" onChange="{{ onPwdOld }}" placeholder="Mot de passe actuel" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Nouveau mot de passe</div>
-                    <input type="password" value="{{ pwdNew1 }}" onChange="{{ onPwdNew1 }}" placeholder="Nouveau mot de passe" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Nouveau mot de passe</div>
+                    <input type="password" value="{{ pwdNew1 }}" onChange="{{ onPwdNew1 }}" placeholder="Nouveau mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                   <div>
-                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700;margin-bottom:7px">Confirmer le nouveau mot de passe</div>
-                    <input type="password" value="{{ pwdNew2 }}" onChange="{{ onPwdNew2 }}" placeholder="Confirmer le nouveau mot de passe" style="width:100%;box-sizing:border-box;border:1px solid rgba(27,42,65,.16);border-radius:10px;padding:13px 15px;font-size:14px;outline:none">
+                    <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Confirmer le nouveau mot de passe</div>
+                    <input type="password" value="{{ pwdNew2 }}" onChange="{{ onPwdNew2 }}" placeholder="Confirmer le nouveau mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                   </div>
                 </div>
                 <sc-if value="{{ hasPwdMsg }}" hint-placeholder-val="{{ false }}">
                   <div style="margin-top:10px;font-size:12.5px;color:{{ pwdMsgColor }}">{{ pwdMsg }}</div>
                 </sc-if>
-                <button onClick="{{ doChangePwd }}" style="margin-top:16px;width:100%;border:none;background:#1B2A41;color:#fff;border-radius:11px;padding:16px;font-size:15px;font-weight:600">Mettre à jour le mot de passe</button>
+                <button onClick="{{ doChangePwd }}" style="margin-top:16px;width:100%;border:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:16px;font-size:15px;font-weight:600">Mettre à jour le mot de passe</button>
               </div>
 
-              <button onClick="{{ goHome }}" style="width:100%;border:1px solid rgba(27,42,65,.16);background:#fff;color:#1B2A41;border-radius:11px;padding:14px;font-size:14px;font-weight:600">Retour</button>
+              <button onClick="{{ goHome }}" style="width:100%;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:var(--r-md);padding:14px;font-size:14px;font-weight:600">Retour</button>
             </div>
           </div>
         </sc-if>
@@ -557,40 +557,40 @@ input,textarea,select{font-family:inherit}
           <sc-if value="{{ noReeps }}" hint-placeholder-val="{{ false }}">
             <div style="padding:70px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
               <span style="font-size:34px">🗂️</span>
-              <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:24px;font-weight:700">Vous n'avez pas encore de Reep</h2>
-              <p style="margin:0;font-size:14px;line-height:1.6;color:#5A6B7E;max-width:46ch;text-wrap:pretty">Vos signalements apparaîtront ici dès que vous en aurez envoyé un depuis ce compte.</p>
-              <button onClick="{{ startReport }}" style="margin-top:6px;border:none;background:#D62839;color:#fff;border-radius:11px;padding:14px 24px;font-size:14.5px;font-weight:600">Signaler une anomalie</button>
+              <h2 style="margin:0;font-family:var(--font-display);font-size:24px;font-weight:700">Vous n'avez pas encore de Reep</h2>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-3);max-width:46ch;text-wrap:pretty">Vos signalements apparaîtront ici dès que vous en aurez envoyé un depuis ce compte.</p>
+              <button onClick="{{ startReport }}" style="margin-top:6px;border:none;background:var(--accent);color:#fff;border-radius:var(--r-md);padding:14px 24px;font-size:14.5px;font-weight:600">Signaler une anomalie</button>
             </div>
           </sc-if>
           <sc-if value="{{ hasReeps }}" hint-placeholder-val="{{ true }}">
           <div class="rp-track" style="align-items:start">
             <div>
-              <h2 style="margin:0 0 16px;font-family:Georgia,Cambria,serif;font-size:26px;font-weight:700">Mes Reeps</h2>
+              <h2 style="margin:0 0 16px;font-family:var(--font-display);font-size:26px;font-weight:700">Mes Reeps</h2>
               <div style="display:flex;flex-direction:column;gap:10px">
                 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
-                  <button onClick="{{ r.onClick }}" style="width:100%;background:#fff;border:{{ r.ring }};border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:13px;text-align:left;color:#1B2A41;box-shadow:{{ r.shadow }}" style-hover="border-color:#1B2A41">
+                  <button onClick="{{ r.onClick }}" style="width:100%;background:#fff;border:{{ r.ring }};border-radius:var(--r-lg);padding:14px 16px;display:flex;align-items:center;gap:13px;text-align:left;color:var(--ink);box-shadow:{{ r.shadow }}" style-hover="border-color:var(--ink)">
                     <span style="width:54px;height:54px;flex:none;display:block">
                       <image-slot id="{{ r.slot }}" shape="rounded" radius="9" src="{{ r.src }}" placeholder="{{ r.hint }}"></image-slot>
                     </span>
                     <span style="flex:1;min-width:0">
                       <span style="display:block;font-size:14.5px;font-weight:600">{{ r.title }}</span>
-                      <span style="display:block;font-size:11.5px;color:#8A98A8;margin-top:3px">{{ r.id }}</span>
-                      <span style="display:block;font-size:11.5px;color:#5A6B7E;margin-top:2px">{{ r.meta }}</span>
+                      <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:3px">{{ r.id }}</span>
+                      <span style="display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px">{{ r.meta }}</span>
                     </span>
-                    <span style="flex:none;background:{{ r.bg }};color:{{ r.fg }};border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700">{{ r.status }}</span>
+                    <span style="flex:none;background:{{ r.bg }};color:{{ r.fg }};border-radius:var(--r-xl);padding:5px 10px;font-size:11px;font-weight:700">{{ r.status }}</span>
                   </button>
                 </sc-for>
               </div>
             </div>
 
-            <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;overflow:hidden">
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden">
               <div style="height:300px;position:relative;cursor:pointer" onClick="{{ openLightbox }}">
                 <image-slot id="{{ cur.slotBig }}" shape="rect" src="{{ cur.src }}" placeholder="{{ cur.hint }}"></image-slot>
               </div>
               <sc-if value="{{ cur.hasMultiPhotos }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:8px;padding:14px 28px 0;flex-wrap:wrap">
                   <sc-for list="{{ cur.photoThumbs }}" as="p" hint-placeholder-count="2">
-                    <button onClick="{{ p.onClick }}" style="flex:none;width:64px;height:64px;border-radius:9px;border:{{ p.ring }};padding:0;overflow:hidden;background:#F3F6F8;cursor:pointer">
+                    <button onClick="{{ p.onClick }}" style="flex:none;width:64px;height:64px;border-radius:var(--r-md);border:{{ p.ring }};padding:0;overflow:hidden;background:var(--surface-2);cursor:pointer">
                       <img src="{{ p.url }}" style="width:100%;height:100%;object-fit:cover;display:block" />
                     </button>
                   </sc-for>
@@ -598,26 +598,26 @@ input,textarea,select{font-family:inherit}
               </sc-if>
               <div style="padding:26px 28px 30px">
                 <div style="display:flex;align-items:center;gap:12px">
-                  <span style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#5A6B7E">{{ cur.id }}</span>
-                  <span style="background:{{ cur.bg }};color:{{ cur.fg }};border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700">{{ cur.status }}</span>
+                  <span style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-3)">{{ cur.id }}</span>
+                  <span style="background:{{ cur.bg }};color:{{ cur.fg }};border-radius:var(--r-xl);padding:6px 12px;font-size:11.5px;font-weight:700">{{ cur.status }}</span>
                 </div>
-                <h2 style="margin:12px 0 0;font-family:Georgia,Cambria,serif;font-size:27px;font-weight:700">{{ cur.title }}</h2>
-                <div style="font-size:13px;color:#8A98A8;margin-top:5px">{{ cur.meta }}</div>
-                <p style="margin:16px 0 0;font-size:14.5px;line-height:1.65;color:#3E5064;max-width:66ch;text-wrap:pretty">{{ cur.desc }}</p>
+                <h2 style="margin:12px 0 0;font-family:var(--font-display);font-size:27px;font-weight:700">{{ cur.title }}</h2>
+                <div style="font-size:13px;color:var(--muted);margin-top:5px">{{ cur.meta }}</div>
+                <p style="margin:16px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink-2);max-width:66ch;text-wrap:pretty">{{ cur.desc }}</p>
                 <sc-if value="{{ cur.isRefused }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:18px;background:#FDF2F3;border-radius:12px;padding:15px 18px">
+                  <div style="margin-top:18px;background:var(--accent-soft);border-radius:var(--r-lg);padding:15px 18px">
                     <div style="font-size:13.5px;font-weight:700;color:#9B1C2B">Ce signalement n'a pas pu être pris en charge</div>
                     <div style="font-size:13.5px;line-height:1.6;color:#7A1A25;margin-top:5px">{{ cur.refusal }}</div>
                     <div style="font-size:12px;color:#9B6068;margin-top:8px">L'équipe Reeper a été informée. Vous pouvez effectuer un nouveau signalement si la situation évolue.</div>
                   </div>
                 </sc-if>
-                <div style="margin-top:24px;border-top:1px solid rgba(27,42,65,.09);padding-top:8px">
+                <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:8px">
                   <sc-for list="{{ cur.timeline }}" as="t" hint-placeholder-count="3">
-                    <div style="padding:14px 0;border-bottom:1px solid rgba(27,42,65,.07);display:flex;gap:13px;align-items:flex-start">
+                    <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:13px;align-items:flex-start">
                       <span style="width:9px;height:9px;border-radius:50%;background:{{ t.dot }};flex:none;margin-top:6px"></span>
                       <span style="flex:1;min-width:0">
                         <span style="display:block;font-size:14px;font-weight:600">{{ t.label }}</span>
-                        <span style="display:block;font-size:12px;color:#8A98A8;margin-top:2px">{{ t.when }}</span>
+                        <span style="display:block;font-size:12px;color:var(--muted);margin-top:2px">{{ t.when }}</span>
                         <sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:12.5px;line-height:1.55;color:#7A1A25;margin-top:4px">{{ t.note }}</span></sc-if>
                       </span>
                     </div>
@@ -631,11 +631,11 @@ input,textarea,select{font-family:inherit}
 
         <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
           <div style="position:fixed;inset:0;background:rgba(10,14,20,.9);z-index:300;display:flex;align-items:center;justify-content:center;padding:30px" onClick="{{ closeLightbox }}">
-            <button onClick="{{ closeLightbox }}" style="position:absolute;top:20px;right:24px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:20px;width:40px;height:40px;border-radius:999px">×</button>
+            <button onClick="{{ closeLightbox }}" style="position:absolute;top:20px;right:24px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:20px;width:40px;height:40px;border-radius:var(--r-xl)">×</button>
             <sc-if value="{{ lightboxHasMulti }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ lightboxPrev }}" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,.12);color:#fff;font-size:22px;width:46px;height:46px;border-radius:999px">‹</button>
-              <button onClick="{{ lightboxNext }}" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,.12);color:#fff;font-size:22px;width:46px;height:46px;border-radius:999px">›</button>
-              <span style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px">{{ lightboxCounter }}</span>
+              <button onClick="{{ lightboxPrev }}" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,.12);color:#fff;font-size:22px;width:46px;height:46px;border-radius:var(--r-xl)">‹</button>
+              <button onClick="{{ lightboxNext }}" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,.12);color:#fff;font-size:22px;width:46px;height:46px;border-radius:var(--r-xl)">›</button>
+              <span style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;background:rgba(255,255,255,.14);border-radius:var(--r-xl);padding:6px 14px">{{ lightboxCounter }}</span>
             </sc-if>
             <img src="{{ lightboxSrc }}" onClick="{{ stopProp }}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)" />
           </div>
@@ -643,27 +643,27 @@ input,textarea,select{font-family:inherit}
 
         <sc-if value="{{ isRewards }}" hint-placeholder-val="{{ false }}">
           <div style="padding:40px 40px 56px">
-            <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:16px;padding:28px 30px;margin-bottom:26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-              <div style="width:60px;height:60px;border-radius:50%;background:#FDF6E9;color:#A96A16;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">⭐</div>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:28px 30px;margin-bottom:26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+              <div style="width:60px;height:60px;border-radius:50%;background:var(--warn-soft);color:var(--warn);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">⭐</div>
               <div style="flex:1;min-width:200px">
-                <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A98A8;font-weight:700">Vos points</div>
-                <div style="font-family:Georgia,Cambria,serif;font-size:32px;font-weight:700;margin-top:4px">{{ mePoints }} points</div>
-                <div style="font-size:13px;color:#5A6B7E;margin-top:4px">+{{ pointsPerReep }} points à chaque Reep envoyé.</div>
+                <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700">Vos points</div>
+                <div style="font-family:var(--font-display);font-size:32px;font-weight:700;margin-top:4px">{{ mePoints }} points</div>
+                <div style="font-size:13px;color:var(--ink-3);margin-top:4px">+{{ pointsPerReep }} points à chaque Reep envoyé.</div>
               </div>
             </div>
-            <h2 style="margin:0 0 6px;font-family:Georgia,Cambria,serif;font-size:22px;font-weight:700">Échangez vos points</h2>
-            <p style="margin:0 0 18px;font-size:13.5px;color:#5A6B7E;max-width:64ch;line-height:1.6">Des commerces partenaires de vos communes proposent des avantages contre vos points. Programme en test — susceptible d'évoluer.</p>
+            <h2 style="margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:700">Échangez vos points</h2>
+            <p style="margin:0 0 18px;font-size:13.5px;color:var(--ink-3);max-width:64ch;line-height:1.6">Des commerces partenaires de vos communes proposent des avantages contre vos points. Programme en test — susceptible d'évoluer.</p>
             <sc-if value="{{ hasRedeemMsg }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-bottom:16px;background:#EFF6F1;border:1px solid rgba(63,143,99,.3);border-radius:11px;padding:13px 16px;font-size:13px;color:#2E6B48">{{ redeemMsg }}</div>
+              <div style="margin-bottom:16px;background:var(--ok-soft);border:1px solid rgba(63,143,99,.3);border-radius:var(--r-md);padding:13px 16px;font-size:13px;color:#2E6B48">{{ redeemMsg }}</div>
             </sc-if>
             <div class="rp-grid3" style="gap:14px">
               <sc-for list="{{ rewards }}" as="rw" hint-placeholder-count="4">
-                <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px">
-                  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A98A8;font-weight:700">{{ rw.partner }} · {{ rw.commune }}</div>
+                <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px">
+                  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">{{ rw.partner }} · {{ rw.commune }}</div>
                   <div style="font-size:15.5px;font-weight:600;flex:1">{{ rw.title }}</div>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                    <span style="font-size:13px;font-weight:700;color:#A96A16">{{ rw.cost }} points</span>
-                    <button onClick="{{ rw.onRedeem }}" style="border:none;background:{{ rw.btnBg }};color:{{ rw.btnFg }};border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;white-space:nowrap">{{ rw.btnLabel }}</button>
+                    <span style="font-size:13px;font-weight:700;color:var(--warn)">{{ rw.cost }} points</span>
+                    <button onClick="{{ rw.onRedeem }}" style="border:none;background:{{ rw.btnBg }};color:{{ rw.btnFg }};border-radius:var(--r-md);padding:9px 14px;font-size:12.5px;font-weight:700;white-space:nowrap">{{ rw.btnLabel }}</button>
                   </div>
                 </div>
               </sc-for>
@@ -674,13 +674,13 @@ input,textarea,select{font-family:inherit}
         <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
           <div style="padding:40px 40px 56px;display:flex;justify-content:center">
             <div style="width:820px;max-width:100%">
-              <h2 style="margin:0;font-family:Georgia,Cambria,serif;font-size:30px;font-weight:700">Mentions légales</h2>
-              <p style="margin:8px 0 22px;font-size:12.5px;color:#8A98A8">Version d'août 2026 · droit suisse</p>
+              <h2 style="margin:0;font-family:var(--font-display);font-size:30px;font-weight:700">Mentions légales</h2>
+              <p style="margin:8px 0 22px;font-size:12.5px;color:var(--muted)">Version d'août 2026 · droit suisse</p>
               <div class="rp-2col" style="gap:14px">
                 <sc-for list="{{ legalSections }}" as="l" hint-placeholder-count="6">
-                  <div style="background:#fff;border:1px solid rgba(27,42,65,.1);border-radius:14px;padding:18px 20px">
-                    <div style="font-family:Georgia,Cambria,serif;font-size:16px;font-weight:700;margin-bottom:7px">{{ l.title }}</div>
-                    <p style="margin:0;font-size:13.5px;line-height:1.65;color:#3E5064;text-wrap:pretty">{{ l.body }}</p>
+                  <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
+                    <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:7px">{{ l.title }}</div>
+                    <p style="margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2);text-wrap:pretty">{{ l.body }}</p>
                   </div>
                 </sc-for>
               </div>
@@ -691,11 +691,11 @@ input,textarea,select{font-family:inherit}
         <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
           <div style="padding:40px 40px 56px;display:flex;justify-content:center">
             <div style="width:680px;max-width:100%">
-              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#D62839;font-weight:700;margin-bottom:10px">Qui sommes-nous ?</div>
-              <h2 style="margin:0 0 22px;font-family:Georgia,Cambria,serif;font-size:30px;font-weight:700;text-wrap:balance">À propos de Reeper</h2>
+              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px">Qui sommes-nous ?</div>
+              <h2 style="margin:0 0 22px;font-family:var(--font-display);font-size:30px;font-weight:700;text-wrap:balance">À propos de Reeper</h2>
               <div style="display:flex;flex-direction:column;gap:18px">
                 <sc-for list="{{ aboutParagraphs }}" as="p" hint-placeholder-count="4">
-                  <p style="margin:0;font-size:14.5px;line-height:1.75;color:#3E5064;text-wrap:pretty">{{ p }}</p>
+                  <p style="margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2);text-wrap:pretty">{{ p }}</p>
                 </sc-for>
               </div>
             </div>
@@ -705,11 +705,11 @@ input,textarea,select{font-family:inherit}
         <sc-if value="{{ isMission }}" hint-placeholder-val="{{ false }}">
           <div style="padding:40px 40px 56px;display:flex;justify-content:center">
             <div style="width:680px;max-width:100%">
-              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#D62839;font-weight:700;margin-bottom:10px">Notre mission</div>
-              <h2 style="margin:0 0 22px;font-family:Georgia,Cambria,serif;font-size:26px;font-weight:700;line-height:1.35;text-wrap:balance">La commune dans la poche des citoyens.<br>Les bons signalements dans les bons services.</h2>
+              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px">Notre mission</div>
+              <h2 style="margin:0 0 22px;font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1.35;text-wrap:balance">La commune dans la poche des citoyens.<br>Les bons signalements dans les bons services.</h2>
               <div style="display:flex;flex-direction:column;gap:18px">
                 <sc-for list="{{ missionParagraphs }}" as="p" hint-placeholder-count="4">
-                  <p style="margin:0;font-size:14.5px;line-height:1.75;color:#3E5064;text-wrap:pretty">{{ p }}</p>
+                  <p style="margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-2);text-wrap:pretty">{{ p }}</p>
                 </sc-for>
               </div>
             </div>
@@ -743,9 +743,9 @@ input,textarea,select{font-family:inherit}
       <sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ false }}">
         <div class="rp-contact-overlay" onClick="{{ closeContact }}">
           <div class="rp-contact-modal" onClick="{{ stopProp }}">
-            <div style="font-family:Georgia,Cambria,serif;font-size:18px;font-weight:700;margin-bottom:4px">Nous contacter</div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:4px">Nous contacter</div>
             <sc-if value="{{ ctNotSent }}" hint-placeholder-val="{{ true }}">
-              <p style="margin:2px 0 16px;font-size:12.5px;color:#5A6B7E;line-height:1.55">Une question, un problème technique, ou vous représentez une commune ? Écrivez-nous.</p>
+              <p style="margin:2px 0 16px;font-size:12.5px;color:var(--ink-3);line-height:1.55">Une question, un problème technique, ou vous représentez une commune ? Écrivez-nous.</p>
               <div class="field">
                 <label>Nom</label>
                 <input value="{{ ctName }}" onChange="{{ onCtName }}" placeholder="Votre nom" />
@@ -765,26 +765,26 @@ input,textarea,select{font-family:inherit}
                 <textarea value="{{ ctMessage }}" onChange="{{ onCtMessage }}" rows="4" placeholder="Votre message…"></textarea>
               </div>
               <sc-if value="{{ hasCtError }}" hint-placeholder-val="{{ false }}">
-                <div style="font-size:12px;color:#D62839;margin-bottom:12px">{{ ctError }}</div>
+                <div style="font-size:12px;color:var(--accent);margin-bottom:12px">{{ ctError }}</div>
               </sc-if>
               <div style="display:flex;gap:10px">
-                <button onClick="{{ submitContact }}" style="border:none;background:#1B2A41;color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600">Envoyer</button>
-                <button onClick="{{ closeContact }}" style="border:1px solid rgba(27,42,65,.16);background:#fff;color:#48566B;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:600">Annuler</button>
+                <button onClick="{{ submitContact }}" style="border:none;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:12px 18px;font-size:14px;font-weight:600">Envoyer</button>
+                <button onClick="{{ closeContact }}" style="border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);border-radius:var(--r-lg);padding:12px 16px;font-size:14px;font-weight:600">Annuler</button>
               </div>
             </sc-if>
             <sc-if value="{{ ctSent }}" hint-placeholder-val="{{ false }}">
-              <p style="margin:6px 0 18px;font-size:13.5px;color:#3E5064;line-height:1.6">Merci, votre message a été transmis à l'équipe Reeper. Nous vous répondrons à <strong>{{ ctEmail }}</strong> dans les meilleurs délais.</p>
-              <button onClick="{{ closeContact }}" style="border:none;background:#1B2A41;color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600">Fermer</button>
+              <p style="margin:6px 0 18px;font-size:13.5px;color:var(--ink-2);line-height:1.6">Merci, votre message a été transmis à l'équipe Reeper. Nous vous répondrons à <strong>{{ ctEmail }}</strong> dans les meilleurs délais.</p>
+              <button onClick="{{ closeContact }}" style="border:none;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:12px 18px;font-size:14px;font-weight:600">Fermer</button>
             </sc-if>
           </div>
         </div>
       </sc-if>
 
-      <div class="rp-mobile-nav" style="flex:none;background:#fff;border-top:1px solid rgba(27,42,65,.1);padding:8px 6px 12px;justify-content:space-around">
+      <div class="rp-mobile-nav" style="flex:none;background:#fff;border-top:1px solid var(--line);padding:8px 6px 12px;justify-content:space-around">
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
           <button onClick="{{ n.onClick }}" style="border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;min-height:44px;color:{{ n.fg }};flex:1;min-width:0">
-            <span style="width:16px;height:16px;border-radius:5px;background:{{ n.fg }};opacity:.85"></span>
-            <span style="font-size:10px;font-weight:{{ n.weight }};white-space:nowrap">{{ n.label }}</span>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.icon }}"></path></svg>
+            <span style="font-size:10.5px;font-weight:{{ n.weight }};white-space:nowrap">{{ n.label }}</span>
           </button>
         </sc-for>
       </div>
@@ -1078,8 +1078,14 @@ class Component extends DCLogic {
 
       nav: navDef.map(([label, key]) => {
         const on = s.view === key;
-        return { label, weight: on ? 600 : 400, fg: on ? "#1B2A41" : "#5A6B7E",
-          under: on ? "#D62839" : "transparent",
+        const NAV_ICONS = {
+          home: "M3 11.5 12 4l9 7.5M5.5 10v9.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V10",
+          report: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m-4-4h8",
+          track: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+        };
+        return { label, weight: on ? 700 : 600, fg: on ? "var(--ink)" : "var(--muted)",
+          icon: NAV_ICONS[key] || NAV_ICONS.home,
+          bg: on ? "var(--surface-2)" : "transparent",
           onClick: key === "track" ? goTrack : () => this.go(key) };
       }),
       loggedIn, notLoggedIn: !loggedIn,
