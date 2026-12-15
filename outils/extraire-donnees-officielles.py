@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""
+Récupère sur les géoportails publics des communes et régions vaudoises (GeoMapFish,
+services WFS ouverts) tout objet public identifiable : corbeilles, bancs, avaloirs,
+regards, hydrants, fontaines, WC, places de jeux, arbres, défibrillateurs, bornes de
+recharge, horodateurs, panneaux d'affichage…
+
+Écrit data/officiel-vaud.json (même format compact que data/mobilier-vaud.json) et
+data/officiel-sources.json (journal : portail, couche, nombre d'objets).
+
+Aucune clé : uniquement des services publics. Les portails qui ne répondent pas sont ignorés.
+"""
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+
+# Géoportails à sonder. Les noms de serveurs internes (ogcserver) sont découverts automatiquement.
+PORTAILS = [
+    ("Cartolacôte (district de Nyon)", "https://map.cartolacote.ch"),
+    ("Ville de Lausanne", "https://map.lausanne.ch"),
+    ("Nord vaudois", "https://www.mapnv.ch"),
+    ("Morges", "https://map.morges.ch"),
+    ("Région Morges", "https://map.regionmorges.ch"),
+    ("Yverdon-les-Bains", "https://map.yverdon-les-bains.ch"),
+    ("Pully", "https://map.pully.ch"),
+    ("Renens", "https://map.renens.ch"),
+    ("Ouest lausannois", "https://map.ouest-lausannois.ch"),
+    ("Vevey", "https://map.vevey.ch"),
+    ("Montreux", "https://map.montreux.ch"),
+    ("Riviera", "https://map.riviera.ch"),
+    ("Nyon", "https://map.nyon.ch"),
+    ("Gland", "https://map.gland.ch"),
+    ("Prilly", "https://map.prilly.ch"),
+    ("Lutry", "https://map.lutry.ch"),
+    ("Aigle", "https://map.aigle.ch"),
+    ("Payerne", "https://map.payerne.ch"),
+    ("Broye", "https://map.cobroye.ch"),
+    ("Lavaux-Oron", "https://map.lavaux-oron.ch"),
+    ("Gros-de-Vaud", "https://map.grosdevaud.ch"),
+]
+
+# Famille Reeper ← motif dans le nom de la couche
+FAMILLES = [
+    ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route"),
+    ("REG",   r"regards?_visite|regard_"),
+    ("ECL",   r"eclairage|candelab|lumin|lampadaire|point_lumineux"),
+    ("POUB",  r"corbeil|poubel|abfall"),
+    ("CHIEN", r"mobilier_sacs|robidog|sac.*chien|canin"),
+    ("BANC",  r"banc"),
+    ("WC",    r"wc_|toilet"),
+    ("FONT",  r"fontain"),
+    ("JEUX",  r"aires?_jeux|poi_jeu$|places?_de_jeux|place_jeux|jeux_enfant"),
+    ("HYD",   r"hydrant"),
+    ("ARBRE", r"arbres_communaux|arbres_public_(remarquables|fruitiers|autres|remplacement)|spadom_arbres|arbre_isole"),
+    ("DEFI",  r"defibril"),
+    ("RECH",  r"recharges?_electrique|borne.*recharge|ladestation"),
+    ("HORO",  r"horodateur"),
+    ("TRI",   r"eco_points|enterres_publics|points_collecte|dechetterie|ecopoint"),
+    ("PANN",  r"mobilier_panneaux|panneaux_affichage"),
+    ("VELO",  r"support_2roues|velo_parking|velo_pompe|borne_outils"),
+    ("BOITE", r"boites_echange"),
+]
+EXCLURE = r"_label|abattage|projet|ancien|_futur|cluster|_l$|lignes?_"
+
+LIBELLES = {
+    "AVAL": "Avaloir / grille", "REG": "Regard (couvercle)", "ECL": "Éclairage public",
+    "POUB": "Poubelle", "CHIEN": "Distributeur sacs à crottes", "BANC": "Banc public",
+    "WC": "Toilettes publiques", "FONT": "Fontaine", "JEUX": "Place de jeux",
+    "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
+    "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
+    "PANN": "Panneau d'affichage", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+}
+
+UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
+
+
+def lire(url, delai=120):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=delai) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def serveurs_ogc(base):
+    """GeoMapFish renvoie la liste de ses serveurs quand on en demande un qui n'existe pas."""
+    try:
+        lire(base + "/mapserv_proxy?SERVICE=WFS&REQUEST=GetCapabilities&ogcserver=__liste__", 30)
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode("utf-8", "replace")
+        m = re.search(r"existing: ([^)]+)\)", txt)
+        if m:
+            return [s.strip() for s in m.group(1).split(",")]
+    except Exception:
+        return []
+    return [None]
+
+
+def ch_vers_wgs(E, N):
+    y = (E - 2600000) / 1e6
+    x = (N - 1200000) / 1e6
+    lon = 2.6779094 + 4.728982 * y + 0.791484 * y * x + 0.1306 * y * x * x - 0.0436 * y ** 3
+    lat = 16.9023892 + 3.238272 * x - 0.270978 * y * y - 0.002528 * x * x - 0.0447 * y * y * x - 0.0140 * x ** 3
+    return round(lat * 100 / 36, 6), round(lon * 100 / 36, 6)
+
+
+def famille(nom):
+    n = nom.lower()
+    if re.search(EXCLURE, n):
+        return None
+    for code, motif in FAMILLES:
+        if re.search(motif, n):
+            return code
+    return None
+
+
+CHAMPS_INFO = r"^(num|no_?$|numero|no_objet|no_ident|ident|id_|nom|name|ref|type|genre|essence|nom_rue|rue|adresse|commune|nom_commune)"
+
+
+def objets(base, ogc, couche):
+    q = {"SERVICE": "WFS", "VERSION": "1.1.0", "REQUEST": "GetFeature", "TYPENAME": couche, "SRSNAME": "EPSG:2056"}
+    if ogc:
+        q["ogcserver"] = ogc
+    gml = lire(base + "/mapserv_proxy?" + urllib.parse.urlencode(q), 300)
+    for m in re.finditer(r"<gml:featureMember>(.*?)</gml:featureMember>", gml, re.S):
+        bloc = m.group(1)
+        fid = re.search(r'gml:id="[^"]*?\.?([^".]+)"', bloc)
+        pos = re.findall(r"<gml:pos(?:List)?[^>]*>([^<]+)<", bloc)
+        if not pos:
+            continue
+        nombres = [float(v) for v in " ".join(pos).split()]
+        xs, ys = nombres[0::2], nombres[1::2]
+        if not xs:
+            continue
+        E, N = sum(xs) / len(xs), sum(ys) / len(ys)
+        if E < 2400000 or N < 1000000:  # pas en MN95
+            continue
+        attrs = {}
+        for k, v in re.findall(r"<ms:([a-z0-9_]+)>([^<]{1,80})</ms:", bloc, re.I):
+            attrs[k.lower()] = v.strip()
+        yield (fid.group(1) if fid else ""), E, N, attrs
+
+
+def principal():
+    items, journal = [], []
+    vus = set()
+    for nom_portail, base in PORTAILS:
+        srv = serveurs_ogc(base)
+        if not srv:
+            print(f"{nom_portail} : injoignable", file=sys.stderr)
+            continue
+        for ogc in srv:
+            q = {"SERVICE": "WFS", "VERSION": "1.1.0", "REQUEST": "GetCapabilities"}
+            if ogc:
+                q["ogcserver"] = ogc
+            try:
+                cap = lire(base + "/mapserv_proxy?" + urllib.parse.urlencode(q), 60)
+            except Exception as e:
+                print(f"{nom_portail}/{ogc} : {e}", file=sys.stderr)
+                continue
+            couches = re.findall(r"<FeatureType[^>]*>\s*<Name>([^<]+)</Name>", cap)
+            for couche in couches:
+                code = famille(couche)
+                if not code:
+                    continue
+                cle = (base, couche)
+                if cle in vus:
+                    continue
+                vus.add(cle)
+                n = 0
+                try:
+                    for fid, E, N, attrs in objets(base, ogc, couche):
+                        lat, lon = ch_vers_wgs(E, N)
+                        info = [v for k, v in attrs.items() if re.match(CHAMPS_INFO, k) and v and v.lower() not in ("null", "none")]
+                        prefixe = re.sub(r"[^A-Z]", "", nom_portail.upper())[:3]
+                        items.append([code, lat, lon, f"{prefixe}{fid}", " · ".join(info[:3])[:90]])
+                        n += 1
+                except Exception as e:
+                    print(f"  {couche} : {e}", file=sys.stderr)
+                journal.append({"portail": nom_portail, "url": base, "serveur": ogc, "couche": couche, "famille": code, "objets": n})
+                print(f"{nom_portail} · {couche} → {code} : {n}", file=sys.stderr)
+                time.sleep(1)
+
+    # Doublons exacts (même objet publié dans deux couches)
+    uniques, deja = [], set()
+    for it in items:
+        k = (it[0], round(it[1], 5), round(it[2], 5))
+        if k in deja:
+            continue
+        deja.add(k)
+        uniques.append(it)
+
+    comptes = {}
+    for it in uniques:
+        comptes[it[0]] = comptes.get(it[0], 0) + 1
+    with open("data/officiel-vaud.json", "w", encoding="utf-8") as f:
+        json.dump({"maj": date.today().isoformat(), "source": "Géoportails publics des communes vaudoises",
+                   "types": LIBELLES, "comptes": comptes, "items": uniques}, f, ensure_ascii=False, separators=(",", ":"))
+    with open("data/officiel-sources.json", "w", encoding="utf-8") as f:
+        json.dump(journal, f, ensure_ascii=False, indent=1)
+    print(f"Total : {len(uniques)} objets officiels", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    principal()
