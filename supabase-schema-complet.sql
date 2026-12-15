@@ -180,3 +180,10 @@ begin
     execute format('create policy "public access" on %I for all using (true) with check (true)', t);
   end loop;
 end $$;
+
+-- Autorisations d'accès par l'API publique (comme dans la base d'origine).
+-- Les nouveaux projets Supabase ne les donnent plus automatiquement :
+-- sans elles, le site reçoit « permission denied ». Les règles ci-dessus
+-- (RLS) continuent de limiter ce qui est permis, suppression comprise.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on table accounts, reeps, messages, groups, communes_meta, contracts, commune_config, contacts to anon, authenticated, service_role;
