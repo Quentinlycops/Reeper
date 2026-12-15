@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Reeper · Vaud en 2D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./reeper-theme.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<style>
+  html,body{height:100%;margin:0;background:var(--map-night)}
+  #carte{position:fixed;inset:0;background:var(--map-night)}
+  .leaflet-container{font-family:var(--font-body);background:var(--map-night)}
+  .fond-sombre{filter:brightness(.78) contrast(1.08) saturate(.9)}
+  .fond-plan{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9)}
+
+  .verre{background:var(--map-glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid var(--map-glass-line);color:var(--map-glass-text);box-shadow:var(--shadow-pop)}
+
+  /* Bandeau du haut */
+  .bandeau{position:fixed;top:14px;left:14px;right:14px;z-index:1001;display:flex;align-items:center;gap:14px;pointer-events:none}
+  .logo{pointer-events:auto;display:flex;align-items:baseline;gap:10px;padding:10px 18px;border-radius:var(--r-pill);text-decoration:none}
+  .logo b{font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--map-glass-text)}
+  .logo b i{font-style:normal;color:var(--accent)}
+  .logo span{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--map-glass-muted)}
+  .recherche{pointer-events:auto;position:relative;width:min(420px,40vw)}
+  .recherche input{width:100%;font:inherit;font-size:14px;padding:11px 16px;border-radius:var(--r-pill);outline:none;color:var(--map-glass-text)}
+  .recherche input::placeholder{color:var(--map-glass-muted)}
+  .recherche input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-ring)}
+  .resultats{position:absolute;left:0;right:0;top:calc(100% + 6px);border-radius:var(--r-md);overflow:hidden;display:none}
+  .resultats button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:10px 14px;border:0;background:none;color:var(--map-glass-text);cursor:pointer}
+  .resultats button:hover{background:var(--map-glass-2)}
+  .compteur{pointer-events:auto;margin-left:auto;padding:9px 16px;border-radius:var(--r-pill);font-size:12.5px;color:var(--map-glass-muted)}
+  .compteur strong{color:var(--map-glass-text);font-size:15px;font-weight:800;margin-right:4px}
+
+  /* Panneau des couches */
+  .panneau{position:fixed;top:76px;left:14px;bottom:14px;width:318px;z-index:1000;display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden}
+  .corps{flex:1;overflow:auto;padding:8px 10px 10px;scrollbar-width:thin}
+  .groupe{margin-top:6px}
+  .groupe h3{margin:10px 8px 4px;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--map-glass-muted)}
+  .couche{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:var(--r-md);cursor:pointer;user-select:none}
+  .couche:hover{background:var(--map-glass-2)}
+  .couche input{position:absolute;opacity:0;pointer-events:none}
+  .point{width:10px;height:10px;border-radius:var(--r-pill);flex:none}
+  .couche .nom{flex:1;font-size:13px;font-weight:600}
+  .couche .nb{font-size:11.5px;color:var(--map-glass-muted);font-variant-numeric:tabular-nums}
+  .interrupteur{width:30px;height:17px;border-radius:var(--r-pill);background:var(--map-glass-line);position:relative;flex:none;transition:background .15s}
+  .interrupteur::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:var(--r-pill);background:var(--map-glass-muted);transition:transform .15s,background .15s}
+  .couche.on .interrupteur{background:var(--accent)}
+  .couche.on .interrupteur::after{transform:translateX(13px);background:var(--map-glass-text)}
+  .couche.vide{opacity:.4;cursor:default}
+  .fonds{display:flex;gap:6px;padding:4px 8px 6px;flex-wrap:wrap}
+  .fonds button{font:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:var(--r-pill);border:1px solid var(--map-glass-line);background:none;color:var(--map-glass-muted);cursor:pointer}
+  .fonds button.on{background:var(--map-glass-text);border-color:var(--map-glass-text);color:var(--map-night)}
+  .options{padding:2px 0 4px}
+  .sources{margin:10px 8px 0;font-size:11.5px;line-height:1.55;color:var(--map-glass-muted)}
+  .sources strong{color:var(--map-glass-text)}
+  .sources ul{margin:6px 0 8px;padding-left:16px}
+  .bouton-panneau{display:none}
+
+  /* Grappes */
+  .grappe{display:flex;align-items:center;justify-content:center;border-radius:var(--r-pill);background:var(--map-glass);color:var(--map-glass-text);
+    border:1.5px solid var(--map-glass-line);font-weight:800;font-size:11.5px;font-family:var(--font-body);backdrop-filter:blur(6px)}
+
+  /* Fiche */
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--map-glass);color:var(--map-glass-text);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--map-glass-line);box-shadow:var(--shadow-pop)}
+  .leaflet-popup-content-wrapper{border-radius:var(--r-lg)}
+  .leaflet-container a.leaflet-popup-close-button{color:var(--map-glass-muted)}
+  .leaflet-popup-content{margin:16px 18px;min-width:240px;font-family:var(--font-body)}
+  .fiche .type{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--map-glass-muted)}
+  .fiche .ident{font-size:17px;font-weight:800;margin:6px 0 2px;letter-spacing:.01em}
+  .fiche dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:10px 0 14px;font-size:12.5px}
+  .fiche dt{color:var(--map-glass-muted)}
+  .fiche dd{margin:0;font-weight:600}
+  .fiche .signaler{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 14px;border-radius:var(--r-md);background:var(--accent);color:var(--map-glass-text)}
+  .fiche .signaler:hover{filter:brightness(1.08)}
+  .fiche .liens{display:flex;justify-content:space-between;margin-top:10px}
+  .fiche .liens a,.fiche .liens button{color:var(--map-glass-muted);font:inherit;font-size:11.5px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+  .leaflet-bar a,.leaflet-control-zoom a{background:var(--map-glass);color:var(--map-glass-text);border-color:var(--map-glass-line)}
+  .leaflet-control-attribution,.leaflet-control-scale-line{background:var(--map-glass)!important;color:var(--map-glass-muted)!important;border-color:var(--map-glass-line)!important}
+  .leaflet-control-attribution a{color:var(--map-glass-text)}
+  .leaflet-top.leaflet-right{top:62px}
+
+  .chargement{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1100;padding:14px 22px;border-radius:var(--r-pill);font-weight:700;font-size:14px}
+
+  @media (max-width:760px){
+    .bandeau{flex-wrap:wrap;gap:8px}
+    .logo span,.compteur{display:none}
+    .recherche{flex:1;width:auto}
+    .panneau{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:58vh;transition:transform .25s}
+    .panneau.ferme{transform:translateY(calc(100% - 46px))}
+    .bouton-panneau{display:block;font:inherit;font-size:12.5px;font-weight:800;padding:13px;border:0;border-bottom:1px solid var(--map-glass-line);background:none;color:var(--map-glass-text);cursor:pointer}
+  }
+</style>
+</head>
+<body>
+<div id="carte" aria-label="Carte du canton de Vaud"></div>
+
+<header class="bandeau">
+  <a class="logo verre" href="./Reeper Web.dc.html"><b>Reeper<i>.</i></b><span>Vaud 2D</span></a>
+  <div class="recherche">
+    <input class="verre" id="recherche" type="search" placeholder="Rechercher une adresse, une commune…" autocomplete="off">
+    <div class="resultats verre" id="resultats"></div>
+  </div>
+  <div class="compteur verre"><strong id="total">…</strong>objets publics affichés</div>
+</header>
+
+<aside class="panneau verre ferme" id="panneau">
+  <button class="bouton-panneau" id="basculer">Couches et fonds de carte</button>
+  <div class="corps">
+    <div class="groupe"><h3>Fond de carte</h3><div class="fonds" id="fonds"></div>
+      <div class="options" id="options"></div></div>
+    <div id="couches"></div>
+    <div class="sources" id="sources"></div>
+  </div>
+</aside>
+<div class="chargement verre" id="chargement">Chargement des données…</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+(function () {
+  "use strict";
+  var css = getComputedStyle(document.documentElement);
+  function v(nom) { return css.getPropertyValue(nom).trim(); }
+  function couleur(code) { return v("--map-" + code.toLowerCase()) || v("--map-glass-muted"); }
+
+  var GROUPES = [
+    ["Éclairage et réseaux", ["ECL", "AVAL", "REG", "HYD"]],
+    ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "BOITE", "HORO", "ABRI", "VELO"]],
+    ["Loisirs et services", ["JEUX", "FONT", "EAU", "WC", "TRI", "DEFI", "RECH"]],
+    ["Nature", ["ARBRE"]]
+  ];
+  // Couches très denses : masquées au départ (on les allume à la demande)
+  var MASQUES = { REG: true, HYD: true, ARBRE: true, VELO: true, PANN: true };
+
+  var FONDS = {
+    sat: { nom: "Satellite", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg", natif: 20, classe: "fond-sombre" },
+    nuit: { nom: "Plan nuit", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg", natif: 18, classe: "fond-plan" },
+    carte: { nom: "Carte nationale", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg", natif: 18, classe: "" },
+    rues: { nom: "Rues", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", natif: 19, classe: "" }
+  };
+  var SURCOUCHES = {
+    relief: { nom: "Relief", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissalti3d-reliefschattierung/default/current/3857/{z}/{x}/{y}.png", opacite: .35, actif: true },
+    communes: { nom: "Limites communales", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill/default/current/3857/{z}/{x}/{y}.png", opacite: .7, actif: true }
+  };
+
+  var carte = L.map("carte", { zoomControl: false, preferCanvas: true, minZoom: 8, maxZoom: 21 }).setView([46.6, 6.62], 9);
+  L.control.zoom({ position: "topright" }).addTo(carte);
+  L.control.scale({ position: "bottomright", imperial: false }).addTo(carte);
+  carte.attributionControl.setPrefix(false);
+  carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Objets © communes vaudoises, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
+
+  var coucheFond = null;
+  function choisirFond(cle) {
+    if (coucheFond) carte.removeLayer(coucheFond);
+    var f = FONDS[cle];
+    coucheFond = L.tileLayer(f.url, { maxNativeZoom: f.natif, maxZoom: 21, className: f.classe }).addTo(carte);
+    coucheFond.bringToBack();
+    document.querySelectorAll("#fonds button").forEach(function (b) { b.classList.toggle("on", b.dataset.cle === cle); });
+  }
+  Object.keys(FONDS).forEach(function (cle) {
+    var b = document.createElement("button");
+    b.textContent = FONDS[cle].nom; b.dataset.cle = cle;
+    b.onclick = function () { choisirFond(cle); };
+    document.getElementById("fonds").appendChild(b);
+  });
+  choisirFond("sat");
+
+  function interrupteur(parent, nom, actif, nb, code, onchange) {
+    var lab = document.createElement("label");
+    lab.className = "couche" + (actif ? " on" : "") + (nb === 0 ? " vide" : "");
+    lab.innerHTML = '<input type="checkbox"' + (actif ? " checked" : "") + (nb === 0 ? " disabled" : "") + ">" +
+      (code ? '<span class="point" style="background:' + couleur(code) + ";box-shadow:0 0 8px " + couleur(code) + '"></span>' : "") +
+      '<span class="nom">' + nom + "</span>" + (nb != null ? '<span class="nb">' + nb.toLocaleString("fr-CH") + "</span>" : "") +
+      '<span class="interrupteur"></span>';
+    var cb = lab.querySelector("input");
+    cb.onchange = function () { lab.classList.toggle("on", cb.checked); onchange(cb.checked); };
+    if (code) lab.dataset.code = code;
+    parent.appendChild(lab);
+    return cb;
+  }
+  Object.keys(SURCOUCHES).forEach(function (cle) {
+    var s = SURCOUCHES[cle];
+    var couche = L.tileLayer(s.url, { opacity: s.opacite, maxNativeZoom: 18, maxZoom: 21 });
+    if (s.actif) couche.addTo(carte);
+    interrupteur(document.getElementById("options"), s.nom, s.actif, null, null, function (on) { if (on) carte.addLayer(couche); else carte.removeLayer(couche); });
+  });
+
+  // Contour du canton et voile sur l'extérieur
+  fetch("./data/canton-vaud.geojson").then(function (r) { return r.json(); }).then(function (f) {
+    var monde = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
+    var trous = f.geometry.coordinates.map(function (poly) { return poly[0].map(function (p) { return [p[1], p[0]]; }); });
+    L.polygon([monde].concat(trous), { stroke: false, fillColor: v("--map-night"), fillOpacity: .55, interactive: false }).addTo(carte);
+    L.geoJSON(f, { style: { color: v("--map-glass-text"), weight: 1.5, opacity: .8, fill: false }, interactive: false }).addTo(carte);
+  });
+
+  function echapper(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function identifiant(it) { return "VD-" + it[0] + "-" + it[3]; }
+  function lienSignaler(it, libelle) {
+    var objet = libelle + " " + identifiant(it) + (it[4] ? " (" + it[4] + ")" : "");
+    return "./Reeper%20Web.dc.html?signaler=1&lat=" + it[1] + "&lon=" + it[2] + "&objet=" + encodeURIComponent(objet);
+  }
+  function lienSource(it, src) {
+    if (src.osm) { var t = { n: "node", w: "way", r: "relation" }[it[3][0]]; return '<a href="https://www.openstreetmap.org/' + t + "/" + it[3].slice(1) + '" target="_blank" rel="noopener">Corriger la donnée</a>'; }
+    return "<span></span>";
+  }
+
+  var cacheCommune = {};
+  function communeDe(lat, lon) {
+    var cle = lat.toFixed(4) + "," + lon.toFixed(4);
+    if (cacheCommune[cle]) return Promise.resolve(cacheCommune[cle]);
+    return fetch("https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&geometry=" + lon + "," + lat +
+      "&sr=4326&tolerance=0&returnGeometry=false&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var res = (d.results || []).sort(function (a, b) { return (b.attributes.jahr || 0) - (a.attributes.jahr || 0); })[0];
+        return (cacheCommune[cle] = res ? res.attributes.gemname : "—");
+      }).catch(function () { return "—"; });
+  }
+
+  var PORTAILS = { CAR: "Cartolacôte (district de Nyon)", VIL: "Ville de Lausanne", NOR: "Géoportail du Nord vaudois", ROL: "Commune de Rolle, plan d'éclairage 2013" };
+  function nomSource(it, src) { return (!src.osm && PORTAILS[it[3].slice(0, 3)]) || src.nom; }
+
+  function ouvrir(m, it, libelle, src) {
+    var html = '<div class="fiche"><div class="type"><span class="point" style="background:' + couleur(it[0]) + '"></span>' + echapper(libelle) + "</div>" +
+      '<div class="ident">' + echapper(identifiant(it)) + "</div><dl>" +
+      (it[4] ? "<dt>Détail</dt><dd>" + echapper(it[4]) + "</dd>" : "") +
+      '<dt>Commune</dt><dd class="commune">…</dd>' +
+      "<dt>Source</dt><dd>" + echapper(nomSource(it, src)) + "</dd>" +
+      "<dt>Position</dt><dd>" + it[1].toFixed(5) + ", " + it[2].toFixed(5) + "</dd></dl>" +
+      '<a class="signaler" href="' + lienSignaler(it, libelle) + '">Signaler cet élément</a>' +
+      '<div class="liens"><button class="copier" type="button">Copier le lien</button>' + lienSource(it, src) + "</div></div>";
+    m.bindPopup(html, { maxWidth: 300 }).openPopup();
+    var el = m.getPopup().getElement();
+    history.replaceState(null, "", "#" + identifiant(it));
+    communeDe(it[1], it[2]).then(function (nom) { var dd = el && el.querySelector(".commune"); if (dd) dd.textContent = nom; });
+    var b = el && el.querySelector(".copier");
+    if (b) b.onclick = function () {
+      var url = location.href.split("#")[0] + "#" + identifiant(it);
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = "Lien copié"; }).catch(function () { prompt("Lien de l'élément :", url); });
+    };
+  }
+
+  function grappe(cl) {
+    var n = cl.getChildCount(), t = n < 100 ? 30 : n < 1000 ? 38 : 46;
+    return L.divIcon({ html: '<div class="grappe" style="width:' + t + "px;height:" + t + 'px">' + (n >= 1000 ? Math.round(n / 100) / 10 + "k" : n) + "</div>", className: "", iconSize: [t, t] });
+  }
+  var tous = L.markerClusterGroup({ chunkedLoading: true, disableClusteringAtZoom: 18, maxClusterRadius: 60, showCoverageOnHover: false, iconCreateFunction: grappe }).addTo(carte);
+
+  var SOURCES = [
+    { fichier: "./data/officiel-vaud.json", nom: "Géoportail communal", officiel: true },
+    { fichier: "./data/plans-communaux.json", nom: "Plan officiel de la commune", officiel: true },
+    { fichier: "./data/mobilier-vaud.json", nom: "OpenStreetMap", osm: true }
+  ];
+
+  Promise.all(SOURCES.map(function (s) {
+    return fetch(s.fichier).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  })).then(function (res) {
+    var types = {}, parType = {}, parId = {}, actifs = {}, differes = {}, chargement = null;
+    var detailSources = [];
+    function ajouter(d, src) {
+      d.items.forEach(function (it) {
+        var id = identifiant(it);
+        if (parId[id]) return;
+        var lib = d.types[it[0]] || it[0];
+        var m = L.circleMarker([it[1], it[2]], { radius: src.officiel ? 5.5 : 5, color: couleur(it[0]), opacity: .35, weight: 5, fillColor: couleur(it[0]), fillOpacity: .95 });
+        m.on("click", function () { ouvrir(m, it, lib, src); });
+        (parType[it[0]] = parType[it[0]] || []).push(m);
+        parId[id] = { m: m, it: it, lib: lib, src: src };
+      });
+    }
+    res.forEach(function (d, i) {
+      if (!d) return;
+      var src = SOURCES[i];
+      if (d.libelle) src.nom = d.libelle;
+      Object.keys(d.types).forEach(function (k) { types[k] = types[k] || d.types[k]; });
+      var nbTotal = d.items.length;
+      Object.keys(d.differes || {}).forEach(function (c) { differes[c] = { nb: d.differes[c], fichier: d.fichier_differe, src: src }; nbTotal += d.differes[c]; });
+      detailSources.push("<li><strong>" + echapper(src.nom) + "</strong> : " + nbTotal.toLocaleString("fr-CH") + " objets</li>");
+      ajouter(d, src);
+    });
+    // Couches lourdes (regards, hydrants, arbres) : téléchargées au premier affichage
+    function chargerDifferes(code) {
+      var info = differes[code];
+      if (!info) return Promise.resolve();
+      if (!chargement) chargement = fetch(info.fichier).then(function (r) { return r.json(); }).then(function (d) {
+        ajouter(d, info.src);
+        Object.keys(differes).forEach(function (c) { if (differes[c].fichier === info.fichier) delete differes[c]; });
+      });
+      return chargement;
+    }
+
+    function afficher(code, on) {
+      if (on && differes[code]) { document.getElementById("total").textContent = "…"; chargerDifferes(code).then(function () { afficher(code, true); }); return; }
+      if (!!actifs[code] === on || !parType[code]) return;
+      actifs[code] = on;
+      if (on) tous.addLayers(parType[code]); else tous.removeLayers(parType[code]);
+      majTotal();
+    }
+    function majTotal() {
+      var n = 0; Object.keys(actifs).forEach(function (c) { if (actifs[c]) n += parType[c].length; });
+      document.getElementById("total").textContent = n.toLocaleString("fr-CH");
+    }
+    var zone = document.getElementById("couches");
+    var places = {};
+    GROUPES.forEach(function (g) {
+      var div = document.createElement("div"); div.className = "groupe";
+      div.innerHTML = "<h3>" + g[0] + "</h3>";
+      g[1].forEach(function (code) {
+        if (!types[code]) return;
+        var nb = (parType[code] || []).length + (differes[code] ? differes[code].nb : 0), on = nb > 0 && !MASQUES[code];
+        places[code] = interrupteur(div, echapper(types[code]), on, nb, code, function (x) { afficher(code, x); });
+        if (on) afficher(code, true);
+      });
+      zone.appendChild(div);
+    });
+    majTotal();
+
+    document.getElementById("sources").innerHTML = "<strong>D'où viennent ces objets ?</strong><ul>" + detailSources.join("") + "</ul>" +
+      "Les communes ne publient pas toutes leur inventaire : là où il manque, les objets viennent de la carte collaborative OpenStreetMap et peuvent être incomplets.";
+
+    document.getElementById("chargement").remove();
+    function allerA(id) {
+      id = decodeURIComponent(id || "");
+      var o = parId[id];
+      if (!o) {
+        var code = id.split("-")[1];
+        if (differes[code]) chargerDifferes(code).then(function () { if (parId[id]) allerA(id); });
+        return;
+      }
+      if (!actifs[o.it[0]] && places[o.it[0]]) { places[o.it[0]].checked = true; places[o.it[0]].onchange(); }
+      tous.zoomToShowLayer(o.m, function () { ouvrir(o.m, o.it, o.lib, o.src); });
+    }
+    allerA(location.hash.slice(1));
+    window.addEventListener("hashchange", function () { allerA(location.hash.slice(1)); });
+  });
+
+  // Recherche d'adresse (service public de la Confédération)
+  var champ = document.getElementById("recherche"), resultats = document.getElementById("resultats"), minuterie = null;
+  champ.addEventListener("input", function () {
+    clearTimeout(minuterie);
+    var q = champ.value.trim();
+    if (q.length < 3) { resultats.style.display = "none"; return; }
+    minuterie = setTimeout(function () {
+      fetch("https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&origins=address,gg25,zipcode&limit=6&sr=4326&searchText=" + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          resultats.innerHTML = "";
+          (d.results || []).forEach(function (r) {
+            var a = r.attrs, b = document.createElement("button");
+            b.innerHTML = a.label;
+            b.onclick = function () { resultats.style.display = "none"; champ.value = b.textContent; carte.setView([a.lat, a.lon], a.origin === "address" ? 19 : 15); };
+            resultats.appendChild(b);
+          });
+          resultats.style.display = d.results && d.results.length ? "block" : "none";
+        }).catch(function () {});
+    }, 250);
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".recherche")) resultats.style.display = "none"; });
+  var panneau = document.getElementById("panneau");
+  if (window.innerWidth > 760) panneau.classList.remove("ferme");
+  document.getElementById("basculer").onclick = function () { panneau.classList.toggle("ferme"); };
+})();
+</script>
+</body>
+</html>
