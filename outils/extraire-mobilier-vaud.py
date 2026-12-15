@@ -34,7 +34,6 @@ TYPES = {
     "TRI":   ("Point de collecte / tri",   'nwr[amenity=recycling](area.v);'),
     "CHIEN": ("Distributeur sacs à crottes", 'nwr[vending=excrement_bags](area.v);'),
     "ABRI":  ("Abribus",                   'nwr[amenity=shelter][shelter_type=public_transport](area.v);'),
-    "VELO":  ("Stationnement vélos",       'nwr[amenity=bicycle_parking](area.v);'),
     "HYD":   ("Borne hydrante",            'node[emergency=fire_hydrant](area.v);'),
 }
 
@@ -47,7 +46,11 @@ def interroger(requete):
             try:
                 req = urllib.request.Request(url, data=corps, headers={"User-Agent": "reeper-carte-vaud/1.0"})
                 with urllib.request.urlopen(req, timeout=300) as r:
-                    return json.load(r)
+                    res = json.load(r)
+                # Overpass répond parfois « 200 » avec une remarque d'erreur et une liste vide : on réessaie.
+                if "error" in (res.get("remark") or "").lower() or "timed out" in (res.get("remark") or ""):
+                    raise RuntimeError(res["remark"])
+                return res
             except Exception as e:  # serveur saturé : on passe au suivant
                 derniere = e
                 print(f"  {url} : {e}", file=sys.stderr)

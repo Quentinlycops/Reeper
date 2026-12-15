@@ -863,6 +863,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    this._openFromMapLink();
     this._wireMap();
     Store.startAutoSync();
     window.addEventListener("reeper:sync", this._onSync = () => this.forceUpdate());
@@ -870,6 +871,21 @@ class Component extends DCLogic {
   componentDidUpdate() { this._wireMap(); }
   componentWillUnmount() {
     if (this._onSync) window.removeEventListener("reeper:sync", this._onSync);
+  }
+
+  // Lien venant de la carte du mobilier (carte-vaud.html) : ?signaler=1&lat=…&lon=…&objet=…
+  // On ouvre directement un signalement, déjà placé sur l'élément choisi.
+  _openFromMapLink() {
+    const q = new URLSearchParams(window.location.search);
+    const lat = parseFloat(q.get("lat")), lon = parseFloat(q.get("lon"));
+    if (!q.get("signaler") || !isFinite(lat) || !isFinite(lon)) return;
+    const objet = (q.get("objet") || "").slice(0, 160);
+    history.replaceState(null, "", window.location.pathname);
+    Store.syncPull();
+    this.setState({ view: "report", step: "photo", cat: null, leaf: null, path: [], geo: true, geoLat: lat, geoLon: lon, addrText: "", addrNum: "", streetOpen: false, communeGuess: null, communeText: null, communeManual: false, desc: objet ? "Élément concerné : " + objet + "\n" : "", photoUrls: [], photoStepError: "", createdPoints: 0 });
+    Store.reverseGeocode(lat, lon).then((res) => {
+      this.setState({ addrText: res.street || res.address, addrNum: res.houseNumber || "", communeGuess: res.commune || res.town || null });
+    }).catch(() => {});
   }
 
   _wireMap() {
