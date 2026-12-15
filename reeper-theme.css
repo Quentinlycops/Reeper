@@ -44,6 +44,7 @@
   --shadow-card:0 1px 2px rgba(20,33,61,.04), 0 14px 34px -20px rgba(20,33,61,.20);
   --shadow-pop:0 18px 44px -14px rgba(20,33,61,.30);
   --shadow-modal:0 36px 90px -24px rgba(20,33,61,.45);
+  --scrim:rgba(20,33,61,.46);    /* voile derrière une fenêtre au premier plan */
 
   /* Typographie */
   --font-body:'Manrope','Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;
