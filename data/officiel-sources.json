@@ -1,0 +1,634 @@
+[
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ass_regards_visite_geo",
+  "famille": "REG",
+  "objets": 26036
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ass_chambre_grille_geo",
+  "famille": "AVAL",
+  "objets": 13568
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ass_autres_ouvrages_fontaines",
+  "famille": "FONT",
+  "objets": 250
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_aires_jeux",
+  "famille": "JEUX",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "dec_points_collecte_eco_points",
+  "famille": "TRI",
+  "objets": 24
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "dec_points_collecte_composts",
+  "famille": "TRI",
+  "objets": 1
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "dec_points_collecte_enterres_publics",
+  "famille": "TRI",
+  "objets": 120
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "eau_hydrants_eca",
+  "famille": "HYD",
+  "objets": 24438
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_commercial",
+  "famille": "PANN",
+  "objets": 27
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_culture",
+  "famille": "PANN",
+  "objets": 23
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_libre",
+  "famille": "PANN",
+  "objets": 5
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_pilier",
+  "famille": "PANN",
+  "objets": 7
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_plan",
+  "famille": "PANN",
+  "objets": 6
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_police",
+  "famille": "PANN",
+  "objets": 22
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_politique",
+  "famille": "PANN",
+  "objets": 14
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_panneaux_evenementiel",
+  "famille": "PANN",
+  "objets": 4
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_corbeilles_all",
+  "famille": "POUB",
+  "objets": 492
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_wc_publics",
+  "famille": "WC",
+  "objets": 12
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_mobilier_sacs",
+  "famille": "CHIEN",
+  "objets": 137
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_bancs",
+  "famille": "BANC",
+  "objets": 407
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_boites_echange",
+  "famille": "BOITE",
+  "objets": 12
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ep_fontaines",
+  "famille": "FONT",
+  "objets": 82
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ev_arbres_communaux_remarquables_cantonaux",
+  "famille": "ARBRE",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ev_arbres_communaux_remarquables_locaux",
+  "famille": "ARBRE",
+  "objets": 293
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ev_arbres_communaux_fruitiers",
+  "famille": "ARBRE",
+  "objets": 201
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ev_arbres_communaux_compensatoires",
+  "famille": "ARBRE",
+  "objets": 0
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "ev_arbres_communaux_ordinaires",
+  "famille": "ARBRE",
+  "objets": 2796
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_jeu",
+  "famille": "JEUX",
+  "objets": 48
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "mob_recharges_electriques",
+  "famille": "RECH",
+  "objets": 158
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "mob_support_2roues",
+  "famille": "VELO",
+  "objets": 153
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "secu_defibrillateurs",
+  "famille": "DEFI",
+  "objets": 1178
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "sta_horodateurs_0",
+  "famille": "HORO",
+  "objets": 50
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "sta_horodateurs_1",
+  "famille": "HORO",
+  "objets": 50
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "sta_horodateurs_2",
+  "famille": "HORO",
+  "objets": 50
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "sta_horodateurs_3",
+  "famille": "HORO",
+  "objets": 50
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "sta_horodateurs_4_11",
+  "famille": "HORO",
+  "objets": 50
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "mobilite_banc_public",
+  "famille": "BANC",
+  "objets": 1390
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "mobilite_horodateurs_public",
+  "famille": "HORO",
+  "objets": 359
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "mobilite_velo_borne_outils",
+  "famille": "VELO",
+  "objets": 2
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "mobilite_velo_parking",
+  "famille": "VELO",
+  "objets": 1183
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "mobilite_velo_pompe",
+  "famille": "VELO",
+  "objets": 43
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "spadom_arbres",
+  "famille": "ARBRE",
+  "objets": 0
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "envconst_arbres_public_remarquables",
+  "famille": "ARBRE",
+  "objets": 140
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "envconst_arbres_public_fruitiers",
+  "famille": "ARBRE",
+  "objets": 1190
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "envconst_arbres_public_remplacement",
+  "famille": "ARBRE",
+  "objets": 787
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "envconst_arbres_public_autres",
+  "famille": "ARBRE",
+  "objets": 27948
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "planville_wc_public",
+  "famille": "WC",
+  "objets": 37
+ },
+ {
+  "portail": "Ville de Lausanne",
+  "url": "https://map.lausanne.ch",
+  "serveur": "source for image/png",
+  "couche": "planville_gofontaine",
+  "famille": "FONT",
+  "objets": 560
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_place_jeux_mapserver",
+  "famille": "JEUX",
+  "objets": 41
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_banc_mapserver",
+  "famille": "BANC",
+  "objets": 899
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "SEY_eclairage_dynamique",
+  "famille": "ECL",
+  "objets": 147
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_banc_edit",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_fontaine_edit",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_wc_edit",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_poubelle",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_robidog",
+  "famille": "CHIEN",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_fontaine",
+  "famille": "FONT",
+  "objets": 79
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_wc_public",
+  "famille": "WC",
+  "objets": 43
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_dechetterie",
+  "famille": "TRI",
+  "objets": 15
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_place_jeux",
+  "famille": "JEUX",
+  "objets": 41
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_defibrillator",
+  "famille": "DEFI",
+  "objets": 18
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_fontaine",
+  "famille": "FONT",
+  "objets": 109
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_station_recharge_electrique",
+  "famille": "RECH",
+  "objets": 32
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "BDBH_ECA",
+  "couche": "borne_hydrante",
+  "famille": "HYD",
+  "objets": 24581
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-cadsout",
+  "couche": "eclairage_public_traces_public",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "banc_regional",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_yvonand",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_grandson",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_poubelle_commune",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_chien",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_ste_croix",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_banc",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "fontaine_regional",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_poubelle_magasin",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_sans_acces_handicape",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_avec_acces_handicape",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "wc_sans_acces_handicape_regional",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "wc_avec_acces_handicape_regional",
+  "famille": "WC",
+  "objets": 0
+ }
+]
