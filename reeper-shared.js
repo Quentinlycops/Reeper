@@ -17,8 +17,8 @@
   var PASSWORDLESS = true;
 
   // --- Supabase sync (shared data across devices) ---------------------------
-  var SUPABASE_URL = "https://pkrwypwpmfdtpzphqjop.supabase.co";
-  var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrcnd5cHdwbWZkdHB6cGhxam9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1NzQ3NzEsImV4cCI6MjEwMzE1MDc3MX0.9IuieaGdsEtMX5BSi2y5B7RkY2q9Npciu2xMnxdiI7A";
+  var SUPABASE_URL = "https://vhvugbgjqhgwjyvsukds.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_D4Z3U17nFqt_i4HXvR71FA_yBIPiHXc";
   var SYNC_ON = !!(SUPABASE_URL && SUPABASE_KEY);
 
   function sbHeaders(extra) {
