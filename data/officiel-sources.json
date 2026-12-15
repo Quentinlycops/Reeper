@@ -630,5 +630,13 @@
   "couche": "wc_avec_acces_handicape_regional",
   "famille": "WC",
   "objets": 0
+ },
+ {
+  "portail": "Office fédéral des transports",
+  "url": "https://api3.geo.admin.ch",
+  "serveur": null,
+  "couche": "ch.bav.haltestellen-oev",
+  "famille": "ARRET",
+  "objets": 2909
  }
 ]

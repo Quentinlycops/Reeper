@@ -73,7 +73,7 @@ LIBELLES = {
     "WC": "Toilettes publiques", "FONT": "Fontaine", "JEUX": "Place de jeux",
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
-    "PANN": "Panneau d'affichage", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "PANN": "Panneau d'affichage", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -144,6 +144,58 @@ def objets(base, ogc, couche):
         yield (fid.group(1) if fid else ""), E, N, attrs
 
 
+def dans_canton(lat, lon, polys):
+    """Test point-dans-polygone (contour du canton, data/canton-vaud.geojson)."""
+    for poly in polys:
+        anneau, dedans = poly[0], False
+        j = len(anneau) - 1
+        for i in range(len(anneau)):
+            xi, yi = anneau[i]; xj, yj = anneau[j]
+            if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi + 1e-12) + xi:
+                dedans = not dedans
+            j = i
+        if dedans:
+            return True
+    return False
+
+
+def arrets_transports(journal):
+    """Arrêts de transports publics (Office fédéral des transports, via api3.geo.admin.ch)."""
+    polys = json.load(open("data/canton-vaud.geojson", encoding="utf-8"))["geometry"]["coordinates"]
+    vus, sortie = set(), []
+    for E0 in range(2490000, 2600000, 10000):
+        for N0 in range(1110000, 1210000, 10000):
+            offset = 0
+            while True:
+                url = ("https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryEnvelope"
+                       f"&geometry={E0},{N0},{E0 + 10000},{N0 + 10000}&sr=2056&tolerance=0&layers=all:ch.bav.haltestellen-oev"
+                       f"&returnGeometry=true&geometryFormat=geojson&limit=200&offset={offset}&imageDisplay=1,1,1&mapExtent=0,0,1,1")
+                try:
+                    res = json.loads(lire(url, 60)).get("results", [])
+                except Exception as e:
+                    print(f"  arrêts {E0},{N0} : {e}", file=sys.stderr)
+                    break
+                for f in res:
+                    pr = f.get("properties", {})
+                    if f["id"] in vus or not pr.get("name") or "hors service" in (pr.get("betriebspunkttyp_fr") or ""):
+                        continue
+                    vus.add(f["id"])
+                    c = f["geometry"]["coordinates"]
+                    E, N = (c[0] if isinstance(c[0], list) else c)[:2]
+                    lat, lon = ch_vers_wgs(E, N)
+                    if not dans_canton(lat, lon, polys):
+                        continue
+                    info = " · ".join(x for x in [pr.get("name"), pr.get("verkehrsmittel_fr"), pr.get("tuabkuerzung")] if x)
+                    sortie.append(["ARRET", lat, lon, f"OFT{f['id']}", info[:90]])
+                if len(res) < 200:
+                    break
+                offset += 200
+    journal.append({"portail": "Office fédéral des transports", "url": "https://api3.geo.admin.ch", "serveur": None,
+                    "couche": "ch.bav.haltestellen-oev", "famille": "ARRET", "objets": len(sortie)})
+    print(f"Arrêts de transports publics : {len(sortie)}", file=sys.stderr)
+    return sortie
+
+
 def principal():
     items, journal = [], []
     vus = set()
@@ -183,6 +235,8 @@ def principal():
                 journal.append({"portail": nom_portail, "url": base, "serveur": ogc, "couche": couche, "famille": code, "objets": n})
                 print(f"{nom_portail} · {couche} → {code} : {n}", file=sys.stderr)
                 time.sleep(1)
+
+    items += arrets_transports(journal)
 
     # Doublons exacts (même objet publié dans deux couches)
     uniques, deja = [], set()

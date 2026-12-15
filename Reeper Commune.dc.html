@@ -2571,6 +2571,15 @@ class Component extends DCLogic {
           this.setState({ nrAddrText: res.street || res.address, nrAddrNum: res.houseNumber || "", nrCommuneManual: false, nrCommuneText: null, nrCommune: res.commune || res.town || this.state.nrCommune });
         }).catch(() => {});
       });
+      // Objet public touché sur la carte : l'agent se place dessus et l'identifiant est noté dans la description.
+      nr.addEventListener("reeper-map:object-picked", (e) => {
+        const o = e.detail;
+        const ligne = "Élément concerné : " + o.label + " " + o.id + (o.info ? " (" + o.info + ")" : "");
+        this.setState({ nrLat: o.lat, nrLon: o.lon, nrDesc: ligne + (this.state.nrDesc ? "\n" + this.state.nrDesc.split("\n").filter((l) => l.indexOf("Élément concerné : ") !== 0).join("\n") : "") });
+        Store.reverseGeocode(o.lat, o.lon).then((res) => {
+          this.setState({ nrAddrText: res.street || res.address, nrAddrNum: res.houseNumber || "", nrCommuneManual: false, nrCommuneText: null, nrCommune: res.commune || res.town || this.state.nrCommune });
+        }).catch(() => {});
+      });
     }
   }
 
