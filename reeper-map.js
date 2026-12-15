@@ -60,6 +60,11 @@
     return window.__reeperObjets;
   }
 
+  function chargerCommunes() {
+    if (!window.__reeperCommunes) window.__reeperCommunes = fetch("./data/communes-vaud.json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    return window.__reeperCommunes;
+  }
+
   function variable(nom) { return getComputedStyle(document.documentElement).getPropertyValue(nom).trim(); }
 
   var stylesheet =
@@ -71,6 +76,7 @@
     ".aide{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:1000;font-size:11.5px;font-weight:600;color:var(--ink);background:var(--surface);border-radius:var(--r-pill);padding:6px 12px;box-shadow:var(--shadow-card);pointer-events:none;white-space:nowrap}" +
     ".attr{position:absolute;bottom:4px;right:6px;font-size:9.5px;color:var(--ink-3);background:var(--surface);opacity:.85;border-radius:4px;padding:2px 6px;z-index:1000;pointer-events:none}" +
     ".leaflet-container{background:var(--surface-3);font-family:inherit}" +
+    ".nom-commune{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:var(--surface);opacity:.6;text-shadow:0 1px 3px var(--ink),0 0 10px var(--ink);pointer-events:none;transform:translate(-50%,-50%)}" +
     ".leaflet-tooltip{font-family:inherit;font-size:12px;font-weight:600;border-radius:var(--r-md);color:var(--ink)}";
 
   class ReeperMapEl extends HTMLElement {
@@ -142,6 +148,15 @@
       this._renderer = L.canvas({ padding: 0.3 });
       this._objets = L.layerGroup().addTo(this._map);
       this._layer = L.layerGroup().addTo(this._map);
+      // Noms des communes en transparence (de 11 à 16), pour se repérer
+      this._noms = L.layerGroup();
+      chargerCommunes().then(function (liste) {
+        liste.forEach(function (c) {
+          L.marker([c[1], c[2]], { interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="nom-commune">' + String(c[0]).replace(/</g, "&lt;") + "</div>", iconSize: [0, 0] }) }).addTo(self._noms);
+        });
+        self._majNoms();
+      });
+      this._map.on("zoomend", function () { self._majNoms(); });
       this._renderMarkers();
       this._renderDraggable();
       this._map.on("moveend", function () { self._renderObjets(); });
@@ -201,6 +216,13 @@
         self._aide.hidden = !choisir || n === 0;
         self._aide.textContent = "Touchez un objet pour le signaler précisément";
       });
+    }
+
+    _majNoms() {
+      if (!this._map || !this._noms) return;
+      var z = this._map.getZoom();
+      if (z >= 11 && z <= 16) { if (!this._map.hasLayer(this._noms)) this._noms.addTo(this._map); }
+      else if (this._map.hasLayer(this._noms)) this._map.removeLayer(this._noms);
     }
 
     _invalidate() {

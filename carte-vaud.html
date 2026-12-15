@@ -86,6 +86,9 @@
   .leaflet-control-attribution a{color:var(--map-glass-text)}
   .leaflet-top.leaflet-right{top:62px}
 
+  .nom-commune{font-family:var(--font-body);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+    color:var(--map-glass-text);opacity:.55;text-shadow:0 1px 3px var(--map-night),0 0 10px var(--map-night);pointer-events:none;transform:translate(-50%,-50%)}
+  .zoom-loin .nom-commune{font-size:10px;letter-spacing:.08em;opacity:.45}
   .chargement{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1100;padding:14px 22px;border-radius:var(--r-pill);font-weight:700;font-size:14px}
 
   @media (max-width:760px){
@@ -199,6 +202,21 @@
     L.polygon([monde].concat(trous), { stroke: false, fillColor: v("--map-night"), fillOpacity: .55, interactive: false }).addTo(carte);
     L.geoJSON(f, { style: { color: v("--map-glass-text"), weight: 1.5, opacity: .8, fill: false }, interactive: false }).addTo(carte);
   });
+
+  // Noms des communes, en transparence, pour se repérer
+  var noms = L.layerGroup();
+  fetch("./data/communes-vaud.json").then(function (r) { return r.json(); }).then(function (liste) {
+    liste.forEach(function (c) {
+      L.marker([c[1], c[2]], { interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="nom-commune">' + echapper(c[0]) + "</div>", iconSize: [0, 0] }) }).addTo(noms);
+    });
+    majNoms();
+  }).catch(function () {});
+  function majNoms() {
+    var z = carte.getZoom();
+    document.getElementById("carte").classList.toggle("zoom-loin", z < 12);
+    if (z >= 11 && z <= 16) { if (!carte.hasLayer(noms)) noms.addTo(carte); } else if (carte.hasLayer(noms)) carte.removeLayer(noms);
+  }
+  carte.on("zoomend", majNoms);
 
   function echapper(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function identifiant(it) { return "VD-" + it[0] + "-" + it[3]; }
