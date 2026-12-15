@@ -899,6 +899,16 @@ class Component extends DCLogic {
           this.setState({ addrText: res.street || res.address, addrNum: res.houseNumber || "", communeManual: false, communeText: null, communeGuess: res.commune || res.town || this.state.communeGuess });
         }).catch(() => {});
       });
+      // Un objet public touché sur la carte (lampadaire, poubelle…) : on se place dessus et on le note.
+      el.addEventListener("reeper-map:object-picked", (e) => {
+        const o = e.detail;
+        const ligne = "Élément concerné : " + o.label + " " + o.id + (o.info ? " (" + o.info + ")" : "");
+        const reste = (this.state.desc || "").split("\n").filter((l) => l.indexOf("Élément concerné : ") !== 0).join("\n").replace(/^\n+/, "");
+        this.setState({ geoLat: o.lat, geoLon: o.lon, geo: true, desc: ligne + "\n" + reste });
+        Store.reverseGeocode(o.lat, o.lon).then((res) => {
+          this.setState({ addrText: res.street || res.address, addrNum: res.houseNumber || "", communeManual: false, communeText: null, communeGuess: res.commune || res.town || this.state.communeGuess });
+        }).catch(() => {});
+      });
     }
   }
 
@@ -996,7 +1006,7 @@ class Component extends DCLogic {
     const curRow = rows[s.sel] || rows[0];
     const curPhotos = curRow ? (curRow.photos && curRow.photos.length ? curRow.photos : (curRow.photoUrl ? [curRow.photoUrl] : [])) : [];
     const curPhotoActiveIdx = Math.min(s.selPhotoIdx || 0, Math.max(0, curPhotos.length - 1));
-    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Mes Reeps", "track"]];
+    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Carte", "carte"], ["Mes Reeps", "track"]];
 
     const goTrack = () => (loggedIn ? this.go("track") : this.setState({ view: "login", wantTrack: true }));
     const afterSignupContinue = () => {
@@ -1097,12 +1107,14 @@ class Component extends DCLogic {
         const NAV_ICONS = {
           home: "M3 11.5 12 4l9 7.5M5.5 10v9.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V10",
           report: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m-4-4h8",
-          track: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"
+          track: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+          carte: "M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5"
         };
         return { label, weight: on ? 700 : 600, fg: on ? "var(--ink)" : "var(--muted)",
           icon: NAV_ICONS[key] || NAV_ICONS.home,
           bg: on ? "var(--surface-2)" : "transparent",
-          onClick: key === "track" ? goTrack : () => this.go(key) };
+          // « Carte » ouvre la carte du canton (carte-vaud.html) : tous les objets publics identifiables
+          onClick: key === "track" ? goTrack : key === "carte" ? () => { window.location.href = "./carte-vaud.html"; } : () => this.go(key) };
       }),
       loggedIn, notLoggedIn: !loggedIn,
       authClick: () => { if (loggedIn) { Store.logout(); this.setState({ profileOpen: false }); this.go("home"); } else { this.setState({ view: "login" }); } },

@@ -70,6 +70,7 @@
   --map-pann:#B07CC6;     /* panneaux d'affichage */
   --map-velo:#0F9D8A;     /* équipements vélo */
   --map-boite:#D98E5B;    /* boîtes d'échange */
+  --map-arret:#F2C94C;    /* arrêts de transports publics */
   /* Carte en vue satellite : panneaux sombres translucides */
   --map-glass:rgba(12,18,28,.78);
   --map-glass-2:rgba(255,255,255,.06);

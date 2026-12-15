@@ -1,8 +1,19 @@
 (function () {
   "use strict";
 
+  // Carte de l'application (citoyen et commune) : même rendu que la carte du canton
+  // (carte-vaud.html) : fond satellite swisstopo, objets publics identifiables et cliquables.
   var LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
   var LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
+  var FONDS = {
+    sat: { nom: "Satellite", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg", natif: 20 },
+    plan: { nom: "Plan", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg", natif: 18 }
+  };
+  // Objets publics : chargés une seule fois pour toute la page, à partir du zoom ZOOM_OBJETS.
+  var FICHIERS_OBJETS = ["./data/plans-communaux.json", "./data/officiel-vaud.json", "./data/mobilier-vaud.json"];
+  var ZOOM_OBJETS = 16;
+  var MAX_OBJETS = 1500;
 
   function fixDefaultIcon() {
     var L = window.L;
@@ -27,11 +38,40 @@
     return window.__reeperLeafletPromise;
   }
 
+  // Grille simple (0,01°) pour retrouver vite les objets visibles parmi des dizaines de milliers.
+  function chargerObjets() {
+    if (window.__reeperObjets) return window.__reeperObjets;
+    window.__reeperObjets = Promise.all(FICHIERS_OBJETS.map(function (f) {
+      return fetch(f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })).then(function (liste) {
+      var grille = {}, vus = {};
+      liste.forEach(function (d) {
+        if (!d) return;
+        d.items.forEach(function (it) {
+          var id = "VD-" + it[0] + "-" + it[3];
+          if (vus[id]) return;
+          vus[id] = 1;
+          var cle = Math.floor(it[1] * 100) + ":" + Math.floor(it[2] * 100);
+          (grille[cle] = grille[cle] || []).push({ it: it, id: id, lib: d.types[it[0]] || it[0] });
+        });
+      });
+      return grille;
+    });
+    return window.__reeperObjets;
+  }
+
+  function variable(nom) { return getComputedStyle(document.documentElement).getPropertyValue(nom).trim(); }
+
   var stylesheet =
-    ":host{display:block;position:relative;isolation:isolate;width:100%;height:100%;aspect-ratio:16/10;background:#E9EFF3}" +
+    ":host{display:block;position:relative;isolation:isolate;width:100%;height:100%;aspect-ratio:16/10;background:var(--surface-3)}" +
     ".wrap{position:absolute;inset:0}" +
-    ".attr{position:absolute;bottom:6px;right:8px;font-size:9.5px;color:#5A6B7E;background:rgba(255,255,255,.8);border-radius:4px;padding:2px 6px;z-index:1000;pointer-events:none}" +
-    ".leaflet-container{background:#E9EFF3;font-family:inherit}";
+    ".fonds{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow-card)}" +
+    ".fonds button{font:inherit;font-size:11.5px;font-weight:700;border:0;padding:6px 10px;border-radius:var(--r-pill);background:none;color:var(--ink-2);cursor:pointer}" +
+    ".fonds button.on{background:var(--ink);color:var(--surface)}" +
+    ".aide{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:1000;font-size:11.5px;font-weight:600;color:var(--ink);background:var(--surface);border-radius:var(--r-pill);padding:6px 12px;box-shadow:var(--shadow-card);pointer-events:none;white-space:nowrap}" +
+    ".attr{position:absolute;bottom:4px;right:6px;font-size:9.5px;color:var(--ink-3);background:var(--surface);opacity:.85;border-radius:4px;padding:2px 6px;z-index:1000;pointer-events:none}" +
+    ".leaflet-container{background:var(--surface-3);font-family:inherit}" +
+    ".leaflet-tooltip{font-family:inherit;font-size:12px;font-weight:600;border-radius:var(--r-md);color:var(--ink)}";
 
   class ReeperMapEl extends HTMLElement {
     static get observedAttributes() { return ["center", "zoom", "markers", "draggable-marker", "click-to-place"]; }
@@ -43,11 +83,15 @@
         "<style>" + stylesheet + "</style>" +
         '<link rel="stylesheet" href="' + LEAFLET_CSS + '">' +
         '<div class="wrap"><div class="map" style="width:100%;height:100%"></div></div>' +
-        '<span class="attr">© OpenStreetMap · CARTO</span>';
+        '<div class="fonds"></div><span class="aide" hidden></span>' +
+        '<span class="attr">© swisstopo · communes vaudoises · OpenStreetMap</span>';
       this._container = root.querySelector(".map");
+      this._fonds = root.querySelector(".fonds");
+      this._aide = root.querySelector(".aide");
       this._map = null;
       this._layer = null;
       this._marker = null;
+      this._objets = null;
       this._ro = new ResizeObserver(function () { this._invalidate(); }.bind(this));
     }
 
@@ -72,20 +116,36 @@
       return [46.3833, 6.2394];
     }
 
+    _choisirFond(cle) {
+      var L = window.L;
+      if (this._fond) this._map.removeLayer(this._fond);
+      var f = FONDS[cle];
+      this._fond = L.tileLayer(f.url, { maxNativeZoom: f.natif, maxZoom: 20, attribution: "" }).addTo(this._map);
+      this._fond.bringToBack();
+      this._fonds.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.cle === cle); });
+    }
+
     _init() {
       var L = window.L;
       if (this._map || !this._container) return;
       var self = this;
       var center = this._parseCenter();
       var zoom = parseFloat(this.getAttribute("zoom")) || 15;
-      this._map = L.map(this._container, { zoomControl: true, scrollWheelZoom: false }).setView(center, zoom);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
-      }).addTo(this._map);
+      this._map = L.map(this._container, { zoomControl: true, scrollWheelZoom: false, attributionControl: false, maxZoom: 20 }).setView(center, zoom);
+      Object.keys(FONDS).forEach(function (cle) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = FONDS[cle].nom; b.dataset.cle = cle;
+        b.onclick = function () { self._choisirFond(cle); };
+        self._fonds.appendChild(b);
+      });
+      this._choisirFond("sat");
+      this._renderer = L.canvas({ padding: 0.3 });
+      this._objets = L.layerGroup().addTo(this._map);
       this._layer = L.layerGroup().addTo(this._map);
       this._renderMarkers();
       this._renderDraggable();
+      this._map.on("moveend", function () { self._renderObjets(); });
+      this._renderObjets();
       this._container.addEventListener("wheel", function (e) {
         if (!(e.ctrlKey || e.metaKey)) return;
         e.preventDefault();
@@ -100,6 +160,47 @@
         });
       }
       setTimeout(function () { self._invalidate(); }, 50);
+    }
+
+    // Objets publics (lampadaires, avaloirs, poubelles, bancs…) visibles à fort zoom.
+    // Un clic place le repère sur l'objet et transmet son identifiant à l'application.
+    _renderObjets() {
+      var L = window.L, self = this;
+      if (!this._map || !this._objets) return;
+      var choisir = this.hasAttribute("click-to-place") || this.hasAttribute("draggable-marker");
+      if (this._map.getZoom() < ZOOM_OBJETS) {
+        this._objets.clearLayers();
+        this._aide.hidden = !choisir;
+        this._aide.textContent = "Zoomez pour voir les lampadaires, poubelles, bancs…";
+        return;
+      }
+      chargerObjets().then(function (grille) {
+        if (!self._map || self._map.getZoom() < ZOOM_OBJETS) return;
+        self._objets.clearLayers();
+        var b = self._map.getBounds(), n = 0;
+        for (var la = Math.floor(b.getSouth() * 100); la <= Math.floor(b.getNorth() * 100); la++) {
+          for (var lo = Math.floor(b.getWest() * 100); lo <= Math.floor(b.getEast() * 100); lo++) {
+            (grille[la + ":" + lo] || []).forEach(function (o) {
+              if (n >= MAX_OBJETS || !b.contains([o.it[1], o.it[2]])) return;
+              n++;
+              var c = variable("--map-" + o.it[0].toLowerCase()) || variable("--ink-3");
+              var m = L.circleMarker([o.it[1], o.it[2]], { renderer: self._renderer, radius: 6, color: variable("--map-halo"), weight: 2, fillColor: c, fillOpacity: 1 });
+              m.bindTooltip(o.lib + " · " + o.id + (o.it[4] ? "<br>" + String(o.it[4]).replace(/</g, "&lt;") : ""), { direction: "top", offset: [0, -6] });
+              m.on("click", function (e) {
+                L.DomEvent.stopPropagation(e);
+                if (choisir) self._placeDraggable(o.it[1], o.it[2]);
+                self.dispatchEvent(new CustomEvent("reeper-map:object-picked", {
+                  bubbles: true, composed: true,
+                  detail: { lat: o.it[1], lon: o.it[2], id: o.id, type: o.it[0], label: o.lib, info: o.it[4] || "" }
+                }));
+              });
+              m.addTo(self._objets);
+            });
+          }
+        }
+        self._aide.hidden = !choisir || n === 0;
+        self._aide.textContent = "Touchez un objet pour le signaler précisément";
+      });
     }
 
     _invalidate() {
@@ -132,8 +233,8 @@
       var self = this;
       list.forEach(function (m) {
         var cm = L.circleMarker([m.lat, m.lon], {
-          radius: m.size || 10, color: "#fff", weight: 2.5,
-          fillColor: m.color || "#D62839", fillOpacity: 1
+          radius: m.size || 10, color: variable("--map-halo"), weight: 2.5,
+          fillColor: m.color || variable("--accent"), fillOpacity: 1
         });
         if (m.label) cm.bindTooltip(String(m.label), { direction: "top", offset: [0, -6] });
         cm.on("click", function () {
@@ -146,7 +247,6 @@
     }
 
     _renderDraggable() {
-      var L = window.L;
       if (!this._map) return;
       var want = this.hasAttribute("draggable-marker");
       if (!want) {
@@ -165,7 +265,7 @@
         return;
       }
       var self = this;
-      this._marker = L.marker([lat, lon], { draggable: true }).addTo(this._map);
+      this._marker = L.marker([lat, lon], { draggable: true, zIndexOffset: 1000 }).addTo(this._map);
       this._marker.on("dragend", function () {
         var ll = self._marker.getLatLng();
         self.dispatchEvent(new CustomEvent("reeper-map:marker-moved", {

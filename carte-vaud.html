@@ -132,7 +132,7 @@
 
   var GROUPES = [
     ["Éclairage et réseaux", ["ECL", "AVAL", "REG", "HYD"]],
-    ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "BOITE", "HORO", "ABRI", "VELO"]],
+    ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "BOITE", "HORO", "ARRET", "ABRI", "VELO"]],
     ["Loisirs et services", ["JEUX", "FONT", "EAU", "WC", "TRI", "DEFI", "RECH"]],
     ["Nature", ["ARBRE"]]
   ];
@@ -224,7 +224,7 @@
       }).catch(function () { return "—"; });
   }
 
-  var PORTAILS = { CAR: "Cartolacôte (district de Nyon)", VIL: "Ville de Lausanne", NOR: "Géoportail du Nord vaudois", ROL: "Commune de Rolle, plan d'éclairage 2013" };
+  var PORTAILS = { CAR: "Cartolacôte (district de Nyon)", VIL: "Ville de Lausanne", NOR: "Géoportail du Nord vaudois", ROL: "Commune de Rolle, plan d'éclairage 2013", OFT: "Office fédéral des transports" };
   function nomSource(it, src) { return (!src.osm && PORTAILS[it[3].slice(0, 3)]) || src.nom; }
 
   function ouvrir(m, it, libelle, src) {
