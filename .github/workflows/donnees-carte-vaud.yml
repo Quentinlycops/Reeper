@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "reeper-donnees"
           git config user.email "actions@users.noreply.github.com"
-          git add data/mobilier-vaud.json data/officiel-vaud.json data/officiel-sources.json
+          git add data/mobilier-vaud.json data/officiel-vaud.json data/officiel-vaud-reseaux.json data/officiel-sources.json
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git commit -m "Carte vaudoise : mise à jour du mobilier urbain (OpenStreetMap)"
           git push

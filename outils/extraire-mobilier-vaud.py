@@ -85,6 +85,7 @@ def principal():
 
     sortie = {
         "maj": date.today().isoformat(),
+        "libelle": "OpenStreetMap",
         "source": "© contributeurs OpenStreetMap (ODbL)",
         "types": {c: v[0] for c, v in TYPES.items()},
         "comptes": comptes,

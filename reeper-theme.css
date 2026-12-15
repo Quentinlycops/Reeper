@@ -61,6 +61,22 @@
   --map-chien:#A3B235;    /* sacs à crottes */
   --map-abri:#E46A1F;     /* abribus */
   --map-hyd:#B3261E;      /* bornes hydrantes */
+  --map-aval:#3E7CB1;     /* avaloirs, grilles */
+  --map-reg:#7A8CA3;      /* regards, couvercles */
+  --map-arbre:#3FA34D;    /* arbres publics */
+  --map-defi:#FF4D6D;     /* défibrillateurs */
+  --map-rech:#22C3A6;     /* bornes de recharge */
+  --map-horo:#C9A227;     /* horodateurs */
+  --map-pann:#B07CC6;     /* panneaux d'affichage */
+  --map-velo:#0F9D8A;     /* équipements vélo */
+  --map-boite:#D98E5B;    /* boîtes d'échange */
+  /* Carte en vue satellite : panneaux sombres translucides */
+  --map-glass:rgba(12,18,28,.78);
+  --map-glass-2:rgba(255,255,255,.06);
+  --map-glass-line:rgba(255,255,255,.10);
+  --map-glass-text:#EEF2F7;
+  --map-glass-muted:#9AA7B8;
+  --map-night:#05080D;
   --map-canton:#1B2A41;   /* contour du canton */
   --map-halo:#FFFFFF;     /* liseré des points */
 }

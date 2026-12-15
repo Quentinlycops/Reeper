@@ -10,6 +10,7 @@ data/officiel-sources.json (journal : portail, couche, nombre d'objets).
 
 Aucune clé : uniquement des services publics. Les portails qui ne répondent pas sont ignorés.
 """
+import html
 import json
 import re
 import sys
@@ -139,7 +140,7 @@ def objets(base, ogc, couche):
             continue
         attrs = {}
         for k, v in re.findall(r"<ms:([a-z0-9_]+)>([^<]{1,80})</ms:", bloc, re.I):
-            attrs[k.lower()] = v.strip()
+            attrs[k.lower()] = html.unescape(v).strip()
         yield (fid.group(1) if fid else ""), E, N, attrs
 
 
@@ -195,9 +196,19 @@ def principal():
     comptes = {}
     for it in uniques:
         comptes[it[0]] = comptes.get(it[0], 0) + 1
+    # Les couches très denses (regards, hydrants, arbres) vont dans un second fichier,
+    # chargé par la carte seulement quand on les affiche.
+    LOURDS = {"REG", "HYD", "ARBRE"}
+    legers = [it for it in uniques if it[0] not in LOURDS]
+    lourds = [it for it in uniques if it[0] in LOURDS]
+    entete = {"maj": date.today().isoformat(), "libelle": "Géoportails des communes vaudoises",
+              "source": "Géoportails publics des communes vaudoises", "types": LIBELLES}
     with open("data/officiel-vaud.json", "w", encoding="utf-8") as f:
-        json.dump({"maj": date.today().isoformat(), "source": "Géoportails publics des communes vaudoises",
-                   "types": LIBELLES, "comptes": comptes, "items": uniques}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(dict(entete, comptes=comptes, differes={c: comptes[c] for c in LOURDS if c in comptes},
+                       fichier_differe="./data/officiel-vaud-reseaux.json", items=legers),
+                  f, ensure_ascii=False, separators=(",", ":"))
+    with open("data/officiel-vaud-reseaux.json", "w", encoding="utf-8") as f:
+        json.dump(dict(entete, items=lourds), f, ensure_ascii=False, separators=(",", ":"))
     with open("data/officiel-sources.json", "w", encoding="utf-8") as f:
         json.dump(journal, f, ensure_ascii=False, indent=1)
     print(f"Total : {len(uniques)} objets officiels", file=sys.stderr)
