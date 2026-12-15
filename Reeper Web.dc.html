@@ -112,6 +112,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
 .rs-drop:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .rs-drop-ic{font-size:20px}
 .rs-map{height:240px;position:relative;overflow:hidden;border-radius:var(--r-md);isolation:isolate}
+.rs-map-inline{height:220px}
 .rs-btn-soft{width:100%;border:none;background:var(--surface-2);border-radius:var(--r-md);padding:13px 16px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}
 .rs-btn-soft:hover{background:var(--surface-3)}
 .rs-fields{display:flex;flex-direction:column;gap:12px}
@@ -305,6 +306,12 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
                       <span style="flex:1;min-width:0">{{ objetPlace }}</span>
                       <button class="rs-link" onClick="{{ toggleLoc }}">{{ toggleLocLabel }}</button>
                     </div>
+                    <sc-if value="{{ objetMapOpen }}" hint-placeholder-val="{{ false }}">
+                      <div class="rs-map rs-map-inline">
+                        <reeper-map data-role="loc-picker" center="{{ mapCenter }}" zoom="18" draggable-marker click-to-place></reeper-map>
+                      </div>
+                      <p class="rs-sub" style="margin:0">Déplacez le repère ou touchez la carte pour préciser l'endroit exact.</p>
+                    </sc-if>
                   </div>
                 </sc-if>
 
@@ -1331,7 +1338,7 @@ class Component extends DCLogic {
       // sinon → photo, lieu, catégorie, description (le lieu s'ajoute après l'élément si on veut l'ajuster).
       ...(() => {
         const ob = s.objet;
-        const order = ob ? ["objet", ...(s.locOpen ? ["loc"] : []), "cat", "photo", "desc"] : ["photo", "loc", "cat", "desc"];
+        const order = ob ? ["objet", "cat", "photo", "desc"] : ["photo", "loc", "cat", "desc"];
         const pos = (k) => order.indexOf(k) + 1;
         const hasLoc = s.geoLat != null && s.geoLon != null;
         const done = { objet: true, photo: s.photoUrls.length > 0, loc: hasLoc, cat: !!s.leaf, desc: !!(s.desc || "").trim() };
@@ -1356,12 +1363,14 @@ class Component extends DCLogic {
           objetLabel: ob ? ob.label : "", objetId: ob ? (ob.id || "—") : "",
           hasObjetInfo: !!(ob && ob.info), objetInfo: ob ? ob.info : "",
           objetPlace: place || "Recherche de l'adresse…",
-          toggleLoc: () => { const open = !s.locOpen; this.setState({ locOpen: open }); if (open) this._scrollTo("sec-loc"); },
-          toggleLocLabel: s.locOpen ? "Masquer" : "Ajuster",
+          // « Ajuster » déplie une petite carte dans la fiche de l'élément, sans quitter cette fenêtre.
+          toggleLoc: () => this.setState({ locOpen: !s.locOpen }),
+          toggleLocLabel: s.locOpen ? "Terminé" : "Ajuster",
+          objetMapOpen: !!s.locOpen,
           oPhoto: pos("photo"), nPhoto: mark("photo"), numPhotoCls: cls("photo"),
           photoSub: ob ? "Pour compléter, si vous le souhaitez. Jusqu'à 4 photos." : "Une photo suffit, jusqu'à 4 possibles.",
           photoTag: ob ? "Facultatif" : "Obligatoire", photoTagCls: ob ? "rs-tag rs-tag-opt" : "rs-tag rs-tag-req",
-          showLoc: !ob || !!s.locOpen,
+          showLoc: !ob,
           oLoc: pos("loc"), nLoc: mark("loc"), numLocCls: cls("loc"),
           validateAddressCls: hasLoc ? "rs-validate ok" : "rs-validate",
           oCat: pos("cat"), nCat: mark("cat"), numCatCls: cls("cat"),
