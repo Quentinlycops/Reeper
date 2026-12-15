@@ -160,7 +160,7 @@ do $$
 declare t text;
 begin
   -- Tables principales : lecture, ajout, mise à jour ; jamais de suppression.
-  foreach t in array array['accounts','reeps','messages','groups','contacts'] loop
+  foreach t in array array['accounts','reeps','messages','groups'] loop
     execute format('alter table %I enable row level security', t);
     execute format('drop policy if exists "public access" on %I', t);
     execute format('drop policy if exists "public read" on %I', t);
@@ -170,8 +170,8 @@ begin
     execute format('create policy "public write" on %I for insert with check (true)', t);
     execute format('create policy "public update" on %I for update using (true) with check (true)', t);
   end loop;
-  -- Tables de configuration commune : le Gérant peut aussi supprimer.
-  foreach t in array array['communes_meta','contracts','commune_config'] loop
+  -- Configuration commune et carnet de contacts : le Gérant peut aussi supprimer.
+  foreach t in array array['communes_meta','contracts','commune_config','contacts'] loop
     execute format('alter table %I enable row level security', t);
     execute format('drop policy if exists "public access" on %I', t);
     execute format('drop policy if exists "public read" on %I', t);
