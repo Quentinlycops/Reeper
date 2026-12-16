@@ -61,7 +61,7 @@
   "serveur": "MapServer",
   "couche": "eau_hydrants_eca",
   "famille": "HYD",
-  "objets": 24438
+  "objets": 24441
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -229,7 +229,7 @@
   "serveur": "MapServer",
   "couche": "mob_recharges_electriques",
   "famille": "RECH",
-  "objets": 158
+  "objets": 157
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -245,7 +245,7 @@
   "serveur": "MapServer",
   "couche": "secu_defibrillateurs",
   "famille": "DEFI",
-  "objets": 1178
+  "objets": 1177
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -630,6 +630,1846 @@
   "couche": "wc_avec_acces_handicape_regional",
   "famille": "WC",
   "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "cb-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 85
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "cb-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "cb-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "cb-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "cb-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "bn-mapserver",
+  "couche": "ep_hydrante_pdde",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "ecu-mapserver",
+  "couche": "ep_hydrante_pdde_01",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "ecu-mapserver",
+  "couche": "ep_hydrante_pdde_02",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Carto Ouest (Ouest lausannois)",
+  "url": "https://map.carto-ouest.ch",
+  "serveur": "ecu-mapserver",
+  "couche": "ep_hydrante_zone_pression",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_cdd_dechet_zone_collecte_ecopoint_old",
+  "famille": "TRI",
+  "objets": 12
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_cdd_dechet_zone_ecopoint",
+  "famille": "TRI",
+  "objets": 13
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_cdd_point_collecte_ecopoint",
+  "famille": "TRI",
+  "objets": 96
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_cdd_point_collecte_dechetterie",
+  "famille": "TRI",
+  "objets": 10
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_eau_hydrant_500_cs",
+  "famille": "HYD",
+  "objets": 1918
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_eau_hydrant_2500_cs",
+  "famille": "HYD",
+  "objets": 1892
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "cjl_ldi_fontaine",
+  "famille": "FONT",
+  "objets": 121
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "vw_ed_ldi_wc_douche",
+  "famille": "WC",
+  "objets": 17
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "cjl_ldi_defibrillateur_public",
+  "famille": "DEFI",
+  "objets": 131
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_sig_signal_lumineux",
+  "famille": "FEU",
+  "objets": 224
+ },
+ {
+  "portail": "CartoJuraLéman (région de Morges)",
+  "url": "https://map.cjl.ch",
+  "serveur": "source for image/jpeg",
+  "couche": "mf_eau_hydrant_500_manif",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Cartobroye (Broye)",
+  "url": "https://geo.cartobroye.ch",
+  "serveur": "qgisserv_png",
+  "couche": "eau_hydrant",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Cartobroye (Broye)",
+  "url": "https://geo.cartobroye.ch",
+  "serveur": "qgisserv_png",
+  "couche": "mob_borne_recharge",
+  "famille": "RECH",
+  "objets": 0
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "be-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 79
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "be-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 27
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 1
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 1580
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 172
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "tn-mapserver",
+  "couche": "ep_hydrante_zone_pression",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Vallée de Joux",
+  "url": "https://www.cartovalleedejoux.ch",
+  "serveur": "tt-mapserver",
+  "couche": "ep_hydrante_pdde",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "coconf-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "coconf-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "coconf-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "coconf-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cv-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 16
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cv-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 4
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cv-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 99
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cv-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 65
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "le-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 169
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "le-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 72
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "le-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 1003
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "le-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 398
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ol-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 504
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ol-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ol-mapserver",
+  "couche": "ep_hydrante_sec",
+  "famille": "HYD",
+  "objets": 508
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ol-mapserver",
+  "couche": "ep_hydrante_reserve",
+  "famille": "HYD",
+  "objets": 1
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 578
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 21
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "oo-mapserver",
+  "couche": "ep_hydrante_sec",
+  "famille": "HYD",
+  "objets": 105
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ou-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 343
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ou-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 145
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ou-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 13
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ou-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 1497
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ou-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 612
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "yv-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 59
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "yv-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 11
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "yv-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 991
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "yv-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 818
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ai-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 304
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ai-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 57
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ai-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 2261
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "ai-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 2398
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "co-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cr-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cr-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 33
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cr-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 5
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cr-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 351
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "cr-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 54
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "epoc-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "epoc-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "epoc-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "epoc-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "epoc-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "gr-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 232
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "gr-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "rs-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 51
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "rs-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 6
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "rs-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 267
+ },
+ {
+  "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
+  "url": "https://aigle.geocommunes.ch",
+  "serveur": "rs-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 91
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "be-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 79
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "be-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 27
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 1
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 1580
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "be-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 172
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "br-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 48
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "br-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 20
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "br-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 1040
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "br-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 1132
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "br-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 294
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "bt-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 3
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "bt-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 365
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "bt-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 170
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "bt-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 130
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "bt-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 61
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ca-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 21
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ca-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 10
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ca-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 455
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ca-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 339
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ca-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 63
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ce-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 18
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ce-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 3
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ce-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 296
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ce-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 368
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ce-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 69
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ch-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 44
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ch-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 25
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ch-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 362
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ch-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 251
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cn-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 30
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cn-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cn-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 613
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cn-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 72
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cn-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 128
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cp-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 12
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cp-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 6
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cp-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 161
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cp-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 87
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cp-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 33
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ct-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 439
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ct-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "dt-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 16
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "dt-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 7
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "dt-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 189
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "dt-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 112
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "dt-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 32
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ed-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 22
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ed-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ed-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 254
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ed-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 434
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ed-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vs-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 11
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vs-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vs-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 183
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vs-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 218
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vs-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 33
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vy-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 27
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vy-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vy-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 495
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vy-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 565
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vy-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 47
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "fz-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 26
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "fz-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 1
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "fz-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 270
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "fz-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 226
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "fz-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 15
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "md-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 17
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "md-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 270
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "md-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 209
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "md-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 108
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "md-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 34
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "me-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "me-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "me-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "me-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "me-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 10
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mn-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 9
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mn-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 136
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mn-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 71
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mn-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 19
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mt-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 19
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mt-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 2
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mt-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 198
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mt-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 35
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mt-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 1
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mx-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 8
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mx-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 3
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mx-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 103
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mx-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 74
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "my-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 53
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "my-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 3
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "my-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 626
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "my-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 7
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mz-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mz-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mz-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "mz-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "og-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 25
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "og-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "og-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 260
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "og-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 164
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "os-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 59
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "os-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 17
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "os-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 7
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "os-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 268
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "os-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 175
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ry-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 20
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ry-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 8
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ry-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 202
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ry-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 142
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ry-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "sz-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 15
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "sz-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "sz-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 140
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "sz-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 94
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 78
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 32
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 848
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 1589
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 138
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tn-mapserver",
+  "couche": "ep_hydrante_zone_pression",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ts-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ts-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 288
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ts-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 192
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ts-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 21
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ts-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 59
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 15
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "ep_hydrante_pdde",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 2
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 101
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 90
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "tt-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 36
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ur-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 15
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ur-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 4
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ur-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 162
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ur-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 173
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "ur-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 69
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 99
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "ep_hydrante_pdde",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 8
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 2410
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "cf-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 1050
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "ecl_luminaire",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "ep_hydrante",
+  "famille": "HYD",
+  "objets": 234
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "ep_hydrante_pdde",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "eu_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "eu_chambre_comm",
+  "famille": "REG",
+  "objets": 3603
+ },
+ {
+  "portail": "geocommunes (Nord vaudois)",
+  "url": "https://orges.geocommunes.ch",
+  "serveur": "vl-mapserver",
+  "couche": "eu_grille",
+  "famille": "AVAL",
+  "objets": 1334
  },
  {
   "portail": "Office fédéral des transports",

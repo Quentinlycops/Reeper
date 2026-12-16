@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Extraire le mobilier urbain vaudois
+        # Le serveur public OpenStreetMap est parfois saturé : on garde alors les données de la semaine précédente
+        # et on poursuit avec les géoportails communaux.
+        continue-on-error: true
         run: python outils/extraire-mobilier-vaud.py
       - name: Extraire les données officielles des géoportails communaux
         run: python outils/extraire-donnees-officielles.py

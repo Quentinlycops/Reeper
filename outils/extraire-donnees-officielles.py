@@ -20,35 +20,35 @@ import urllib.request
 from datetime import date
 
 # Géoportails à sonder. Les noms de serveurs internes (ogcserver) sont découverts automatiquement.
+# (nom, adresse, préfixe des identifiants, plusieurs communes derrière une même adresse ?)
+# Le préfixe reste fixe : il entre dans l'identifiant VD-<TYPE>-<préfixe><n°> affiché sur la carte.
+# Liste vérifiée commune par commune via viageo.ch (« Liste des guichets cartographiques romands »).
 PORTAILS = [
-    ("Cartolacôte (district de Nyon)", "https://map.cartolacote.ch"),
-    ("Ville de Lausanne", "https://map.lausanne.ch"),
-    ("Nord vaudois", "https://www.mapnv.ch"),
-    ("Morges", "https://map.morges.ch"),
-    ("Région Morges", "https://map.regionmorges.ch"),
-    ("Yverdon-les-Bains", "https://map.yverdon-les-bains.ch"),
-    ("Pully", "https://map.pully.ch"),
-    ("Renens", "https://map.renens.ch"),
-    ("Ouest lausannois", "https://map.ouest-lausannois.ch"),
-    ("Vevey", "https://map.vevey.ch"),
-    ("Montreux", "https://map.montreux.ch"),
-    ("Riviera", "https://map.riviera.ch"),
-    ("Nyon", "https://map.nyon.ch"),
-    ("Gland", "https://map.gland.ch"),
-    ("Prilly", "https://map.prilly.ch"),
-    ("Lutry", "https://map.lutry.ch"),
-    ("Aigle", "https://map.aigle.ch"),
-    ("Payerne", "https://map.payerne.ch"),
-    ("Broye", "https://map.cobroye.ch"),
-    ("Lavaux-Oron", "https://map.lavaux-oron.ch"),
-    ("Gros-de-Vaud", "https://map.grosdevaud.ch"),
+    ("Cartolacôte (district de Nyon)", "https://map.cartolacote.ch", "CAR", False),
+    ("Ville de Lausanne", "https://map.lausanne.ch", "VIL", False),
+    ("Nord vaudois", "https://www.mapnv.ch", "NOR", False),
+    ("Carto Ouest (Ouest lausannois)", "https://map.carto-ouest.ch", "COU", False),
+    ("CartoJuraLéman (région de Morges)", "https://map.cjl.ch", "CJL", False),
+    ("Cartoriviera (Riviera)", "https://map.cartoriviera.ch", "RIV", False),
+    ("Cartoriviera (Riviera)", "https://www.cartoriviera.ch", "RIV", False),
+    ("Cartobroye (Broye)", "https://geo.cartobroye.ch", "BRO", False),
+    ("geocommunes (via cartovalleedejoux.ch)", "https://www.cartovalleedejoux.ch", "VDJ", False),
+    ("geocommunes (Chablais, Pays-d'Enhaut)", "https://aigle.geocommunes.ch", "GC", True),
+    ("geocommunes (Nord vaudois)", "https://orges.geocommunes.ch", "GN", True),
+    ("Lutry", "https://sit.lutry.ch", "LUT", False),
+    ("Payerne", "https://geoweb.payerne.swiss", "PAY", False),
+    ("SITSE", "https://plans.sitse.ch", "SSE", False),
+    ("SIGIP", "https://www.sigip.ch", "SIG", False),
 ]
+# Serveurs cantonaux ou fédéraux relayés par certains géoportails : hors sujet ici.
+SERVEURS_IGNORES = r"ogc_vd_ch|geo_admin_ch|wmts|asitvd|^source for http|wms_fr|vaud_geoservice|eca-vaud|sitse-plans"
 
 # Famille Reeper ← motif dans le nom de la couche
 FAMILLES = [
-    ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route"),
-    ("REG",   r"regards?_visite|regard_"),
-    ("ECL",   r"eclairage|candelab|lumin|lampadaire|point_lumineux"),
+    ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route|^eu_grille$"),
+    ("REG",   r"regards?_visite|regard_|^eu_chambre_comm$"),
+    ("FEU",   r"signal_lumineux|feux?_(tricolore|circulation|signalisation)|carrefour_feux"),
+    ("ECL",   r"eclairage|candelab|luminaire|lampadaire|point_lumineux|ecl_lum|^el_(point|mat|cand|lamp|ecl|lum)"),
     ("POUB",  r"corbeil|poubel|abfall"),
     ("CHIEN", r"mobilier_sacs|robidog|sac.*chien|canin"),
     ("BANC",  r"banc"),
@@ -73,7 +73,7 @@ LIBELLES = {
     "WC": "Toilettes publiques", "FONT": "Fontaine", "JEUX": "Place de jeux",
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
-    "PANN": "Panneau d'affichage", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "PANN": "Panneau d'affichage", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -199,8 +199,8 @@ def arrets_transports(journal):
 def principal():
     items, journal = [], []
     vus = set()
-    for nom_portail, base in PORTAILS:
-        srv = serveurs_ogc(base)
+    for nom_portail, base, prefixe_portail, multi in PORTAILS:
+        srv = [o for o in serveurs_ogc(base) if not (o and re.search(SERVEURS_IGNORES, o))]
         if not srv:
             print(f"{nom_portail} : injoignable", file=sys.stderr)
             continue
@@ -218,7 +218,7 @@ def principal():
                 code = famille(couche)
                 if not code:
                     continue
-                cle = (base, couche)
+                cle = (base, ogc if multi else None, couche)
                 if cle in vus:
                     continue
                 vus.add(cle)
@@ -227,7 +227,8 @@ def principal():
                     for fid, E, N, attrs in objets(base, ogc, couche):
                         lat, lon = ch_vers_wgs(E, N)
                         info = [v for k, v in attrs.items() if re.match(CHAMPS_INFO, k) and v and v.lower() not in ("null", "none")]
-                        prefixe = re.sub(r"[^A-Z]", "", nom_portail.upper())[:3]
+                        # Plusieurs communes derrière une adresse : le code du serveur (ai = Aigle…) évite les doublons d'identifiants.
+                        prefixe = prefixe_portail + (re.sub(r"[^A-Z]", "", (ogc or "").split("-mapserver")[0].upper())[:6] if multi else "")
                         items.append([code, lat, lon, f"{prefixe}{fid}", " · ".join(info[:3])[:90]])
                         n += 1
                 except Exception as e:
