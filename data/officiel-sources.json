@@ -384,6 +384,254 @@
   "objets": 560
  },
  {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_place_jeux_mapserver",
+  "famille": "JEUX",
+  "objets": 41
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_banc_mapserver",
+  "famille": "BANC",
+  "objets": 899
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "SEY_eclairage_dynamique",
+  "famille": "ECL",
+  "objets": 147
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_banc_edit",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_fontaine_edit",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_wc_edit",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_poubelle",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_robidog",
+  "famille": "CHIEN",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "mf_ste_equipements_publics_fontaine",
+  "famille": "FONT",
+  "objets": 79
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_wc_public",
+  "famille": "WC",
+  "objets": 43
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_dechetterie",
+  "famille": "TRI",
+  "objets": 15
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_place_jeux",
+  "famille": "JEUX",
+  "objets": 41
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_defibrillator",
+  "famille": "DEFI",
+  "objets": 18
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_fontaine",
+  "famille": "FONT",
+  "objets": 109
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "source for image/png",
+  "couche": "poi_station_recharge_electrique",
+  "famille": "RECH",
+  "objets": 32
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "BDBH_ECA",
+  "couche": "borne_hydrante",
+  "famille": "HYD",
+  "objets": 24581
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-cadsout",
+  "couche": "eclairage_public_traces_public",
+  "famille": "ECL",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "banc_regional",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_fontaine",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_yvonand",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_grandson",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_poubelle_commune",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_chien",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "poubelle_ste_croix",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_banc",
+  "famille": "BANC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "fontaine_regional",
+  "famille": "FONT",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_poubelle_magasin",
+  "famille": "POUB",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_sans_acces_handicape",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "voirie_wc_avec_acces_handicape",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "wc_sans_acces_handicape_regional",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
+  "portail": "Nord vaudois",
+  "url": "https://www.mapnv.ch",
+  "serveur": "QGIS-server-mf_ste_equipements_publics",
+  "couche": "wc_avec_acces_handicape_regional",
+  "famille": "WC",
+  "objets": 0
+ },
+ {
   "portail": "Carto Ouest (Ouest lausannois)",
   "url": "https://map.carto-ouest.ch",
   "serveur": "cb-mapserver",
