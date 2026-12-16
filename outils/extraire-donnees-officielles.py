@@ -30,7 +30,8 @@ PORTAILS = [
     ("Carto Ouest (Ouest lausannois)", "https://map.carto-ouest.ch", "COU", False),
     ("CartoJuraLéman (région de Morges)", "https://map.cjl.ch", "CJL", False),
     ("Cartoriviera (Riviera)", "https://map.cartoriviera.ch", "RIV", False),
-    ("Cartobroye (Broye)", "https://map.cartobroye.ch", "BRO", False),
+    ("Cartoriviera (Riviera)", "https://www.cartoriviera.ch", "RIV", False),
+    ("Cartobroye (Broye)", "https://geo.cartobroye.ch", "BRO", False),
     ("Vallée de Joux", "https://www.cartovalleedejoux.ch", "VDJ", False),
     ("geocommunes (Chablais, Pays-d'Enhaut)", "https://aigle.geocommunes.ch", "GC", True),
     ("geocommunes (Nord vaudois)", "https://orges.geocommunes.ch", "GN", True),
@@ -40,13 +41,14 @@ PORTAILS = [
     ("SIGIP", "https://www.sigip.ch", "SIG", False),
 ]
 # Serveurs cantonaux ou fédéraux relayés par certains géoportails : hors sujet ici.
-SERVEURS_IGNORES = r"ogc_vd_ch|geo_admin_ch|wmts|asitvd"
+SERVEURS_IGNORES = r"ogc_vd_ch|geo_admin_ch|wmts|asitvd|^source for http|wms_fr|vaud_geoservice|eca-vaud|sitse-plans"
 
 # Famille Reeper ← motif dans le nom de la couche
 FAMILLES = [
     ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route|^eu_grille$"),
     ("REG",   r"regards?_visite|regard_|^eu_chambre_comm$"),
-    ("ECL",   r"eclairage|candelab|lumin|lampadaire|point_lumineux|^el_(point|mat|cand|lamp|ecl|lum)"),
+    ("FEU",   r"signal_lumineux|feux?_(tricolore|circulation|signalisation)|carrefour_feux"),
+    ("ECL",   r"eclairage|candelab|luminaire|lampadaire|point_lumineux|ecl_lum|^el_(point|mat|cand|lamp|ecl|lum)"),
     ("POUB",  r"corbeil|poubel|abfall"),
     ("CHIEN", r"mobilier_sacs|robidog|sac.*chien|canin"),
     ("BANC",  r"banc"),
@@ -71,7 +73,7 @@ LIBELLES = {
     "WC": "Toilettes publiques", "FONT": "Fontaine", "JEUX": "Place de jeux",
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
-    "PANN": "Panneau d'affichage", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "PANN": "Panneau d'affichage", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
