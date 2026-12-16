@@ -91,46 +91,55 @@ def dist_ligne(lat, lon, pts):
 
 # ---------------------------------------------------------------- lieux nommés (OSM)
 GENRES = [
-    # (filtre Overpass, préfixe ajouté si le nom ne le dit pas déjà, mot-clé qui le dit)
-    ('nwr[leisure~"^(park|garden|recreation_ground|common)$"][name]', "parc", r"parc|jardin|square|promenade|esplanade|prom\.|bois|rive|quai|plage"),
-    ('nwr[amenity~"^(school|kindergarten)$"][name]', "école", r"[ée]cole|coll[èe]ge|gymnase|[ée]tablissement|garderie|cr[èe]che|campus|ep[sh]? |apems?|uapes?"),
-    ('nwr[amenity~"^(community_centre|townhall|social_facility|place_of_worship)$"][name]', "", ""),
-    ('nwr[place=square][name];nwr[highway=pedestrian][area=yes][name]', "place", r"place|square|esplanade"),
-    ('nwr[leisure~"^(sports_centre|beach_resort)$"][name];nwr[natural=beach][name]', "", ""),
-    ('nwr[landuse=residential][name]', "quartier", r""),
+    # (filtre Overpass, préfixe ajouté si le nom ne le dit pas déjà, mot-clé qui le dit, test sur les attributs OSM)
+    ('nwr[leisure~"^(park|garden|recreation_ground|common)$"][name]', "parc", r"parc|jardin|square|promenade|esplanade|prom\.|bois|rive|quai|plage",
+     lambda t: t.get("leisure") in ("park", "garden", "recreation_ground", "common")),
+    ('nwr[amenity~"^(school|kindergarten)$"][name]', "école", r"[ée]cole|coll[èe]ge|gymnase|[ée]tablissement|garderie|cr[èe]che|campus|ep[sh]? |apems?|uapes?",
+     lambda t: t.get("amenity") in ("school", "kindergarten")),
+    ('nwr[amenity~"^(community_centre|townhall|social_facility|place_of_worship)$"][name]', "", "",
+     lambda t: t.get("amenity") in ("community_centre", "townhall", "social_facility", "place_of_worship")),
+    ('nwr[place=square][name];nwr[highway=pedestrian][area=yes][name]', "place", r"place|square|esplanade",
+     lambda t: t.get("place") == "square" or t.get("highway") == "pedestrian"),
+    ('nwr[leisure~"^(sports_centre|beach_resort)$"][name];nwr[natural=beach][name]', "", "",
+     lambda t: t.get("leisure") in ("sports_centre", "beach_resort") or t.get("natural") == "beach"),
+    ('nwr[landuse=residential][name]', "quartier", r"", lambda t: t.get("landuse") == "residential"),
 ]
 
 
 def lieux_nommes():
-    """Parcs, écoles, places… nommés, lus par tuiles (les grosses réponses d'Overpass échouent souvent)."""
+    """Parcs, écoles, places… nommés, lus par tuiles : une seule requête par tuile pour ménager Overpass."""
     lieux, vus = [], set()
     S, W, N, E, n = 46.18, 6.06, 46.99, 7.25, 6
     tuiles = [(S + (N - S) * i / n, W + (E - W) * j / n, S + (N - S) * (i + 1) / n, W + (E - W) * (j + 1) / n)
               for i in range(n) for j in range(n)]
     for t, bbox in enumerate(tuiles):
         b = ",".join(f"{x:.4f}" for x in bbox)
-        for rang, (filtre, prefixe, motcle) in enumerate(GENRES):
-            corps = ";".join(f + f"({b})" for f in filtre.split(";") if f)
-            res = overpass(f"[out:json][timeout:120];({corps};);out geom tags qt;")
-            for el in res.get("elements", []):
-                nom = (el.get("tags") or {}).get("name")
-                cle = (el["type"], el["id"])
-                if not nom or cle in vus:
-                    continue
-                vus.add(cle)
-                anneaux = []
-                if el["type"] == "way" and el.get("geometry"):
-                    anneaux.append([[p["lat"], p["lon"]] for p in el["geometry"]])
-                elif el["type"] == "relation":
-                    for m in el.get("members", []):
-                        if m.get("role") == "outer" and m.get("geometry"):
-                            anneaux.append([[p["lat"], p["lon"]] for p in m["geometry"]])
-                elif el["type"] == "node":
-                    anneaux.append([[el["lat"], el["lon"]]])
-                if anneaux:
-                    lieux.append({"nom": nom, "prefixe": prefixe, "motcle": motcle, "rang": rang, "anneaux": anneaux})
-            time.sleep(1)
+        corps = ";".join(f + f"({b})" for g in GENRES for f in g[0].split(";") if f)
+        res = overpass(f"[out:json][timeout:180];({corps};);out geom tags qt;")
+        for el in res.get("elements", []):
+            tags = el.get("tags") or {}
+            nom = tags.get("name")
+            cle = (el["type"], el["id"])
+            if not nom or cle in vus:
+                continue
+            rang = next((r for r, g in enumerate(GENRES) if g[3](tags)), None)
+            if rang is None:
+                continue
+            vus.add(cle)
+            anneaux = []
+            if el["type"] == "way" and el.get("geometry"):
+                anneaux.append([[p["lat"], p["lon"]] for p in el["geometry"]])
+            elif el["type"] == "relation":
+                for m in el.get("members", []):
+                    if m.get("role") == "outer" and m.get("geometry"):
+                        anneaux.append([[p["lat"], p["lon"]] for p in m["geometry"]])
+            elif el["type"] == "node":
+                anneaux.append([[el["lat"], el["lon"]]])
+            if anneaux:
+                _, prefixe, motcle, _ = GENRES[rang]
+                lieux.append({"nom": nom, "prefixe": prefixe, "motcle": motcle, "rang": rang, "anneaux": anneaux})
         print(f"  tuile {t + 1}/{len(tuiles)} : {len(lieux)} lieux nommés", file=sys.stderr)
+        time.sleep(5)
     return lieux
 
 
