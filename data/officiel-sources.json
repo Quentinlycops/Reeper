@@ -634,14 +634,6 @@
  {
   "portail": "Carto Ouest (Ouest lausannois)",
   "url": "https://map.carto-ouest.ch",
-  "serveur": "bdbh.eca-vaud.ch/ows-WMS",
-  "couche": "borne_hydrante",
-  "famille": "HYD",
-  "objets": 24581
- },
- {
-  "portail": "Carto Ouest (Ouest lausannois)",
-  "url": "https://map.carto-ouest.ch",
   "serveur": "cb-mapserver",
   "couche": "ecl_luminaire",
   "famille": "ECL",
@@ -788,7 +780,7 @@
   "url": "https://map.cjl.ch",
   "serveur": "source for image/jpeg",
   "couche": "mf_sig_signal_lumineux",
-  "famille": "ECL",
+  "famille": "FEU",
   "objets": 224
  },
  {
@@ -797,6 +789,22 @@
   "serveur": "source for image/jpeg",
   "couche": "mf_eau_hydrant_500_manif",
   "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Cartobroye (Broye)",
+  "url": "https://geo.cartobroye.ch",
+  "serveur": "qgisserv_png",
+  "couche": "eau_hydrant",
+  "famille": "HYD",
+  "objets": 0
+ },
+ {
+  "portail": "Cartobroye (Broye)",
+  "url": "https://geo.cartobroye.ch",
+  "serveur": "qgisserv_png",
+  "couche": "mob_borne_recharge",
+  "famille": "RECH",
   "objets": 0
  },
  {
