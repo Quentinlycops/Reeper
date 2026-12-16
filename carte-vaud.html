@@ -99,6 +99,17 @@
     .panneau.ferme{transform:translateY(calc(100% - 46px))}
     .bouton-panneau{display:block;font:inherit;font-size:12.5px;font-weight:800;padding:13px;border:0;border-bottom:1px solid var(--map-glass-line);background:none;color:var(--map-glass-text);cursor:pointer}
   }
+  /* Me localiser */
+  .loc-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);cursor:pointer;color:var(--map-glass-text);border:0;font:inherit;padding:0}
+  .loc-btn svg{width:22px;height:22px}
+  .loc-btn.actif{color:var(--accent)}
+  .loc-btn.attente svg{animation:loc-tourne 1s linear infinite}
+  @keyframes loc-tourne{to{transform:rotate(360deg)}}
+  .moi{position:relative;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:var(--r-pill);background:var(--accent);border:3px solid var(--map-halo);box-shadow:0 0 0 1px var(--map-night)}
+  .moi::after{content:"";position:absolute;inset:-12px;border-radius:var(--r-pill);background:var(--accent);opacity:.35;animation:moi-pulse 2s ease-out infinite}
+  @keyframes moi-pulse{from{transform:scale(.3);opacity:.5}to{transform:scale(1.4);opacity:0}}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1200;padding:11px 18px;border-radius:var(--r-pill);font-size:13px;font-weight:700;color:var(--map-glass-text);pointer-events:none;opacity:0;transition:opacity .25s}
+  .toast.visible{opacity:1}
 </style>
 </head>
 <body>
@@ -156,6 +167,46 @@
   var carte = L.map("carte", { zoomControl: false, preferCanvas: true, minZoom: 8, maxZoom: 21 }).setView([46.6, 6.62], 9);
   L.control.zoom({ position: "topright" }).addTo(carte);
   L.control.scale({ position: "bottomright", imperial: false }).addTo(carte);
+
+  // Me localiser : bouton sous le zoom, et localisation automatique à l'ouverture
+  // (sauf si le lien vise un objet précis). Rien n'est envoyé : la position reste dans le navigateur.
+  var toast = document.createElement("div");
+  toast.className = "toast verre"; document.body.appendChild(toast);
+  function annoncer(t) { toast.textContent = t; toast.classList.add("visible"); clearTimeout(annoncer._t); annoncer._t = setTimeout(function () { toast.classList.remove("visible"); }, 4000); }
+  var moi = null, moiPrecision = null, boutonLoc = null;
+  function dansVaud(lat, lon) { return lat > 46.17 && lat < 47.0 && lon > 6.05 && lon < 7.26; }
+  function localiser(auto) {
+    if (!navigator.geolocation) { if (!auto) annoncer("La localisation n'est pas disponible sur cet appareil."); return; }
+    boutonLoc.classList.add("attente");
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      boutonLoc.classList.remove("attente");
+      var lat = pos.coords.latitude, lon = pos.coords.longitude, prec = Math.min(pos.coords.accuracy || 30, 500);
+      if (!moi) {
+        moi = L.marker([lat, lon], { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: "", html: '<div class="moi"></div>', iconSize: [0, 0] }) }).addTo(carte);
+        moiPrecision = L.circle([lat, lon], { radius: prec, interactive: false, color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), weight: 1, opacity: .5, fillOpacity: .08 }).addTo(carte);
+      } else { moi.setLatLng([lat, lon]); moiPrecision.setLatLng([lat, lon]).setRadius(prec); }
+      if (!dansVaud(lat, lon)) { if (!auto) annoncer("Vous êtes en dehors du canton de Vaud."); return; }
+      boutonLoc.classList.add("actif");
+      carte.flyTo([lat, lon], 18, { duration: auto ? 1.2 : 0.8 });
+    }, function (err) {
+      boutonLoc.classList.remove("attente");
+      if (!auto) annoncer(err && err.code === 1 ? "Localisation refusée : autorisez-la dans les réglages du navigateur." : "Position introuvable pour le moment, réessayez.");
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
+  var ControleLoc = L.Control.extend({
+    options: { position: "topright" },
+    onAdd: function () {
+      boutonLoc = L.DomUtil.create("button", "loc-btn verre");
+      boutonLoc.type = "button"; boutonLoc.title = "Me localiser"; boutonLoc.setAttribute("aria-label", "Me localiser");
+      boutonLoc.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+      L.DomEvent.disableClickPropagation(boutonLoc);
+      L.DomEvent.on(boutonLoc, "click", function () { localiser(false); });
+      return boutonLoc;
+    }
+  });
+  new ControleLoc().addTo(carte);
+  carte.on("dragstart", function () { if (boutonLoc) boutonLoc.classList.remove("actif"); });
+  if (!location.hash) localiser(true);
   carte.attributionControl.setPrefix(false);
   carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Objets © communes vaudoises, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
 
