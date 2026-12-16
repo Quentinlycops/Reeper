@@ -92,7 +92,7 @@
         '<link rel="stylesheet" href="' + LEAFLET_CSS + '">' +
         '<div class="wrap"><div class="map" style="width:100%;height:100%"></div></div>' +
         '<div class="fonds"></div><span class="aide" hidden></span>' +
-        '<span class="attr">© swisstopo · communes vaudoises · OpenStreetMap</span>';
+        '<span class="attr">© swisstopo · OFT · contributeurs OpenStreetMap · communes et géoportails vaudois</span>';
       this._container = root.querySelector(".map");
       this._fonds = root.querySelector(".fonds");
       this._aide = root.querySelector(".aide");
