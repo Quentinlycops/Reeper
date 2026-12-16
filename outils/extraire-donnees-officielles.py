@@ -32,7 +32,7 @@ PORTAILS = [
     ("Cartoriviera (Riviera)", "https://map.cartoriviera.ch", "RIV", False),
     ("Cartoriviera (Riviera)", "https://www.cartoriviera.ch", "RIV", False),
     ("Cartobroye (Broye)", "https://geo.cartobroye.ch", "BRO", False),
-    ("Vallée de Joux", "https://www.cartovalleedejoux.ch", "VDJ", False),
+    ("geocommunes (via cartovalleedejoux.ch)", "https://www.cartovalleedejoux.ch", "VDJ", False),
     ("geocommunes (Chablais, Pays-d'Enhaut)", "https://aigle.geocommunes.ch", "GC", True),
     ("geocommunes (Nord vaudois)", "https://orges.geocommunes.ch", "GN", True),
     ("Lutry", "https://sit.lutry.ch", "LUT", False),
