@@ -147,7 +147,8 @@
   var GROUPES = [
     ["Éclairage et réseaux", ["ECL", "AVAL", "REG", "HYD"]],
     ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "FEU", "BOITE", "HORO", "ARRET", "ABRI", "VELO"]],
-    ["Loisirs et services", ["JEUX", "FONT", "EAU", "WC", "TRI", "DEFI", "RECH"]],
+    ["Loisirs et services", ["JEUX", "SPORT", "FONT", "EAU", "WC", "TRI", "DEFI", "RECH"]],
+    ["Lac et baignade", ["PLAGE", "DOUCHE", "BOUEE", "SECOURS", "MISE"]],
     ["Nature", ["ARBRE"]]
   ];
   // Couches très denses : masquées au départ (on les allume à la demande)
@@ -299,6 +300,26 @@
       }).catch(function () { return "—"; });
   }
 
+  // Parcelle (cadastre officiel, swisstopo) et biens communaux situés hors du territoire de la commune propriétaire
+  var proprietes = fetch("./data/proprietes-communales.json").then(function (r) { return r.json(); })
+    .then(function (d) { var p = {}; (d.biens || []).forEach(function (b) { if (b.egrid && b.hors_territoire) p[b.egrid] = b; }); return p; })
+    .catch(function () { return {}; });
+  function parcelleDe(lat, lon) {
+    var d = 0.001;
+    return fetch("https://api3.geo.admin.ch/rest/services/api/MapServer/identify?geometryType=esriGeometryPoint&geometry=" + lon + "," + lat +
+      "&sr=4326&tolerance=0&returnGeometry=false&layers=all:ch.kantone.cadastralwebmap-farbe&imageDisplay=400,400,96&mapExtent=" +
+      (lon - d) + "," + (lat - d) + "," + (lon + d) + "," + (lat + d))
+      .then(function (r) { return r.json(); })
+      .then(function (r) { var a = ((r.results || [])[0] || {}).attributes; return a ? { no: a.number, egrid: a.egris_egrid } : null; })
+      .catch(function () { return null; });
+  }
+  function texteParcelle(p, biens) {
+    if (!p || !p.no) return "—";
+    var t = /^DP\b/.test(p.no) ? p.no + " (domaine public)" : "n° " + p.no;
+    var b = p.egrid && biens[p.egrid];
+    return b ? t + " · propriété de la commune de " + b.proprietaire : t;
+  }
+
   var PORTAILS = { CAR: "Cartolacôte (district de Nyon)", VIL: "Ville de Lausanne", NOR: "Géoportail du Nord vaudois", ROL: "Commune de Rolle, plan d'éclairage 2013", OFT: "Office fédéral des transports",
     COU: "Géoportail communal (Carto Ouest)", CJL: "CartoJuraLéman (région de Morges)", RIV: "Cartoriviera (Riviera)", BRO: "Cartobroye (Broye)", VDJ: "Géoportail communal (geocommunes)",
     GC: "Géoportail communal (geocommunes)", GN: "Géoportail communal (geocommunes)", LUT: "Géoportail de Lutry", PAY: "Géoportail de Payerne", SSE: "Géoportail des SITSE", SIG: "SIGIP" };
@@ -309,6 +330,7 @@
       '<div class="ident">' + echapper(identifiant(it)) + "</div><dl>" +
       (it[4] ? "<dt>Détail</dt><dd>" + echapper(it[4]) + "</dd>" : "") +
       '<dt>Commune</dt><dd class="commune">…</dd>' +
+      '<dt>Parcelle</dt><dd class="parcelle">…</dd>' +
       "<dt>Source</dt><dd>" + echapper(nomSource(it, src)) + "</dd>" +
       "<dt>Position</dt><dd>" + it[1].toFixed(5) + ", " + it[2].toFixed(5) + "</dd></dl>" +
       '<a class="signaler" href="' + lienSignaler(it, libelle) + '">Signaler cet élément</a>' +
@@ -317,6 +339,7 @@
     var el = m.getPopup().getElement();
     history.replaceState(null, "", "#" + identifiant(it));
     communeDe(it[1], it[2]).then(function (nom) { var dd = el && el.querySelector(".commune"); if (dd) dd.textContent = nom; });
+    Promise.all([parcelleDe(it[1], it[2]), proprietes]).then(function (r) { var dd = el && el.querySelector(".parcelle"); if (dd) dd.textContent = texteParcelle(r[0], r[1]); });
     var b = el && el.querySelector(".copier");
     if (b) b.onclick = function () {
       var url = location.href.split("#")[0] + "#" + identifiant(it);

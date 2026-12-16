@@ -1,0 +1,16 @@
+{
+ "explication": "Biens fonciers d'une commune situés sur le territoire d'une autre commune, relevés dans des documents publics (préavis, sites communaux). Position = bâtiment principal ou lieu-dit ; un domaine compte souvent plusieurs parcelles. « certitude » : confirmé = la source dit que la commune en est propriétaire ; à vérifier = indice seulement.",
+ "biens": [
+  {"proprietaire": "Aubonne", "lieu": "Alpage du Pré d'Aubonne (chalet)", "lat": 46.5479, "lon": 6.25488, "certitude": "confirmé", "source": "https://www.aubonne.ch/fileadmin/documents/aubonne.ch/pdf/Conseil_communal/Archives/2019_-_pr%C3%A9avis_et_rapports/PM_2019_01_Pr%C3%A9avis_pr%C3%A9_Aubonne_annexes.pdf"},
+  {"proprietaire": "Aubonne", "lieu": "Alpage du Pré de Rolle (chalet)", "lat": 46.53994, "lon": 6.24577, "certitude": "confirmé", "source": "https://www.aubonne.ch/fileadmin/documents/aubonne.ch/pdf/Conseil_communal/Archives/2018_pr%C3%A9avis_et_rapports/PM_2018_8_R%C3%A9fection_de_la_toiture_du_chalet_du_Pr%C3%A9_de_Rolle.pdf"},
+  {"proprietaire": "Lausanne", "lieu": "Alpage des Amburnex", "lat": 46.54135, "lon": 6.22658, "certitude": "confirmé", "source": "https://www.lausanne.ch/vie-pratique/nature/agriculture-urbaine/domaines-agricoles/alpage-amburnex.html"},
+  {"proprietaire": "Lausanne", "lieu": "Domaine viticole Château Rochefort", "lat": 46.47023, "lon": 6.39565, "certitude": "confirmé", "source": "https://www.lausanne.ch/vie-pratique/nature/produits-ville/vins-de-lausanne/domaines/domaines-viticoles/chateau-rochefort.html"},
+  {"proprietaire": "Lausanne", "lieu": "Domaine viticole de l'Abbaye de Mont", "lat": 46.46863, "lon": 6.34102, "certitude": "confirmé", "source": "https://www.lausanne.ch/vie-pratique/nature/produits-ville/vins-de-lausanne/domaines/domaines-viticoles/domaine-abbaye-de-mont.html"},
+  {"proprietaire": "Lausanne", "lieu": "Domaine viticole du Burignon (lieu-dit)", "lat": 46.47404, "lon": 6.80194, "certitude": "confirmé", "source": "https://www.lausanne.ch/vie-pratique/nature/produits-ville/vins-de-lausanne/portrait/missions.html"},
+  {"proprietaire": "Lausanne", "lieu": "Clos des Abbayes et Clos des Moines, Dézaley (lieu-dit)", "lat": 46.48186, "lon": 6.76142, "certitude": "confirmé", "source": "https://www.lausanne.ch/vie-pratique/nature/produits-ville/vins-de-lausanne/domaines/domaines-viticoles/domaine-clos-des-abbayes.html"},
+  {"proprietaire": "Lausanne", "lieu": "Domaine agricole d'Etagnières", "lat": 46.59983, "lon": 6.6119, "certitude": "à vérifier", "source": "https://www.lausanne.ch/vie-pratique/nature/agriculture-urbaine/domaines-agricoles/domaine-etagnieres.html"},
+  {"proprietaire": "Grandson", "lieu": "Alpage de la Grandsonnaz-Dessus (chalet)", "lat": 46.85956, "lon": 6.55159, "certitude": "confirmé", "source": "https://www.grandson.ch/wp-content/uploads/2024/01/PR673_Alpages.pdf"},
+  {"proprietaire": "Morges", "lieu": "Alpage de Pré-Rodet", "lat": 46.56311, "lon": 6.16658, "certitude": "à vérifier", "source": "https://www.morges.ch/media/document/2/alpages-aop.pdf"},
+  {"proprietaire": "Morges", "lieu": "Alpage de la Burtignière", "lat": 46.5609, "lon": 6.17159, "certitude": "à vérifier", "source": "https://www.morges.ch/media/document/2/alpages-aop.pdf"}
+ ]
+}

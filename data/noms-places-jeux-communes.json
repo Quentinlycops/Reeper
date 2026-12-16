@@ -1,0 +1,9 @@
+{
+ "explication": "Noms de places de jeux relevés sur les sites et documents officiels des communes. Ils priment sur les noms trouvés automatiquement. La place de la carte la plus proche (80 m au plus) reçoit le nom.",
+ "places": [
+  {"commune": "Gland", "nom": "Place de jeux des Laurelles", "lat": 46.423696, "lon": 6.270596, "source": "https://www.gland.ch/fileadmin/documents/pdf/Preavis_ancienne_leg/Preavis-municipal-no-24-relatif-a-la-renovation-et-au-remplacement-des-installations-de-diverses-places-de-jeux.pdf"},
+  {"commune": "Gland", "nom": "Place de jeux du Bochet", "lat": 46.415998, "lon": 6.274648, "source": "https://www.gland.ch/fileadmin/documents/pdf/Preavis_ancienne_leg/Preavis-municipal-no-24-relatif-a-la-renovation-et-au-remplacement-des-installations-de-diverses-places-de-jeux.pdf"},
+  {"commune": "Gland", "nom": "Place de jeux du centre sportif En Bord", "lat": 46.429005, "lon": 6.275068, "source": "https://www.gland.ch/fileadmin/documents/pdf/Preavis_ancienne_leg/Preavis-municipal-no-24-relatif-a-la-renovation-et-au-remplacement-des-installations-de-diverses-places-de-jeux.pdf"},
+  {"commune": "Gland", "nom": "Jardin public de la Dôle", "lat": 46.421573, "lon": 6.264052, "source": "https://www.gland.ch/fileadmin/documents/pdf/Preavis_ancienne_leg/Preavis-municipal-no-24-relatif-a-la-renovation-et-au-remplacement-des-installations-de-diverses-places-de-jeux.pdf"}
+ ]
+}

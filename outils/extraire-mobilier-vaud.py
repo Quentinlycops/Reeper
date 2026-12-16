@@ -35,6 +35,12 @@ TYPES = {
     "CHIEN": ("Distributeur sacs à crottes", 'nwr[vending=excrement_bags](area.v);'),
     "ABRI":  ("Abribus",                   'nwr[amenity=shelter][shelter_type=public_transport](area.v);'),
     "HYD":   ("Borne hydrante",            'node[emergency=fire_hydrant](area.v);'),
+    # Lac et baignade : seulement ce qu'on identifie sur place et qu'on peut signaler simplement
+    "PLAGE": ("Plage / zone de baignade",  'nwr[natural=beach](area.v);nwr[leisure~"^(beach_resort|swimming_area|bathing_place)$"][access!~"^(private|customers|no)$"](area.v);'),
+    "DOUCHE": ("Douche de plage",          'nwr[amenity=shower][access!~"^(private|customers|no)$"](area.v);'),
+    "BOUEE": ("Bouée de sauvetage",        'nwr[emergency=life_ring](area.v);'),
+    "SECOURS": ("Poste de sauvetage",      'nwr[emergency~"^(lifeguard|lifeguard_base|lifeguard_tower|water_rescue)$"](area.v);nwr[amenity=lifeguard](area.v);'),
+    "MISE":  ("Mise à l'eau",              'nwr[leisure=slipway][access!~"^(private|no)$"](area.v);'),
 }
 
 

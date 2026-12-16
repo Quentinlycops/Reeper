@@ -529,6 +529,11 @@
       "Voiture": { "Partagée": null, "Privée": null }
     },
     "Lac / rivière": {
+      "Plage": { "Déchets sur la plage": null, "Verre ou objet dangereux": null, "Algues, eau douteuse": null, "Équipement endommagé": null },
+      "Douche de plage": { "Ne fonctionne pas": null, "Fuite d'eau": null, "Endommagée": null },
+      "Bouée de sauvetage": { "Manquante": null, "Endommagée": null },
+      "Poste de sauvetage": { "Matériel manquant ou endommagé": null },
+      "Mise à l'eau": { "Endommagé": null, "Obstrué": null },
       "Pollution": { "Hydrocarbures / huile": null, "Déchets dans l'eau ou sur la rive": null, "Eau trouble, colorée ou mousse": null, "Autre": null },
       "Animaux": { "Animal mort": null, "Animal blessé ou en détresse": null, "Prolifération / nuisance": null }
     },
