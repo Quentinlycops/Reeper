@@ -208,7 +208,13 @@
   carte.on("dragstart", function () { if (boutonLoc) boutonLoc.classList.remove("actif"); });
   if (!location.hash) localiser(true);
   carte.attributionControl.setPrefix(false);
-  carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Objets © communes vaudoises, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
+  carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Arrêts © OFT · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a> · Objets © communes et géoportails régionaux (<a href="#" class="voir-sources">sources et droits</a>)');
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".voir-sources")) return;
+    e.preventDefault();
+    document.getElementById("panneau").classList.remove("ferme");
+    document.getElementById("sources").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   var coucheFond = null;
   function choisirFond(cle) {
@@ -394,7 +400,18 @@
     majTotal();
 
     document.getElementById("sources").innerHTML = "<strong>D'où viennent ces objets ?</strong><ul>" + detailSources.join("") + "</ul>" +
-      "Les communes ne publient pas toutes leur inventaire : là où il manque, les objets viennent de la carte collaborative OpenStreetMap et peuvent être incomplets.";
+      "Les communes ne publient pas toutes leur inventaire : là où il manque, les objets viennent de la carte collaborative OpenStreetMap et peuvent être incomplets." +
+      "<p><strong>Droits et mentions</strong></p><ul>" +
+      "<li>Fonds de carte, limites et noms des communes : © swisstopo (Office fédéral de topographie)</li>" +
+      "<li>Arrêts de transports publics : © Office fédéral des transports (OFT), opentransportdata.swiss</li>" +
+      "<li>Objets OpenStreetMap : © contributeurs OpenStreetMap, licence ODbL (openstreetmap.org/copyright)</li>" +
+      "<li>District de Nyon : © Cartolacôte, Ville de Nyon et communes partenaires ; bornes hydrantes © ECA Vaud</li>" +
+      "<li>Lausanne : © Service du cadastre de la Commune de Lausanne</li>" +
+      "<li>Nord vaudois : © Ville d'Yverdon-les-Bains, mapnv.ch</li>" +
+      "<li>Région de Morges : © CartoJuraLéman</li>" +
+      "<li>Chablais, Pays-d'Enhaut, Nord vaudois, Vallée de Joux, Ouest lausannois : © communes concernées, géodonnées État de Vaud, geocommunes</li>" +
+      "<li>Rolle : plan de l'éclairage public © Commune de Rolle ; bâtiments © OFS (RegBL)</li>" +
+      "</ul>Informations dépourvues de foi publique. Données reprises pour démonstration ; chaque fiche indique sa source.";
 
     document.getElementById("chargement").remove();
     function allerA(id) {
