@@ -71,6 +71,91 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
   h1, h2, p{overflow-wrap:break-word;word-break:break-word}
   [style*="grid-template-columns"] > *{min-width:0}
 }
+/* ---- Fenêtre de signalement (au premier plan) ---- */
+@keyframes rs-fade{from{opacity:0}to{opacity:1}}
+@keyframes rs-up{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.rs-overlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--scrim);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);animation:rs-fade .2s ease-out}
+.rs-sheet{width:100%;max-width:680px;height:calc(100vh - 48px);height:calc(100dvh - 48px);max-height:900px;display:flex;flex-direction:column;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--shadow-modal);overflow:hidden;animation:rs-up .32s cubic-bezier(.2,.8,.2,1)}
+.rs-head{display:flex;align-items:flex-start;gap:14px;padding:22px 24px 16px;background:var(--surface)}
+.rs-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rs-kicker::before{content:"";width:7px;height:7px;border-radius:var(--r-pill);background:var(--accent)}
+.rs-title{margin:6px 0 0;font-family:var(--font-display);font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.rs-close{margin-left:auto;width:42px;height:42px;border:none;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none;transition:background .15s,transform .15s}
+.rs-close:hover{background:var(--surface-3);transform:rotate(90deg)}
+.rs-progress{height:4px;background:var(--surface-2);flex:none}
+.rs-progress span{display:block;height:100%;background:var(--accent);border-radius:0 var(--r-pill) var(--r-pill) 0;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.rs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.rs-card{background:var(--surface);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-card);scroll-margin-top:10px;display:flex;flex-direction:column;gap:14px}
+.rs-card-head{display:flex;align-items:center;gap:12px}
+.rs-num{width:30px;height:30px;border-radius:var(--r-pill);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--surface-2);color:var(--ink-3);transition:background .2s,color .2s}
+.rs-num.done{background:var(--ok);color:var(--surface)}
+.rs-h{margin:0;font-family:var(--font-display);font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.rs-sub{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.rs-tag{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;border-radius:var(--r-pill);padding:4px 10px;white-space:nowrap}
+.rs-tag-req{color:var(--accent);background:var(--accent-soft)}
+.rs-tag-opt{color:var(--ink-3);background:var(--surface-2)}
+.rs-tag-auto{color:var(--ok);background:var(--ok-soft)}
+.rs-object{display:flex;gap:14px;align-items:center;padding:14px;border-radius:var(--r-md);background:var(--surface-hover);border:1px solid var(--line)}
+.rs-object-ic{width:58px;height:58px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
+.rs-object-name{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.rs-object-info{font-size:13px;color:var(--ink-2);margin-top:2px}
+.rs-ref{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;background:var(--surface-2);color:var(--ink);border-radius:var(--r-pill);padding:4px 10px;margin-top:7px}
+.rs-place{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.rs-link{flex:none;border:none;background:none;padding:6px 0;color:var(--accent);font-size:13px;font-weight:800;cursor:pointer}
+.rs-link:hover{text-decoration:underline}
+.rs-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rs-thumb{position:relative;aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--surface-2)}
+.rs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rs-thumb button{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:var(--r-pill);border:none;background:var(--ink);color:var(--surface);opacity:.82;font-size:14px;line-height:1;cursor:pointer}
+.rs-drops{display:flex;gap:10px}
+.rs-drop{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:10px 12px;border:1.5px dashed var(--line-strong);border-radius:var(--r-md);background:var(--surface-hover);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.rs-drop:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rs-drop-ic{font-size:20px}
+.rs-map{height:240px;position:relative;overflow:hidden;border-radius:var(--r-md);isolation:isolate}
+.rs-map-inline{height:220px}
+.rs-btn-soft{width:100%;border:none;background:var(--surface-2);border-radius:var(--r-md);padding:13px 16px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.rs-btn-soft:hover{background:var(--surface-3)}
+.rs-fields{display:flex;flex-direction:column;gap:12px}
+.rs-street{display:flex;gap:10px;align-items:flex-start}
+.rs-label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin:0 0 6px 2px}
+.rs-input{width:100%;box-sizing:border-box;border:1.5px solid transparent;background:var(--surface-2);border-radius:var(--r-md);padding:14px 15px;font:inherit;font-size:14.5px;color:var(--ink);outline:none;transition:background .15s,border-color .15s,box-shadow .15s}
+.rs-input:focus{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-ring)}
+.rs-input:disabled{opacity:.6}
+.rs-textarea{resize:none;line-height:1.6;min-height:110px}
+.rs-suggest{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow-pop);overflow:hidden;z-index:11}
+.rs-suggest button{width:100%;border:none;border-bottom:1px solid var(--line);background:var(--surface);padding:12px 15px;text-align:left;font-size:13.5px;color:var(--ink);cursor:pointer}
+.rs-suggest button:hover{background:var(--surface-hover)}
+.rs-validate{width:100%;border:none;background:var(--ink);color:var(--surface);border-radius:var(--r-md);padding:13px 16px;font-size:13.5px;font-weight:800;cursor:pointer}
+.rs-validate.ok{background:var(--ok)}
+.rs-crumb{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.rs-back{width:32px;height:32px;border:none;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;flex:none}
+.rs-back:hover{background:var(--surface-3)}
+.rs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rs-picked{display:flex;gap:12px;align-items:flex-start;background:var(--ok-soft);color:var(--ink);border-radius:var(--r-md);padding:12px 14px;font-size:13px;line-height:1.5}
+.rs-picked > span:first-child{width:22px;height:22px;border-radius:var(--r-pill);background:var(--ok);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.rs-tip{font-size:12.5px;line-height:1.55;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-md);padding:10px 13px}
+.rs-alert{font-size:13px;line-height:1.55;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-md);padding:12px 14px}
+.rs-legal{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.rs-note{font-size:12px;color:var(--muted);margin-top:6px}
+.rs-error{font-size:12.5px;font-weight:700;color:var(--accent)}
+.rs-foot{flex:none;display:flex;align-items:center;gap:10px;padding:14px 18px;padding-bottom:max(14px, env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.rs-foot-info{flex:1;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.rs-cancel{border:none;background:none;color:var(--ink-3);font-size:14px;font-weight:700;padding:14px 10px;cursor:pointer;border-radius:var(--r-md)}
+.rs-cancel:hover{background:var(--surface-2)}
+.rs-send{border:none;background:var(--accent);color:var(--surface);border-radius:var(--r-pill);padding:15px 26px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 12px 24px -12px var(--accent);transition:transform .15s,filter .15s;white-space:nowrap}
+.rs-send:hover{filter:brightness(.94);transform:translateY(-1px)}
+@media (max-width: 640px){
+  .rs-overlay{padding:0;align-items:flex-end}
+  .rs-sheet{max-width:none;max-height:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .rs-head{padding:18px 18px 12px}
+  .rs-title{font-size:21px}
+  .rs-body{padding:12px 10px 16px}
+  .rs-card{padding:16px 14px}
+  .rs-foot-info{display:none}
+  .rs-send{flex:1}
+  .rs-drop{flex-direction:column;gap:4px;font-size:12.5px}
+}
+@media (prefers-reduced-motion: reduce){.rs-overlay,.rs-sheet{animation:none}}
 </style>
 </helmet>
 
@@ -182,174 +267,208 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
         </sc-if>
 
         <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
-          <div class="rp-report" style="align-items:start">
-            <div class="rp-wizard-nav" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 14px">
-              <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px">Votre signalement</div>
-              <sc-for list="{{ wizSteps }}" as="w" hint-placeholder-count="4">
-                <button onClick="{{ w.onClick }}" style="display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;width:100%;border:none;background:none;text-align:left">
-                  <span style="width:26px;height:26px;border-radius:50%;flex:none;background:{{ w.dotBg }};color:{{ w.dotFg }};border:1px solid {{ w.dotBorder }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ w.mark }}</span>
-                  <span style="flex:1;min-width:0;padding-top:4px">
-                    <span style="display:block;font-size:13.5px;font-weight:{{ w.weight }};color:{{ w.fg }}">{{ w.label }}</span>
-                    <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px">{{ w.value }}</span>
-                  </span>
-                </button>
-              </sc-for>
-              <div style="border-top:1px solid var(--line);padding-top:13px;font-size:11.5px;line-height:1.55;color:var(--muted)">Signalement anonyme. Votre identité n'est pas transmise à la commune.<br><br>Un signalement Reeper n'est pas un dépôt de plainte. Pour porter plainte, adressez-vous à la police.</div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:18px">
-              <div id="sec-photo" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
-                <div style="display:flex;align-items:center;gap:12px">
-                  <span class="rp-ic rp-ic-red">📷</span>
-                  <div style="flex:1;min-width:0">
-                    <div style="display:flex;align-items:center;gap:8px">
-                      <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Photos</h2>
-                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-xl);padding:2px 8px">Obligatoire</span>
-                    </div>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Une photo suffit, jusqu'à {{ photoMax }} possibles.</p>
-                  </div>
+          <sc-if value="{{ notStepDone }}" hint-placeholder-val="{{ true }}">
+          <div class="rs-overlay">
+            <div class="rs-sheet" role="dialog" aria-modal="true" aria-label="Signaler une anomalie">
+              <div class="rs-head">
+                <div style="min-width:0">
+                  <div class="rs-kicker">{{ rsKicker }}</div>
+                  <h2 class="rs-title">Signaler une anomalie</h2>
                 </div>
-
-                <sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
-                  <div class="photo-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;margin-bottom:10px">
-                    <sc-for list="{{ photoThumbs }}" as="p" hint-placeholder-count="2">
-                      <div style="position:relative;height:72px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-strong)">
-                        <img src="{{ p.url }}" style="width:100%;height:100%;object-fit:cover;display:block" />
-                        <button onClick="{{ p.onRemove }}" title="Retirer" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:none;background:rgba(27,42,65,.75);color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center">×</button>
-                      </div>
-                    </sc-for>
-                  </div>
-                </sc-if>
-
-                <sc-if value="{{ canAddPhoto }}" hint-placeholder-val="{{ true }}">
-                  <div class="photo-actions" style="display:flex;gap:8px;margin-top:14px">
-                    <button onClick="{{ onCameraZoneClick }}" title="Prendre une photo" style="width:44px;height:44px;flex:none;border:none;background:var(--surface-2);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:18px" style-hover="background:var(--surface-3)">📷</button>
-                    <button onClick="{{ onPhotoZoneClick }}" title="Choisir depuis mes fichiers" style="width:44px;height:44px;flex:none;border:none;background:var(--surface-2);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:21px;font-weight:600;line-height:1" style-hover="background:var(--surface-3)">+</button>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ photoLimitReached }}" hint-placeholder-val="{{ false }}">
-                  <div style="font-size:12px;color:var(--muted)">Maximum {{ photoMax }} photos atteint.</div>
-                </sc-if>
-                <input type="file" accept="image/*" capture="environment" onChange="{{ onPhotoFile }}" id="web-camera-input" style="display:none">
-                <input type="file" accept="image/png,image/jpeg,image/webp" multiple="{{ true }}" onChange="{{ onPhotoFile }}" id="web-photo-input" style="display:none">
-
-                <sc-if value="{{ hasPhotoStepError }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:8px;font-size:12px;color:var(--accent)">{{ photoStepError }}</div>
-                </sc-if>
+                <button class="rs-close" onClick="{{ closeReport }}" aria-label="Fermer" title="Fermer">×</button>
               </div>
+              <div class="rs-progress"><span style="width:{{ rsProgress }}"></span></div>
 
-              <div id="sec-loc" class="rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:visible">
-                <div style="padding:18px 20px 12px;display:flex;align-items:center;gap:12px">
-                  <span class="rp-ic rp-ic-navy">📍</span>
-                  <div style="flex:1;min-width:0">
-                    <div style="display:flex;align-items:center;gap:8px">
-                      <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Adresse</h2>
-                      <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-xl);padding:2px 8px">Obligatoire</span>
+              <div class="rs-body" id="rs-body">
+
+                <sc-if value="{{ hasObjet }}" hint-placeholder-val="{{ false }}">
+                  <div id="sec-objet" class="rs-card" style="order:{{ oObjet }}">
+                    <div class="rs-card-head">
+                      <span class="rs-num done">{{ nObjet }}</span>
+                      <div style="flex:1;min-width:0">
+                        <h3 class="rs-h">Élément concerné</h3>
+                        <p class="rs-sub">{{ objetHint }}</p>
+                      </div>
+                      <span class="rs-tag rs-tag-auto">Identifié</span>
                     </div>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Votre navigateur peut détecter la position, ou vous choisissez la commune, puis la rue.</p>
-                  </div>
-                </div>
-                <div style="height:260px;position:relative;overflow:hidden;margin:0 20px;border-radius:var(--r-lg);isolation:isolate">
-                  <reeper-map data-role="loc-picker" center="{{ mapCenter }}" zoom="{{ mapZoom }}" draggable-marker click-to-place></reeper-map>
-                </div>
-                <div style="padding:16px 20px 20px">
-                  <button onClick="{{ detect }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-lg);padding:13px 18px;font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px">📍 {{ detectLabel }}</button>
-                  <sc-if value="{{ hasGeoError }}" hint-placeholder-val="{{ false }}">
-                    <div style="margin-top:9px;font-size:12px;color:var(--accent)">{{ geoError }}</div>
-                  </sc-if>
-                  <div style="margin-top:14px">
-                    <label style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:5px">1. Commune</label>
-                    <div style="position:relative">
-                      <input value="{{ communeInput }}" onChange="{{ onCommuneText }}" onKeyDown="{{ onCommuneKeyDown }}" onBlur="{{ onCommuneBlur }}" placeholder="Saisir la commune" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 16px;font-size:14.5px;color:var(--ink);outline:none;background:#fff">
-                      <sc-if value="{{ hasCommuneSuggestions }}" hint-placeholder-val="{{ false }}">
-                        <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-pop);overflow:hidden;z-index:11">
-                          <sc-for list="{{ communeSuggestions }}" as="c" hint-placeholder-count="3">
-                            <button onClick="{{ c.onClick }}" style="width:100%;border:none;border-bottom:1px solid var(--line);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:var(--ink)" style-hover="background:var(--surface-hover)">{{ c.label }}</button>
-                          </sc-for>
-                        </div>
-                      </sc-if>
+                    <div class="rs-object">
+                      <span class="rs-object-ic" style="background:{{ objetBg }}">{{ objetIcon }}</span>
+                      <div style="flex:1;min-width:0">
+                        <div class="rs-object-name">{{ objetLabel }}</div>
+                        <sc-if value="{{ hasObjetInfo }}" hint-placeholder-val="{{ false }}">
+                          <div class="rs-object-info">{{ objetInfo }}</div>
+                        </sc-if>
+                        <span class="rs-ref">{{ objetId }}</span>
+                      </div>
                     </div>
-                    <sc-if value="{{ noCommuneMatch }}" hint-placeholder-val="{{ false }}">
-                      <div style="margin-top:7px;font-size:12px;color:var(--muted)">Aucune commune ne correspond : Reeper n'est pas encore disponible dans cette commune.</div>
+                    <div class="rs-place">
+                      <span aria-hidden="true">📍</span>
+                      <span style="flex:1;min-width:0">{{ objetPlace }}</span>
+                      <button class="rs-link" onClick="{{ toggleLoc }}">{{ toggleLocLabel }}</button>
+                    </div>
+                    <sc-if value="{{ objetMapOpen }}" hint-placeholder-val="{{ false }}">
+                      <div class="rs-map rs-map-inline">
+                        <reeper-map data-role="loc-picker" center="{{ mapCenter }}" zoom="18" draggable-marker click-to-place></reeper-map>
+                      </div>
+                      <p class="rs-sub" style="margin:0">Déplacez le repère ou touchez la carte pour préciser l'endroit exact.</p>
                     </sc-if>
                   </div>
-                  <div style="margin-top:12px">
-                    <label style="display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:5px">2. Rue et numéro</label>
-                    <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
-                      <div style="position:relative;flex:1;min-width:200px">
-                        <input value="{{ addrText }}" onChange="{{ onAddrText }}" onFocus="{{ onAddrFocus }}" onBlur="{{ onAddrBlur }}" disabled="{{ streetDisabled }}" placeholder="{{ streetPlaceholder }}" autocomplete="off" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 16px;font-size:14.5px;color:var(--ink);outline:none;background:{{ streetBg }}">
-                        <sc-if value="{{ hasAddrSuggestions }}" hint-placeholder-val="{{ false }}">
-                          <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-pop);overflow:hidden;z-index:10;max-height:280px;overflow-y:auto">
-                            <sc-for list="{{ addrSuggestions }}" as="a" hint-placeholder-count="3">
-                              <button onClick="{{ a.onClick }}" style="width:100%;border:none;border-bottom:1px solid var(--line);background:#fff;padding:12px 15px;text-align:left;font-size:13.5px;color:var(--ink)" style-hover="background:var(--surface-hover)">{{ a.label }}</button>
+                </sc-if>
+
+                <div id="sec-photo" class="rs-card" style="order:{{ oPhoto }}">
+                  <div class="rs-card-head">
+                    <span class="{{ numPhotoCls }}">{{ nPhoto }}</span>
+                    <div style="flex:1;min-width:0">
+                      <h3 class="rs-h">Photo</h3>
+                      <p class="rs-sub">{{ photoSub }}</p>
+                    </div>
+                    <span class="{{ photoTagCls }}">{{ photoTag }}</span>
+                  </div>
+                  <sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-photos">
+                      <sc-for list="{{ photoThumbs }}" as="p" hint-placeholder-count="2">
+                        <div class="rs-thumb">
+                          <img src="{{ p.url }}" alt="Photo ajoutée" />
+                          <button onClick="{{ p.onRemove }}" title="Retirer" aria-label="Retirer la photo">×</button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ canAddPhoto }}" hint-placeholder-val="{{ true }}">
+                    <div class="rs-drops">
+                      <button class="rs-drop" onClick="{{ onCameraZoneClick }}"><span class="rs-drop-ic">📷</span>Prendre une photo</button>
+                      <button class="rs-drop" onClick="{{ onPhotoZoneClick }}"><span class="rs-drop-ic">🖼️</span>Choisir une image</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ photoLimitReached }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-note">Maximum {{ photoMax }} photos atteint.</div>
+                  </sc-if>
+                  <input type="file" accept="image/*" capture="environment" onChange="{{ onPhotoFile }}" id="web-camera-input" style="display:none">
+                  <input type="file" accept="image/png,image/jpeg,image/webp" multiple="{{ true }}" onChange="{{ onPhotoFile }}" id="web-photo-input" style="display:none">
+                  <sc-if value="{{ hasPhotoStepError }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-error">{{ photoStepError }}</div>
+                  </sc-if>
+                </div>
+
+                <sc-if value="{{ showLoc }}" hint-placeholder-val="{{ true }}">
+                  <div id="sec-loc" class="rs-card" style="order:{{ oLoc }}">
+                    <div class="rs-card-head">
+                      <span class="{{ numLocCls }}">{{ nLoc }}</span>
+                      <div style="flex:1;min-width:0">
+                        <h3 class="rs-h">Lieu</h3>
+                        <p class="rs-sub">Localisez-vous ou saisissez l'adresse. Touchez un lampadaire, un banc… sur la carte pour le désigner.</p>
+                      </div>
+                      <span class="rs-tag rs-tag-req">Obligatoire</span>
+                    </div>
+                    <div class="rs-map">
+                      <reeper-map data-role="loc-picker" center="{{ mapCenter }}" zoom="{{ mapZoom }}" draggable-marker click-to-place></reeper-map>
+                    </div>
+                    <button class="rs-btn-soft" onClick="{{ detect }}">📍 {{ detectLabel }}</button>
+                    <sc-if value="{{ hasGeoError }}" hint-placeholder-val="{{ false }}">
+                      <div class="rs-error">{{ geoError }}</div>
+                    </sc-if>
+                    <div class="rs-fields">
+                      <div style="position:relative">
+                        <label class="rs-label">Commune</label>
+                        <input class="rs-input" value="{{ communeInput }}" onChange="{{ onCommuneText }}" onKeyDown="{{ onCommuneKeyDown }}" onBlur="{{ onCommuneBlur }}" placeholder="Saisir la commune" autocomplete="off">
+                        <sc-if value="{{ hasCommuneSuggestions }}" hint-placeholder-val="{{ false }}">
+                          <div class="rs-suggest">
+                            <sc-for list="{{ communeSuggestions }}" as="c" hint-placeholder-count="3">
+                              <button onClick="{{ c.onClick }}">{{ c.label }}</button>
                             </sc-for>
                           </div>
                         </sc-if>
+                        <sc-if value="{{ noCommuneMatch }}" hint-placeholder-val="{{ false }}">
+                          <div class="rs-note">Aucune commune ne correspond : Reeper n'est pas encore disponible dans cette commune.</div>
+                        </sc-if>
                       </div>
-                      <input value="{{ addrNum }}" onChange="{{ onAddrNum }}" onBlur="{{ onAddrNumBlur }}" disabled="{{ streetDisabled }}" placeholder="N°" style="width:90px;flex:none;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:15px 14px;font-size:14.5px;color:var(--ink);outline:none;background:{{ streetBg }}">
+                      <div class="rs-street">
+                        <div style="position:relative;flex:1;min-width:0">
+                          <label class="rs-label">Rue</label>
+                          <input class="rs-input" value="{{ addrText }}" onChange="{{ onAddrText }}" onFocus="{{ onAddrFocus }}" onBlur="{{ onAddrBlur }}" disabled="{{ streetDisabled }}" placeholder="{{ streetPlaceholder }}" autocomplete="off">
+                          <sc-if value="{{ hasAddrSuggestions }}" hint-placeholder-val="{{ false }}">
+                            <div class="rs-suggest" style="max-height:260px;overflow-y:auto">
+                              <sc-for list="{{ addrSuggestions }}" as="a" hint-placeholder-count="3">
+                                <button onClick="{{ a.onClick }}">{{ a.label }}</button>
+                              </sc-for>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <div style="width:96px;flex:none">
+                          <label class="rs-label">N°</label>
+                          <input class="rs-input" value="{{ addrNum }}" onChange="{{ onAddrNum }}" onBlur="{{ onAddrNumBlur }}" disabled="{{ streetDisabled }}" placeholder="N°">
+                        </div>
+                      </div>
+                      <sc-if value="{{ noStreetMatch }}" hint-placeholder-val="{{ false }}">
+                        <div class="rs-note">Cette rue n'est pas dans la liste : vous pouvez tout de même la saisir telle quelle.</div>
+                      </sc-if>
                     </div>
-                    <sc-if value="{{ noStreetMatch }}" hint-placeholder-val="{{ false }}">
-                      <div style="margin-top:7px;font-size:12px;color:var(--muted)">Cette rue n'est pas dans la liste : vous pouvez tout de même la saisir telle quelle.</div>
+                    <button class="{{ validateAddressCls }}" onClick="{{ validateAddress }}">{{ validateAddressLabel }}</button>
+                  </div>
+                </sc-if>
+
+                <div id="sec-cat" class="rs-card" style="order:{{ oCat }}">
+                  <div class="rs-card-head">
+                    <span class="{{ numCatCls }}">{{ nCat }}</span>
+                    <div style="flex:1;min-width:0">
+                      <h3 class="rs-h">{{ catTitle }}</h3>
+                      <p class="rs-sub">{{ catSub }}</p>
+                    </div>
+                    <sc-if value="{{ catAuto }}" hint-placeholder-val="{{ false }}">
+                      <span class="rs-tag rs-tag-auto">✦ Automatique</span>
                     </sc-if>
                   </div>
-                  <button onClick="{{ validateAddress }}" style="width:100%;box-sizing:border-box;border:none;background:{{ validateAddressBg }};color:#fff;border-radius:var(--r-md);padding:13px 16px;font-size:13.5px;font-weight:700;margin-top:12px">{{ validateAddressLabel }}</button>
-                </div>
-              </div>
-
-              <div id="sec-cat" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-                  <span class="rp-ic rp-ic-purple">🗂️</span>
-                  <div style="flex:1;min-width:0">
-                    <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">De quoi s'agit-il ?</h2>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Choisissez la famille, puis la nature exacte.</p>
+                  <div class="rs-crumb">
+                    <sc-if value="{{ canCatUp }}" hint-placeholder-val="{{ false }}">
+                      <button class="rs-back" onClick="{{ catUp }}" aria-label="Revenir à la catégorie précédente">‹</button>
+                    </sc-if>
+                    <span>{{ catCrumb }}</span>
                   </div>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-                  <button onClick="{{ catUp }}" style="border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-lg);padding:8px 12px;font-size:12.5px;font-weight:600;color:{{ catUpFg }}">‹ Retour</button>
-                  <span style="font-size:13px;color:var(--ink-3)">{{ catCrumb }}</span>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:9px">
-                  <sc-for list="{{ catItems }}" as="c" hint-placeholder-count="6">
-                    <button onClick="{{ c.onClick }}" class="rp-chip" style="background:{{ c.chipBg }};color:{{ c.chipFg }};font-weight:{{ c.weight }}">{{ c.label }}<span class="chev">{{ c.chev }}</span></button>
-                  </sc-for>
-                </div>
-                <sc-if value="{{ catPicked }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:12px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:12px 15px;font-size:13px;color:var(--ink)">Anomalie sélectionnée : <strong>{{ catFull }}</strong> · service {{ catService }}</div>
-                </sc-if>
-              </div>
-
-              <div id="sec-desc" class="rp-card-pad rp-sec" style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-                  <span class="rp-ic rp-ic-green">💬</span>
-                  <div style="flex:1;min-width:0">
-                    <h2 style="margin:0;font-family:var(--font-display);font-size:17.5px;font-weight:700">Décrivez en quelques mots</h2>
-                    <p style="margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);max-width:62ch;text-wrap:pretty">Facultatif, mais utile : depuis quand, quelle ampleur, quel risque pour les passants.</p>
+                  <div class="rs-chips">
+                    <sc-for list="{{ catItems }}" as="c" hint-placeholder-count="6">
+                      <button onClick="{{ c.onClick }}" class="{{ c.cls }}">{{ c.label }}<span class="chev">{{ c.chev }}</span></button>
+                    </sc-for>
                   </div>
+                  <sc-if value="{{ catPicked }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-picked"><span>✓</span><span style="flex:1;min-width:0"><strong>{{ catFull }}</strong><br>Transmis au service {{ catService }}</span></div>
+                  </sc-if>
+                  <sc-if value="{{ hasCatError }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-error">{{ catError }}</div>
+                  </sc-if>
                 </div>
-                <div style="margin-bottom:12px;background:var(--warn-soft);border-radius:var(--r-md);padding:11px 14px;font-size:12.5px;line-height:1.55;color:#8A5A0B">Pour optimiser le traitement, indiquez si possible le numéro ou le repère de l'élément concerné (lampadaire, borne, banc, panneau, conteneur…) lorsqu'il est affiché dessus.</div>
-                <textarea value="{{ desc }}" onChange="{{ onDesc }}" rows="4" placeholder="Ex. Le lampadaire est éteint depuis lundi, le trottoir est très sombre le soir." style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px 15px;font-size:14px;line-height:1.6;color:var(--ink);outline:none;resize:none"></textarea>
-                <sc-if value="{{ hasEmergencyWarning }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:12px;background:var(--accent-soft);border:1px solid rgba(214,40,57,.3);border-radius:var(--r-md);padding:13px 16px;font-size:13px;line-height:1.55;color:#8A2530">En cas de danger immédiat (fuite d'eau importante, incendie, gaz, explosion), n'attendez pas Reeper : appelez directement la Police (117), les Pompiers (118) ou l'Ambulance (144).</div>
-                </sc-if>
-                <div style="margin-top:16px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden">
-                  <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4">
-                    <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center">
-                      <span style="flex:none;width:150px;font-size:11.5px;color:var(--muted);font-weight:600">{{ r.label }}</span>
-                      <span style="flex:1;min-width:0;font-size:13.5px">{{ r.value }}</span>
+
+                <div id="sec-desc" class="rs-card" style="order:{{ oDesc }}">
+                  <div class="rs-card-head">
+                    <span class="{{ numDescCls }}">{{ nDesc }}</span>
+                    <div style="flex:1;min-width:0">
+                      <h3 class="rs-h">Description</h3>
+                      <p class="rs-sub">Depuis quand, quelle ampleur, quel risque pour les passants.</p>
                     </div>
-                  </sc-for>
+                    <span class="rs-tag rs-tag-opt">Facultatif</span>
+                  </div>
+                  <textarea class="rs-input rs-textarea" value="{{ desc }}" onChange="{{ onDesc }}" rows="4" placeholder="{{ descPlaceholder }}"></textarea>
+                  <sc-if value="{{ showRepereTip }}" hint-placeholder-val="{{ true }}">
+                    <div class="rs-tip">Astuce : si un numéro est affiché sur l'élément (lampadaire, borne, panneau…), indiquez-le.</div>
+                  </sc-if>
+                  <sc-if value="{{ hasEmergencyWarning }}" hint-placeholder-val="{{ false }}">
+                    <div class="rs-alert">En cas de danger immédiat (fuite d'eau importante, incendie, gaz, explosion), n'attendez pas Reeper : appelez directement la Police (117), les Pompiers (118) ou l'Ambulance (144).</div>
+                  </sc-if>
+                  <div class="rs-legal">Signalement anonyme : votre identité n'est pas transmise à la commune. Un signalement Reeper n'est pas un dépôt de plainte.</div>
                 </div>
-                <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
-                  <button onClick="{{ send }}" style="border:none;background:var(--accent);color:#fff;border-radius:var(--r-pill);padding:16px 34px;font-size:15px;font-weight:700">Envoyer mon Reep</button>
-                  <button onClick="{{ goHome }}" style="border:1px solid var(--line-strong);background:#fff;border-radius:var(--r-md);padding:16px 22px;font-size:14.5px;font-weight:600">Annuler</button>
-                </div>
+              </div>
+
+              <div class="rs-foot">
+                <div class="rs-foot-info">{{ rsFootInfo }}</div>
+                <button class="rs-cancel" onClick="{{ closeReport }}">Annuler</button>
+                <button class="rs-send" onClick="{{ send }}">Envoyer mon Reep</button>
               </div>
             </div>
           </div>
+          </sc-if>
 
           <sc-if value="{{ stepDone }}" hint-placeholder-val="{{ false }}">
-            <div style="position:fixed;inset:0;background:rgba(27,42,65,.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px">
-              <div style="background:#fff;border-radius:var(--r-xl);padding:44px 32px;text-align:center;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(27,42,65,.32)">
+            <div class="rs-overlay" style="z-index:200;align-items:center;padding:20px">
+              <div style="background:var(--surface);border-radius:var(--r-xl);padding:44px 32px;text-align:center;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--shadow-modal);animation:rs-up .32s cubic-bezier(.2,.8,.2,1)">
                 <div style="width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px">✓</div>
                 <h2 style="margin:20px 0 0;font-family:var(--font-display);font-size:27px;font-weight:700">Merci pour votre signalement !</h2>
                 <p style="margin:10px auto 0;font-size:14.5px;line-height:1.65;color:var(--ink-3);max-width:52ch;text-wrap:pretty">Le service compétent de la commune de {{ createdCommune }} l'a reçu. Conservez ce numéro pour en suivre l'avancement.</p>
@@ -828,9 +947,49 @@ const deco = (r) => {
   };
 };
 
+// Objets de la carte vaudoise : icône et catégorie Reeper choisie d'office.
+const OBJETS = {
+  ECL: { icon: "💡", path: ["Éclairage", "Poteau éclairage"] },
+  AVAL: { icon: "🌀", path: ["Voirie", "Avaloir"] },
+  REG: { icon: "⚙️", path: ["Voirie", "Taque égout"] },
+  POUB: { icon: "🗑️", path: ["Propreté publique", "Poubelle publique"] },
+  TRI: { icon: "♻️", path: ["Propreté publique"] },
+  PANN: { icon: "🪧", path: ["Signalisation", "Panneaux"] },
+  HORO: { icon: "🅿️", path: ["Mobilier urbain", "Horodateur"] },
+  ARRET: { icon: "🚏", path: ["Mobilier urbain", "Abribus"] },
+  ABRI: { icon: "🚏", path: ["Mobilier urbain", "Abribus"] },
+  VELO: { icon: "🚲", path: ["Mobilier urbain"], leaf: "Arceau à vélo" },
+  BANC: { icon: "🪑", path: ["Mobilier urbain"], leaf: "Banc" },
+  JEUX: { icon: "🛝", path: ["Mobilier urbain"], leaf: "Place de jeux" },
+  RECH: { icon: "🔌", path: ["Mobilier urbain", "Borne de recharge électrique"] },
+  FONT: { icon: "⛲", path: ["Monument", "Fontaine"] },
+  EAU: { icon: "🚰", path: ["Monument", "Fontaine"], leaf: "Borne à eau potable" },
+  ARBRE: { icon: "🌳", path: ["Plantation"], leaf: "Arbre" },
+  HYD: { icon: "🚒", path: ["Mobilier urbain"] },
+  CHIEN: { icon: "🐕", path: ["Mobilier urbain"] },
+  BOITE: { icon: "📮", path: ["Mobilier urbain"] },
+  WC: { icon: "🚻", path: ["Mobilier urbain"] },
+  DEFI: { icon: "❤️", path: ["Mobilier urbain"] }
+};
+// « Éclairage public VD-ECL-ROL181 (Lampadaire n° 181) » → { label, id, type, info }
+const parseObjet = (txt) => {
+  const m = /^(.*?)\s*(VD-([A-Z]+)-\S+)(?:\s*\((.*)\))?\s*$/.exec(txt || "");
+  if (!m) return txt ? { label: txt, id: "", type: "", info: "" } : null;
+  return { label: m[1] || "Élément", id: m[2], type: m[3], info: m[4] || "" };
+};
+// Catégorie proposée d'office pour un type d'objet (seulement si elle existe dans l'arbre des catégories).
+const autoCat = (type) => {
+  const o = OBJETS[type];
+  if (!o) return {};
+  let node = Store.TREE;
+  for (const k of o.path) { if (!node || !(k in node)) return {}; node = node[k]; }
+  const leaf = o.leaf && node && (o.leaf in node) ? o.leaf : null;
+  return { path: o.path.slice(), leaf, cat: o.path[0], catAuto: true };
+};
+
 class Component extends DCLogic {
   state = {
-    view: "home", step: "photo", sel: 0, selPhotoIdx: 0, lightboxOpen: false, profileOpen: false,
+    view: "home", step: "photo", reportOpen: false, objet: null, locOpen: false, catAuto: false, catError: "", sel: 0, selPhotoIdx: 0, lightboxOpen: false, profileOpen: false,
     account: "", pwd: "", loginError: "", wantTrack: false,
     authTab: "login",
     suFirst: "", suLast: "", suEmail: "", suUsername: "", suPwd: "", suPwd2: "", suCode: "", suPhone: "", suAddress: "",
@@ -846,9 +1005,14 @@ class Component extends DCLogic {
     contactOpen: false, ctName: "", ctEmail: "", ctSubject: "Question générale", ctMessage: "", ctSent: false, ctError: ""
   };
   go(view) {
+    if (view === "report") { this._openReport(); return; }
+    this._transition(() => this.setState({ view, reportOpen: false }));
+  }
+  // Le signalement s'ouvre dans une fenêtre au premier plan, au-dessus de la page en cours.
+  _openReport(extra) {
     // Se mettre à jour avant de créer un signalement : le numéro attribué ne doit pas entrer en collision avec un Reep créé ailleurs.
-    if (view === "report") Store.syncPull();
-    this._transition(() => this.setState({ view }));
+    Store.syncPull();
+    this.setState({ reportOpen: true, profileOpen: false, step: "photo", cat: null, leaf: null, path: [], geo: false, geoLat: null, geoLon: null, addrText: "", addrNum: "", streetOpen: false, communeGuess: null, communeText: null, communeManual: false, desc: "", photoUrls: [], photoStepError: "", geoError: "", createdPoints: 0, objet: null, locOpen: false, catAuto: false, catError: "", ...(extra || {}) });
   }
   _transition(fn) {
     if (!document.startViewTransition) { fn(); return; }
@@ -867,10 +1031,19 @@ class Component extends DCLogic {
     this._wireMap();
     Store.startAutoSync();
     window.addEventListener("reeper:sync", this._onSync = () => this.forceUpdate());
+    // Échap ferme la fenêtre de signalement.
+    window.addEventListener("keydown", this._onKey = (e) => {
+      if (e.key === "Escape" && this.state.reportOpen && this.state.step !== "done") this.setState({ reportOpen: false });
+    });
   }
-  componentDidUpdate() { this._wireMap(); }
+  componentDidUpdate() {
+    this._wireMap();
+    // Page figée derrière la fenêtre de signalement.
+    document.documentElement.style.overflow = this.state.reportOpen ? "hidden" : "";
+  }
   componentWillUnmount() {
     if (this._onSync) window.removeEventListener("reeper:sync", this._onSync);
+    if (this._onKey) window.removeEventListener("keydown", this._onKey);
   }
 
   // Lien venant de la carte du mobilier (carte-vaud.html) : ?signaler=1&lat=…&lon=…&objet=…
@@ -881,8 +1054,8 @@ class Component extends DCLogic {
     if (!q.get("signaler") || !isFinite(lat) || !isFinite(lon)) return;
     const objet = (q.get("objet") || "").slice(0, 160);
     history.replaceState(null, "", window.location.pathname);
-    Store.syncPull();
-    this.setState({ view: "report", step: "photo", cat: null, leaf: null, path: [], geo: true, geoLat: lat, geoLon: lon, addrText: "", addrNum: "", streetOpen: false, communeGuess: null, communeText: null, communeManual: false, desc: objet ? "Élément concerné : " + objet + "\n" : "", photoUrls: [], photoStepError: "", createdPoints: 0 });
+    const o = parseObjet(objet);
+    this._openReport({ geo: true, geoLat: lat, geoLon: lon, objet: o, ...(o ? autoCat(o.type) : {}) });
     Store.reverseGeocode(lat, lon).then((res) => {
       this.setState({ addrText: res.street || res.address, addrNum: res.houseNumber || "", communeGuess: res.commune || res.town || null });
     }).catch(() => {});
@@ -900,11 +1073,13 @@ class Component extends DCLogic {
         }).catch(() => {});
       });
       // Un objet public touché sur la carte (lampadaire, poubelle…) : on se place dessus et on le note.
+      // La catégorie est proposée d'office tant que la personne n'en a pas choisi une elle-même.
       el.addEventListener("reeper-map:object-picked", (e) => {
         const o = e.detail;
-        const ligne = "Élément concerné : " + o.label + " " + o.id + (o.info ? " (" + o.info + ")" : "");
-        const reste = (this.state.desc || "").split("\n").filter((l) => l.indexOf("Élément concerné : ") !== 0).join("\n").replace(/^\n+/, "");
-        this.setState({ geoLat: o.lat, geoLon: o.lon, geo: true, desc: ligne + "\n" + reste });
+        const type = o.type || ((/^VD-([A-Z]+)-/.exec(o.id || "") || [])[1]) || "";
+        const objet = { label: o.label || "Élément", id: o.id || "", type, info: o.info || "" };
+        const keepCat = this.state.leaf && !this.state.catAuto;
+        this.setState({ geoLat: o.lat, geoLon: o.lon, geo: true, objet, catError: "", ...(keepCat ? {} : autoCat(type)) });
         Store.reverseGeocode(o.lat, o.lon).then((res) => {
           this.setState({ addrText: res.street || res.address, addrNum: res.houseNumber || "", communeManual: false, communeText: null, communeGuess: res.commune || res.town || this.state.communeGuess });
         }).catch(() => {});
@@ -1008,7 +1183,7 @@ class Component extends DCLogic {
     const curPhotoActiveIdx = Math.min(s.selPhotoIdx || 0, Math.max(0, curPhotos.length - 1));
     const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Carte", "carte"], ["Mes Reeps", "track"]];
 
-    const goTrack = () => (loggedIn ? this.go("track") : this.setState({ view: "login", wantTrack: true }));
+    const goTrack = () => (loggedIn ? this.go("track") : this.setState({ view: "login", wantTrack: true, reportOpen: false }));
     const afterSignupContinue = () => {
       if (loggedIn) { this.go("track"); return; }
       this.setState({ authTab: "login", signupDone: false, signupError: "", signupMsg: "" });
@@ -1050,7 +1225,9 @@ class Component extends DCLogic {
 
     return {
       isHome: s.view === "home",
-      isReport: s.view === "report",
+      isReport: !!s.reportOpen,
+      notStepDone: s.step !== "done",
+      closeReport: () => this.setState({ reportOpen: false, step: "photo" }),
       isTrack: s.view === "track",
       isLogin: s.view === "login",
       isSettings: s.view === "settings",
@@ -1103,7 +1280,7 @@ class Component extends DCLogic {
       }),
 
       nav: navDef.map(([label, key]) => {
-        const on = s.view === key;
+        const on = key === "report" ? !!s.reportOpen : (s.view === key && !s.reportOpen);
         const NAV_ICONS = {
           home: "M3 11.5 12 4l9 7.5M5.5 10v9.5a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V10",
           report: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m-4-4h8",
@@ -1134,7 +1311,7 @@ class Component extends DCLogic {
 
       goHome: () => this.go("home"),
       goTrack,
-      startReport: () => { Store.syncPull(); this.setState({ view: "report", step: "photo", cat: null, leaf: null, path: [], geo: false, geoLat: null, geoLon: null, addrText: "", addrNum: "", streetOpen: false, communeGuess: null, communeText: null, communeManual: false, desc: "", photoUrls: [], photoStepError: "", createdPoints: 0 }); },
+      startReport: () => this._openReport(),
 
       steps3: [
         { num: "01", title: "Photographiez", body: "Une photo de l'anomalie, depuis votre ordinateur ou votre téléphone." },
@@ -1157,21 +1334,60 @@ class Component extends DCLogic {
       })(),
 
       stepDone: s.step === "done",
-      wizSteps: [
-        ["Photo", "sec-photo", s.photoUrls.length ? s.photoUrls.length + (s.photoUrls.length > 1 ? " photos ajoutées" : " photo ajoutée") : "Une image de l'anomalie", s.photoUrls.length > 0],
-        ["Localisation", "sec-loc", fullAddr || "À préciser", s.geoLat != null && s.geoLon != null],
-        ["Catégorie", "sec-cat", s.leaf || "À choisir", !!s.leaf],
-        ["Description et envoi", "sec-desc", s.desc ? "Renseignée" : "Facultative", true]
-      ].map(([label, id, value, done]) => ({
-        label, value, mark: done ? "✓" : "·",
-        dotBg: done ? "#3F8F63" : "#fff",
-        dotFg: done ? "#fff" : "#8A98A8",
-        dotBorder: done ? "#3F8F63" : "rgba(27,42,65,.18)",
-        weight: done ? 600 : 400, fg: "#1B2A41",
-        onClick: () => this._scrollTo(id)
-      })),
+      // Ordre des étapes : depuis un élément de la carte → élément, catégorie, photo, description ;
+      // sinon → photo, lieu, catégorie, description (le lieu s'ajoute après l'élément si on veut l'ajuster).
+      ...(() => {
+        const ob = s.objet;
+        const order = ob ? ["objet", "cat", "photo", "desc"] : ["photo", "loc", "cat", "desc"];
+        const pos = (k) => order.indexOf(k) + 1;
+        const hasLoc = s.geoLat != null && s.geoLon != null;
+        const done = { objet: true, photo: s.photoUrls.length > 0, loc: hasLoc, cat: !!s.leaf, desc: !!(s.desc || "").trim() };
+        const cls = (k) => (done[k] ? "rs-num done" : "rs-num");
+        const mark = (k) => (done[k] ? "✓" : String(pos(k)));
+        const steps = ob ? ["objet", "cat", "photo", "desc"] : ["photo", "loc", "cat", "desc"];
+        const pct = Math.round(100 * steps.filter((k) => done[k]).length / steps.length);
+        const place = [fullAddr, s.communeGuess].filter(Boolean).join(", ");
+        const missing = [];
+        if (!ob && !done.photo) missing.push("une photo");
+        if (!ob && !hasLoc) missing.push("le lieu");
+        if (!done.cat) missing.push(ob ? "ce qui ne va pas" : "la catégorie");
+        const svc = Store.SERVICE[path[0]];
+        return {
+          rsKicker: ob ? "Depuis la carte" : "Nouveau Reep",
+          rsProgress: Math.max(pct, 4) + "%",
+          hasObjet: !!ob,
+          oObjet: pos("objet"), nObjet: "✓",
+          objetHint: "Repéré sur la carte des objets publics",
+          objetIcon: ob ? ((OBJETS[ob.type] || {}).icon || "📍") : "",
+          objetBg: ob && OBJETS[ob.type] ? "color-mix(in srgb, var(--map-" + ob.type.toLowerCase() + ") 22%, var(--surface))" : "var(--surface-2)",
+          objetLabel: ob ? ob.label : "", objetId: ob ? (ob.id || "—") : "",
+          hasObjetInfo: !!(ob && ob.info), objetInfo: ob ? ob.info : "",
+          objetPlace: place || "Recherche de l'adresse…",
+          // « Ajuster » déplie une petite carte dans la fiche de l'élément, sans quitter cette fenêtre.
+          toggleLoc: () => this.setState({ locOpen: !s.locOpen }),
+          toggleLocLabel: s.locOpen ? "Terminé" : "Ajuster",
+          objetMapOpen: !!s.locOpen,
+          oPhoto: pos("photo"), nPhoto: mark("photo"), numPhotoCls: cls("photo"),
+          photoSub: ob ? "Pour compléter, si vous le souhaitez. Jusqu'à 4 photos." : "Une photo suffit, jusqu'à 4 possibles.",
+          photoTag: ob ? "Facultatif" : "Obligatoire", photoTagCls: ob ? "rs-tag rs-tag-opt" : "rs-tag rs-tag-req",
+          showLoc: !ob,
+          oLoc: pos("loc"), nLoc: mark("loc"), numLocCls: cls("loc"),
+          validateAddressCls: hasLoc ? "rs-validate ok" : "rs-validate",
+          oCat: pos("cat"), nCat: mark("cat"), numCatCls: cls("cat"),
+          catAuto: !!s.catAuto && path.length > 0,
+          catTitle: ob ? "Catégorie" : "De quoi s'agit-il ?",
+          catSub: s.catAuto && path.length ? "Choisie d'après l'élément. Précisez ce qui ne va pas." : "Choisissez la famille, puis la nature exacte.",
+          hasCatError: !!s.catError, catError: s.catError,
+          oDesc: pos("desc"), nDesc: mark("desc"), numDescCls: cls("desc"),
+          descPlaceholder: ob ? "Ex. Il ne s'allume plus depuis lundi, le trottoir est très sombre le soir." : "Ex. Le lampadaire est éteint depuis lundi, le trottoir est très sombre le soir.",
+          showRepereTip: !ob,
+          rsFootInfo: missing.length ? "Il reste à indiquer : " + missing.join(", ") + "." : (svc ? "Prêt. Transmis au service " + svc + (s.communeGuess ? " de " + s.communeGuess : "") + "." : "Prêt à envoyer.")
+        };
+      })(),
       send: () => {
-        if (!s.photoUrls.length) { this.setState({ photoStepError: "Ajoutez au moins une photo avant d'envoyer." }); this._scrollTo("sec-photo"); return; }
+        // Depuis un élément identifié sur la carte, la photo est facultative.
+        if (!s.objet && !s.photoUrls.length) { this.setState({ photoStepError: "Ajoutez au moins une photo avant d'envoyer." }); this._scrollTo("sec-photo"); return; }
+        if (!s.leaf) { this.setState({ catError: "Choisissez ce qui ne va pas avant d'envoyer." }); this._scrollTo("sec-cat"); return; }
         const commune = s.communeGuess || Store.communeFromText(s.addrText) || null;
         let lat = s.geoLat, lon = s.geoLon;
         if (lat == null || lon == null) {
@@ -1186,7 +1402,8 @@ class Component extends DCLogic {
         }
         const created = Store.addReep({
           path, leaf: s.leaf, address: fullAddr || "Adresse non précisée",
-          lat, lon, desc: s.desc, photoUrls: s.photoUrls,
+          lat, lon, photoUrls: s.photoUrls,
+          desc: s.objet ? ("Élément concerné : " + [s.objet.label, s.objet.id].filter(Boolean).join(" ") + (s.objet.info ? " (" + s.objet.info + ")" : "") + (s.desc.trim() ? "\n" + s.desc.trim() : "")) : s.desc,
           commune, reporterAccount: loggedIn ? session.key : null
         });
         this.setState({ step: "done", createdId: created.id, createdCommune: created.commune, createdPoints: created.pointsAwarded || 0 });
@@ -1326,15 +1543,15 @@ class Component extends DCLogic {
         return Object.keys(node).map((k) => {
           const child = node[k];
           const on = !child && s.leaf === k;
-          return { label: k, chev: child ? "›" : "", chipBg: on ? "#1B2A41" : "#F3F6F8", chipFg: on ? "#fff" : "#1B2A41", weight: on ? 700 : 600,
+          return { label: k, chev: child ? "›" : "", cls: on ? "rp-chip on" : "rp-chip",
             onClick: child
-              ? () => self._transition(() => self.setState({ path: path.concat([k]), leaf: null }))
-              : () => { self.setState({ leaf: k, cat: path[0] || k }); self._scrollTo("sec-desc"); } };
+              ? () => self._transition(() => self.setState({ path: path.concat([k]), leaf: null, catAuto: false, catError: "" }))
+              : () => { self.setState({ leaf: k, cat: path[0] || k, catError: "" }); self._scrollTo(s.objet ? "sec-photo" : "sec-desc"); } };
         });
       })(this),
       catCrumb: path.length ? path.join(" › ") : "Toutes les familles d'anomalies",
-      catUp: () => this._transition(() => this.setState({ path: path.slice(0, -1), leaf: null })),
-      catUpFg: path.length ? "#1B2A41" : "#B4C0CB",
+      catUp: () => this._transition(() => this.setState({ path: path.slice(0, -1), leaf: null, catAuto: false })),
+      canCatUp: path.length > 0,
       catPicked: !!s.leaf,
       catFull: path.concat(s.leaf ? [s.leaf] : []).join(" › "),
       catService: Store.SERVICE[path[0]] || "—",
@@ -1350,7 +1567,7 @@ class Component extends DCLogic {
 
       createdId: s.createdId, createdCommune: s.createdCommune || "—",
       hasCreatedPoints: s.createdPoints > 0, createdPoints: s.createdPoints,
-      goRewardsFromDone: () => this.setState({ view: "rewards", redeemMsg: "" }),
+      goRewardsFromDone: () => this.setState({ view: "rewards", redeemMsg: "", reportOpen: false }),
 
       authTitle: s.authTab === "signup" ? "Créer un compte" : "Se connecter",
       authSubtitle: s.authTab === "signup"

@@ -73,6 +73,8 @@
     ".fonds{position:absolute;top:10px;right:10px;z-index:1000;display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow-card)}" +
     ".fonds button{font:inherit;font-size:11.5px;font-weight:700;border:0;padding:6px 10px;border-radius:var(--r-pill);background:none;color:var(--ink-2);cursor:pointer}" +
     ".fonds button.on{background:var(--ink);color:var(--surface)}" +
+    ".fonds .sep{width:1px;margin:4px 2px;background:var(--line-strong)}" +
+    ".fonds button.elements.on{background:var(--accent);color:var(--surface)}" +
     ".aide{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:1000;font-size:11.5px;font-weight:600;color:var(--ink);background:var(--surface);border-radius:var(--r-pill);padding:6px 12px;box-shadow:var(--shadow-card);pointer-events:none;white-space:nowrap}" +
     ".attr{position:absolute;bottom:4px;right:6px;font-size:9.5px;color:var(--ink-3);background:var(--surface);opacity:.85;border-radius:4px;padding:2px 6px;z-index:1000;pointer-events:none}" +
     ".leaflet-container{background:var(--surface-3);font-family:inherit}" +
@@ -128,7 +130,7 @@
       var f = FONDS[cle];
       this._fond = L.tileLayer(f.url, { maxNativeZoom: f.natif, maxZoom: 20, attribution: "" }).addTo(this._map);
       this._fond.bringToBack();
-      this._fonds.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.cle === cle); });
+      this._fonds.querySelectorAll("button[data-cle]").forEach(function (b) { b.classList.toggle("on", b.dataset.cle === cle); });
     }
 
     _init() {
@@ -144,6 +146,22 @@
         b.onclick = function () { self._choisirFond(cle); };
         self._fonds.appendChild(b);
       });
+      // Objets publics affichés d'office sur les cartes où l'on désigne un lieu (signalement) ;
+      // ailleurs (cartes de suivi de la commune) ils sont masqués par défaut et rien n'est chargé
+      // tant qu'on ne les demande pas. L'attribut objets="on|off" force le choix.
+      var choixObjets = this.getAttribute("objets");
+      this._voirObjets = choixObjets ? choixObjets !== "off" : (this.hasAttribute("click-to-place") || this.hasAttribute("draggable-marker"));
+      var sep = document.createElement("span"); sep.className = "sep"; self._fonds.appendChild(sep);
+      var be = document.createElement("button");
+      be.type = "button"; be.className = "elements"; be.textContent = "Éléments";
+      be.title = "Afficher ou masquer les lampadaires, poubelles, bancs…";
+      be.classList.toggle("on", this._voirObjets);
+      be.onclick = function () {
+        self._voirObjets = !self._voirObjets;
+        be.classList.toggle("on", self._voirObjets);
+        self._renderObjets();
+      };
+      self._fonds.appendChild(be);
       this._choisirFond("sat");
       this._renderer = L.canvas({ padding: 0.3 });
       this._objets = L.layerGroup().addTo(this._map);
@@ -183,14 +201,19 @@
       var L = window.L, self = this;
       if (!this._map || !this._objets) return;
       var choisir = this.hasAttribute("click-to-place") || this.hasAttribute("draggable-marker");
+      if (!this._voirObjets) {
+        this._objets.clearLayers();
+        this._aide.hidden = true;
+        return;
+      }
       if (this._map.getZoom() < ZOOM_OBJETS) {
         this._objets.clearLayers();
-        this._aide.hidden = !choisir;
+        this._aide.hidden = false;
         this._aide.textContent = "Zoomez pour voir les lampadaires, poubelles, bancs…";
         return;
       }
       chargerObjets().then(function (grille) {
-        if (!self._map || self._map.getZoom() < ZOOM_OBJETS) return;
+        if (!self._map || !self._voirObjets || self._map.getZoom() < ZOOM_OBJETS) return;
         self._objets.clearLayers();
         var b = self._map.getBounds(), n = 0;
         for (var la = Math.floor(b.getSouth() * 100); la <= Math.floor(b.getNorth() * 100); la++) {
