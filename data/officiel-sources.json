@@ -808,7 +808,7 @@
   "objets": 0
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "be-mapserver",
   "couche": "ecl_luminaire",
@@ -816,7 +816,7 @@
   "objets": 79
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "be-mapserver",
   "couche": "ep_hydrante",
@@ -824,7 +824,7 @@
   "objets": 27
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "be-mapserver",
   "couche": "eu_fontaine",
@@ -832,7 +832,7 @@
   "objets": 1
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "be-mapserver",
   "couche": "eu_chambre_comm",
@@ -840,7 +840,7 @@
   "objets": 1580
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "be-mapserver",
   "couche": "eu_grille",
@@ -848,7 +848,7 @@
   "objets": 172
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "tn-mapserver",
   "couche": "ep_hydrante_zone_pression",
@@ -856,7 +856,7 @@
   "objets": 0
  },
  {
-  "portail": "Vallée de Joux",
+  "portail": "geocommunes (via cartovalleedejoux.ch)",
   "url": "https://www.cartovalleedejoux.ch",
   "serveur": "tt-mapserver",
   "couche": "ep_hydrante_pdde",

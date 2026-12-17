@@ -73,7 +73,7 @@ LIBELLES = {
     "WC": "Toilettes publiques", "FONT": "Fontaine", "JEUX": "Place de jeux",
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
-    "PANN": "Panneau d'affichage", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "PANN": "Panneau d'affichage", "SPORT": "Installation sportive", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -196,6 +196,20 @@ def arrets_transports(journal):
     return sortie
 
 
+SPORTIF = re.compile(r"terrain|stade|patinoire|salle (de gym|multi)|centre sportif|complexe sportif|site sportif|piscine|skate|multisport", re.I)
+
+
+def reclasser(it):
+    """Certaines couches « places de jeux » mêlent stades, salles et patinoires : on les range à part.
+    Les codes numériques sans signification (ex. 5008 sur mapnv) sont retirés du détail."""
+    if it[0] == "JEUX":
+        if re.fullmatch(r"\d+", it[4] or ""):
+            it[4] = ""
+        if SPORTIF.search(it[4] or "") and not re.match(r"place de jeux", it[4], re.I):
+            it[0] = "SPORT"
+    return it
+
+
 def principal():
     items, journal = [], []
     vus = set()
@@ -238,6 +252,7 @@ def principal():
                 time.sleep(1)
 
     items += arrets_transports(journal)
+    items = [reclasser(it) for it in items]
 
     # Doublons exacts (même objet publié dans deux couches)
     uniques, deja = [], set()

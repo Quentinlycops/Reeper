@@ -73,6 +73,12 @@
   --map-boite:#D98E5B;    /* boîtes d'échange */
   --map-arret:#F2C94C;    /* arrêts de transports publics */
   --map-feu:#E8505B;      /* feux de signalisation */
+  --map-sport:#9C3D54;    /* installations sportives */
+  --map-plage:#E9C46A;    /* plages, zones de baignade */
+  --map-douche:#4FC3F7;   /* douches de plage */
+  --map-bouee:#FF7A1A;    /* bouées de sauvetage */
+  --map-secours:#E53935;  /* postes de sauvetage */
+  --map-mise:#5C8FA8;     /* mises à l'eau */
   /* Carte en vue satellite : panneaux sombres translucides */
   --map-glass:rgba(12,18,28,.78);
   --map-glass-2:rgba(255,255,255,.06);
