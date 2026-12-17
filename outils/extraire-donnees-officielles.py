@@ -83,7 +83,7 @@ LIBELLES = {
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
     "PANN": "Panneau d'affichage", "SPORT": "Installation sportive", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
     "BATP": "Bâtiment public", "CULT": "Lieu culturel", "ECOLE": "École", "ENF": "Accueil de l'enfance",
-    "SANTE": "Santé", "TRANSP": "Gare, parking, transport",
+    "SANTE": "Santé et secours", "TRANSP": "Gare, parking, transport",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -210,8 +210,14 @@ SPORTIF = re.compile(r"terrain|stade|patinoire|salle (de gym|multi)|centre sport
 
 
 def reclasser(it):
-    """Certaines couches « places de jeux » mêlent stades, salles et patinoires : on les range à part.
+    """Points d'intérêt Cartolacôte : les WC vont avec les WC, les défibrillateurs (déjà fournis par la couche
+    dédiée, plus complète) sont écartés.
+    Certaines couches « places de jeux » mêlent stades, salles et patinoires : on les range à part.
     Les codes numériques sans signification (ex. 5008 sur mapnv) sont retirés du détail."""
+    if it[0] == "BATP" and re.search(r"WC publi", it[4] or ""):
+        it[0] = "WC"
+    if it[0] == "SANTE" and re.search(r"D[ée]fibrillateur", it[4] or ""):
+        return None
     if it[0] == "JEUX":
         if re.fullmatch(r"\d+", it[4] or ""):
             it[4] = ""
@@ -253,7 +259,12 @@ def principal():
                         info = [v for k, v in attrs.items() if re.match(CHAMPS_INFO, k) and v and v.lower() not in ("null", "none")]
                         # Plusieurs communes derrière une adresse : le code du serveur (ai = Aigle…) évite les doublons d'identifiants.
                         prefixe = prefixe_portail + (re.sub(r"[^A-Z]", "", (ogc or "").split("-mapserver")[0].upper())[:6] if multi else "")
-                        items.append([code, lat, lon, f"{prefixe}{fid}", " · ".join(info[:3])[:90]])
+                        ident = f"{prefixe}{fid}"
+                        if couche.startswith("poi_poi_"):
+                            # Points d'intérêt Cartolacôte : la même couche existe en 5 versions (une par échelle)
+                            # et ses numéros internes se répètent. Identifiant stable tiré de la position (au mètre).
+                            ident = f"{prefixe}P{int(E) % 100000:05d}{int(N) % 100000:05d}"
+                        items.append([code, lat, lon, ident, " · ".join(info[:3])[:90]])
                         n += 1
                 except Exception as e:
                     print(f"  {couche} : {e}", file=sys.stderr)
@@ -262,15 +273,15 @@ def principal():
                 time.sleep(1)
 
     items += arrets_transports(journal)
-    items = [reclasser(it) for it in items]
+    items = [it for it in (reclasser(it) for it in items) if it]
 
     # Doublons exacts (même objet publié dans deux couches)
     uniques, deja = [], set()
     for it in items:
         k = (it[0], round(it[1], 5), round(it[2], 5))
-        if k in deja:
+        if k in deja or (it[0], it[3]) in deja:
             continue
-        deja.add(k)
+        deja.add(k); deja.add((it[0], it[3]))
         uniques.append(it)
 
     comptes = {}
