@@ -45,6 +45,14 @@ SERVEURS_IGNORES = r"ogc_vd_ch|geo_admin_ch|wmts|asitvd|^source for http|wms_fr|
 
 # Famille Reeper ← motif dans le nom de la couche
 FAMILLES = [
+    # Points d'intérêt Cartolacôte (thème « plan de ville ») : bâtiments et services publics
+    ("BATP",  r"^poi_poi_bat"),
+    ("CULT",  r"^poi_poi_culture"),
+    ("ECOLE", r"^poi_poi_ecole"),
+    ("ENF",   r"^poi_poi_enfance"),
+    ("SANTE", r"^poi_poi_sante"),
+    ("SPORT", r"^poi_poi_sport"),
+    ("TRANSP", r"^poi_poi_transport"),
     ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route|^eu_grille$"),
     ("REG",   r"regards?_visite|regard_|^eu_chambre_comm$"),
     ("FEU",   r"signal_lumineux|feux?_(tricolore|circulation|signalisation)|carrefour_feux"),
@@ -60,7 +68,7 @@ FAMILLES = [
     ("DEFI",  r"defibril"),
     ("RECH",  r"recharges?_electrique|borne.*recharge|ladestation"),
     ("HORO",  r"horodateur"),
-    ("TRI",   r"eco_points|enterres_publics|points_collecte|dechetterie|ecopoint"),
+    ("TRI",   r"^poi_poi_dechets|eco_points|enterres_publics|points_collecte|dechetterie|ecopoint"),
     ("PANN",  r"mobilier_panneaux|panneaux_affichage"),
     ("VELO",  r"support_2roues|velo_parking|velo_pompe|borne_outils"),
     ("BOITE", r"boites_echange"),
@@ -74,6 +82,8 @@ LIBELLES = {
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
     "PANN": "Panneau d'affichage", "SPORT": "Installation sportive", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "BATP": "Bâtiment public", "CULT": "Lieu culturel", "ECOLE": "École", "ENF": "Accueil de l'enfance",
+    "SANTE": "Santé", "TRANSP": "Gare, parking, transport",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -117,7 +127,7 @@ def famille(nom):
     return None
 
 
-CHAMPS_INFO = r"^(num|no_?$|numero|no_objet|no_ident|ident|id_|nom|name|ref|type|genre|essence|nom_rue|rue|adresse|commune|nom_commune)"
+CHAMPS_INFO = r"^(designation|libelle|categorie|num|no_?$|numero|no_objet|no_ident|ident|id_|nom|name|ref|type|genre|essence|nom_rue|rue|adresse|commune|nom_commune)"
 
 
 def objets(base, ogc, couche):

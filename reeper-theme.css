@@ -80,6 +80,12 @@
   --map-bouee:#FF7A1A;    /* bouées de sauvetage */
   --map-secours:#E53935;  /* postes de sauvetage */
   --map-mise:#5C8FA8;     /* mises à l'eau */
+  --map-batp:#6C7A89;     /* bâtiments publics (administration, voirie…) */
+  --map-cult:#C2185B;     /* lieux culturels */
+  --map-ecole:#F57C00;    /* écoles */
+  --map-enf:#F48FB1;      /* accueil de l'enfance */
+  --map-sante:#00897B;    /* santé */
+  --map-transp:#5E35B1;   /* gares, parkings */
   /* Carte en vue satellite : panneaux sombres translucides */
   --map-glass:rgba(12,18,28,.78);
   --map-glass-2:rgba(255,255,255,.06);
