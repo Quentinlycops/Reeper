@@ -155,12 +155,35 @@ create table if not exists contacts (
   updated_at bigint default 0
 );
 
+-- Agenda des travaux (voir aussi supabase-works-schema.sql).
+create table if not exists works (
+  id text primary key,
+  commune text not null,
+  reep_id text,
+  reep_title text default '',
+  place text default '',
+  date text not null,
+  time text default '',
+  assignee_type text default 'agent',
+  assignee_key text,
+  service text default '',
+  note text default '',
+  status text default 'Planifié',
+  created_by text default '',
+  created_by_key text,
+  created_at bigint,
+  done_at bigint,
+  done_by text default '',
+  history jsonb default '[]'::jsonb,
+  updated_at bigint default 0
+);
+
 -- Droits d'accès (pas d'authentification serveur dans le prototype).
 do $$
 declare t text;
 begin
   -- Tables principales : lecture, ajout, mise à jour ; jamais de suppression.
-  foreach t in array array['accounts','reeps','messages','groups'] loop
+  foreach t in array array['accounts','reeps','messages','groups','works'] loop
     execute format('alter table %I enable row level security', t);
     execute format('drop policy if exists "public access" on %I', t);
     execute format('drop policy if exists "public read" on %I', t);
@@ -186,4 +209,4 @@ end $$;
 -- sans elles, le site reçoit « permission denied ». Les règles ci-dessus
 -- (RLS) continuent de limiter ce qui est permis, suppression comprise.
 grant usage on schema public to anon, authenticated, service_role;
-grant all on table accounts, reeps, messages, groups, communes_meta, contracts, commune_config, contacts to anon, authenticated, service_role;
+grant all on table accounts, reeps, messages, groups, works, communes_meta, contracts, commune_config, contacts to anon, authenticated, service_role;

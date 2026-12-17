@@ -720,6 +720,106 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
       </div>
     </sc-if>
 
+    <sc-if value="{{ isAgenda }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:{{ pagePad }};display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <h1 style="margin:0;font-family:var(--font-display);font-size:23px;font-weight:700;letter-spacing:-.3px">Agenda des travaux</h1>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px">{{ agScopeLabel }}</div>
+          </div>
+          <button onClick="{{ agNewWork }}" style="border:none;background:var(--accent);color:#fff;border-radius:var(--r-md);padding:11px 16px;font-size:13.5px;font-weight:600;white-space:nowrap">📅 Planifier des travaux</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px">
+          <button onClick="{{ agPrevWeek }}" title="Semaine précédente" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);width:38px;height:38px;font-size:16px;color:var(--ink)">‹</button>
+          <span style="font-size:13.5px;font-weight:700;color:var(--ink);min-width:200px;text-align:center">{{ agWeekLabel }}</span>
+          <button onClick="{{ agNextWeek }}" title="Semaine suivante" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);width:38px;height:38px;font-size:16px;color:var(--ink)">›</button>
+          <button onClick="{{ agThisWeek }}" style="border:none;background:var(--surface-2);border-radius:var(--r-md);padding:10px 13px;font-size:12.5px;font-weight:600;color:var(--ink)">Aujourd'hui</button>
+          <div style="flex:1"></div>
+          <sc-if value="{{ agShowSvcFilter }}" hint-placeholder-val="{{ false }}">
+            <select value="{{ agSvc }}" onChange="{{ onAgSvc }}" style="border:1px solid var(--line-strong);border-radius:var(--r-md);padding:9px 12px;font-size:13px;background:var(--surface);color:var(--ink)">
+              <sc-for list="{{ agSvcOptions }}" as="v" hint-placeholder-count="3">
+                <option value="{{ v }}">{{ v }}</option>
+              </sc-for>
+            </select>
+          </sc-if>
+          <sc-if value="{{ agShowWhoFilter }}" hint-placeholder-val="{{ false }}">
+            <select value="{{ agWho }}" onChange="{{ onAgWho }}" style="border:1px solid var(--line-strong);border-radius:var(--r-md);padding:9px 12px;font-size:13px;background:var(--surface);color:var(--ink)">
+              <sc-for list="{{ agWhoOptions }}" as="v" hint-placeholder-count="3">
+                <option value="{{ v.value }}">{{ v.label }}</option>
+              </sc-for>
+            </select>
+          </sc-if>
+          <button onClick="{{ agToggleDone }}" style="border:1px solid {{ agDoneBorder }};background:{{ agDoneBg }};color:var(--ink);border-radius:var(--r-md);padding:9px 12px;font-size:12.5px;font-weight:600">{{ agDoneLabel }}</button>
+        </div>
+
+        <sc-if value="{{ agHasLate }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--warn-soft);border-radius:var(--r-lg);padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:13.5px;font-weight:700;color:var(--warn)">⚠️ En retard · {{ agLateText }}</div>
+            <sc-for list="{{ agLate }}" as="w" hint-placeholder-count="1">
+              <div style="background:var(--surface);border-radius:var(--r-md);padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <span style="font-size:12.5px;font-weight:700;color:var(--warn);min-width:90px">{{ w.dateLabel }}</span>
+                <span style="flex:1;min-width:180px">
+                  <span style="display:block;font-size:13.5px;font-weight:600;color:var(--ink)">{{ w.reepTitle }}</span>
+                  <span style="display:block;font-size:12px;color:var(--muted);margin-top:2px">{{ w.assigneeLabel }} · {{ w.place }}</span>
+                </span>
+                <button onClick="{{ w.onOpen }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink)">Ouvrir le Reep</button>
+                <sc-if value="{{ w.canEdit }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ w.onEdit }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink)">Replanifier</button>
+                </sc-if>
+                <button onClick="{{ w.onDone }}" style="border:none;background:var(--ok);color:#fff;border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600">✓ Fait</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-for list="{{ agDays }}" as="d" hint-placeholder-count="5">
+          <div style="background:var(--surface);border:1px solid {{ d.border }};border-radius:var(--r-lg);overflow:hidden">
+            <div style="display:flex;align-items:center;gap:10px;padding:12px 18px;background:{{ d.headBg }};border-bottom:1px solid var(--line)">
+              <span style="font-size:14px;font-weight:700;color:var(--ink)">{{ d.label }}</span>
+              <sc-if value="{{ d.isToday }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:var(--r-pill);padding:3px 9px">Aujourd'hui</span>
+              </sc-if>
+              <div style="flex:1"></div>
+              <span style="font-size:12px;color:var(--muted)">{{ d.countLabel }}</span>
+            </div>
+            <sc-for list="{{ d.items }}" as="w" hint-placeholder-count="2">
+              <div style="display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;opacity:{{ w.opacity }}">
+                <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--plan);min-width:52px;padding-top:2px">{{ w.timeLabel }}</span>
+                <span style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px">
+                  <span style="font-size:14px;font-weight:600;color:var(--ink);text-decoration:{{ w.strike }}">{{ w.reepTitle }}</span>
+                  <span style="font-size:12px;color:var(--muted)"><span style="font-family:ui-monospace,Menlo,monospace;font-size:11px">{{ w.reepId }}</span> · {{ w.place }}</span>
+                  <sc-if value="{{ w.hasNote }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-md);padding:7px 10px;margin-top:2px">📝 {{ w.note }}</span>
+                  </sc-if>
+                  <span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
+                    <span style="font-size:11.5px;font-weight:700;color:var(--plan);background:var(--plan-soft);border-radius:var(--r-pill);padding:4px 10px">{{ w.assigneeIcon }} {{ w.assigneeLabel }}</span>
+                    <span style="font-size:11.5px;font-weight:700;color:{{ w.statusFg }};background:{{ w.statusBg }};border-radius:var(--r-pill);padding:4px 10px">{{ w.statusLabel }}</span>
+                  </span>
+                </span>
+                <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <button onClick="{{ w.onOpen }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink)">Ouvrir le Reep</button>
+                  <sc-if value="{{ w.canEdit }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ w.onEdit }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink)">Modifier</button>
+                  </sc-if>
+                  <sc-if value="{{ w.isPlanned }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ w.onDone }}" style="border:none;background:var(--ok);color:#fff;border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600">✓ Fait</button>
+                  </sc-if>
+                  <sc-if value="{{ w.canUndo }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ w.onUndo }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink)">Remettre à faire</button>
+                  </sc-if>
+                </span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:14px 18px;font-size:12.5px;color:var(--muted)">Rien de prévu.</div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="background:var(--surface-3);border-radius:var(--r-md);padding:12px 16px;font-size:12.5px;line-height:1.55;color:var(--ink-2)">{{ agHelp }}</div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isNewReep }}" hint-placeholder-val="{{ false }}">
       <div style="padding:{{ pagePad }};display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;align-items:center;gap:14px">
@@ -984,6 +1084,7 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
               <button onClick="{{ openSecTransfer }}" style="padding:12px 10px;border:1px solid var(--line-strong);border-radius:var(--r-lg);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600">↗️ Transférer</button>
               <button onClick="{{ openSecAssign }}" style="padding:12px 10px;border:1px solid var(--line-strong);border-radius:var(--r-lg);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600">👤 Attribuer</button>
               <button onClick="{{ openSecClose }}" style="padding:12px 10px;border:1px solid rgba(63,143,99,.4);border-radius:var(--r-lg);background:#fff;color:#2E6B48;font-size:13.5px;font-weight:600">✅ Clôturer</button>
+              <button onClick="{{ openPlanWork }}" style="grid-column:1 / -1;padding:12px 10px;border:1px solid var(--plan-soft);border-radius:var(--r-lg);background:var(--plan-soft);color:var(--plan);font-size:13.5px;font-weight:700">📅 Planifier les travaux</button>
               <button onClick="{{ openSecAbuse }}" style="grid-column:1 / -1;padding:11px 10px;border:1px solid rgba(214,40,57,.3);border-radius:var(--r-lg);background:#fff;color:var(--accent);font-size:13px;font-weight:600">🚩 Signaler un abus</button>
             </div>
 
@@ -1015,6 +1116,24 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
                     <button onClick="{{ submitAbuse }}" style="width:100%;padding:14px;border:none;border-radius:var(--r-md);background:var(--accent);color:#fff;font-size:14.5px;font-weight:600">Transmettre à Reeper</button>
                   </div>
                 </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ curHasWorks }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;display:flex;flex-direction:column;gap:9px">
+                <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">Travaux planifiés</div>
+                <sc-for list="{{ curWorks }}" as="w" hint-placeholder-count="1">
+                  <div style="display:flex;align-items:center;gap:10px;background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px">
+                    <span style="flex:1;min-width:0">
+                      <span style="display:block;font-size:13px;font-weight:700;color:var(--ink);text-decoration:{{ w.strike }}">{{ w.dateLabel }}</span>
+                      <span style="display:block;font-size:12px;color:var(--muted);margin-top:2px">{{ w.assigneeIcon }} {{ w.assigneeLabel }} · {{ w.statusLabel }}</span>
+                    </span>
+                    <sc-if value="{{ w.canEdit }}" hint-placeholder-val="{{ true }}">
+                      <button onClick="{{ w.onEdit }}" style="border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:7px 11px;font-size:12px;font-weight:600;color:var(--ink)">Modifier</button>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <button onClick="{{ goAgenda }}" style="border:none;background:none;padding:2px 0;text-align:left;font-size:12.5px;font-weight:600;color:var(--plan)">Voir l'agenda →</button>
               </div>
             </sc-if>
 
@@ -2263,6 +2382,85 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
       </div>
     </sc-if>
 
+    <sc-if value="{{ pwOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;background:var(--scrim);z-index:260;display:flex;align-items:center;justify-content:center;padding:20px" onClick="{{ pwClose }}">
+        <div role="dialog" aria-modal="true" style="background:var(--surface);border-radius:var(--r-lg);padding:20px 22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow-modal)" onClick="{{ stopProp }}">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+            <span class="rp-ic rp-ic-purple">📅</span>
+            <span style="flex:1;font-family:var(--font-display);font-size:17px;font-weight:700">{{ pwTitle }}</span>
+            <button onClick="{{ pwClose }}" style="border:none;background:none;font-size:18px;color:var(--muted)">×</button>
+          </div>
+          <p style="margin:0 0 16px;font-size:12.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Choisissez la date et qui fera les travaux. Ils apparaissent aussitôt dans l'agenda de la personne ou du service. Jamais visible du citoyen.</p>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div>
+              <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Reep concerné</div>
+              <sc-if value="{{ pwReepLocked }}" hint-placeholder-val="{{ true }}">
+                <div style="background:var(--surface-2);border-radius:var(--r-md);padding:11px 13px">
+                  <div style="font-size:14px;font-weight:600;color:var(--ink)">{{ pwReepTitle }}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px"><span style="font-family:ui-monospace,Menlo,monospace;font-size:11px">{{ pwReepId }}</span> · {{ pwReepPlace }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pwReepFree }}" hint-placeholder-val="{{ false }}">
+                <select value="{{ pwReep }}" onChange="{{ onPwReep }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 13px;font-size:14px;color:var(--ink);background:var(--surface)">
+                  <sc-for list="{{ pwReepOptions }}" as="o" hint-placeholder-count="3">
+                    <option value="{{ o.value }}">{{ o.label }}</option>
+                  </sc-for>
+                </select>
+              </sc-if>
+            </div>
+            <div style="display:grid;grid-template-columns:{{ pwDateCols }};gap:12px">
+              <div>
+                <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Date</div>
+                <input type="date" value="{{ pwDate }}" onChange="{{ onPwDate }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:10px 12px;font-size:14px;color:var(--ink);background:var(--surface)" />
+              </div>
+              <div>
+                <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Heure (facultatif)</div>
+                <input type="time" value="{{ pwTime }}" onChange="{{ onPwTime }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:10px 12px;font-size:14px;color:var(--ink);background:var(--surface)" />
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:-6px">
+              <sc-for list="{{ pwQuickDates }}" as="q" hint-placeholder-count="3">
+                <button onClick="{{ q.onClick }}" style="border:1px solid {{ q.border }};background:{{ q.bg }};color:var(--ink);border-radius:var(--r-pill);padding:6px 11px;font-size:12px;font-weight:600">{{ q.label }}</button>
+              </sc-for>
+            </div>
+            <div>
+              <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Attribuer à</div>
+              <div style="display:flex;background:var(--surface-3);border-radius:var(--r-md);padding:3px;gap:2px;margin-bottom:9px">
+                <button onClick="{{ pwTypeAgent }}" style="flex:1;border:none;background:{{ pwTypeAgentBg }};color:{{ pwTypeAgentFg }};border-radius:var(--r-md);padding:8px;font-size:12.5px;font-weight:700">👤 Une personne</button>
+                <button onClick="{{ pwTypeService }}" style="flex:1;border:none;background:{{ pwTypeServiceBg }};color:{{ pwTypeServiceFg }};border-radius:var(--r-md);padding:8px;font-size:12.5px;font-weight:700">👥 Un service</button>
+              </div>
+              <sc-if value="{{ pwIsAgent }}" hint-placeholder-val="{{ true }}">
+                <select value="{{ pwAgent }}" onChange="{{ onPwAgent }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 13px;font-size:14px;color:var(--ink);background:var(--surface)">
+                  <sc-for list="{{ pwAgentOptions }}" as="o" hint-placeholder-count="3">
+                    <option value="{{ o.value }}">{{ o.label }}</option>
+                  </sc-for>
+                </select>
+              </sc-if>
+              <sc-if value="{{ pwIsService }}" hint-placeholder-val="{{ false }}">
+                <select value="{{ pwService }}" onChange="{{ onPwService }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 13px;font-size:14px;color:var(--ink);background:var(--surface)">
+                  <sc-for list="{{ pwServiceOptions }}" as="o" hint-placeholder-count="3">
+                    <option value="{{ o.value }}">{{ o.label }}</option>
+                  </sc-for>
+                </select>
+              </sc-if>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:6px">{{ pwAssignHint }}</div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Consignes (facultatif)</div>
+              <textarea value="{{ pwNote }}" onChange="{{ onPwNote }}" rows="3" placeholder="Matériel à prévoir, accès, coordination avec un autre service…" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:11px 13px;font-size:13.5px;line-height:1.5;font-family:inherit;color:var(--ink);resize:none;outline:none;background:var(--surface)"></textarea>
+            </div>
+            <sc-if value="{{ pwHasError }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12.5px;color:var(--accent)">{{ pwError }}</div>
+            </sc-if>
+            <button onClick="{{ pwSubmit }}" style="width:100%;padding:13px;border:none;border-radius:var(--r-md);background:var(--ink);color:#fff;font-size:14.5px;font-weight:600">{{ pwSubmitLabel }}</button>
+            <sc-if value="{{ pwCanCancel }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ pwCancelWork }}" style="width:100%;padding:11px;border:1px solid var(--accent-ring);border-radius:var(--r-md);background:var(--surface);color:var(--accent);font-size:13.5px;font-weight:600">Annuler ces travaux</button>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ showMobileNav }}" hint-placeholder-val="{{ false }}">
       <div data-role="mobile-nav" style="flex:none;background:#fff;border-top:1px solid var(--line);padding:8px 4px 12px;display:flex">
         <sc-for list="{{ mobileNav }}" as="n" hint-placeholder-count="4">
@@ -2304,6 +2502,7 @@ const NAV_ICONS = {
   msg: "M21 12a8 8 0 0 1-11.7 7L4 20l1.1-4.2A8 8 0 1 1 21 12Z",
   contacts: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 5.2a3.5 3.5 0 0 1 0 6.6",
   stats: "M5 20V10M12 20V4M19 20v-7",
+  agenda: "M8 3v4M16 3v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 13h3v3H8z",
   config: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"
 };
 const fmtDate = (ts) => {
@@ -2513,11 +2712,31 @@ class Component extends DCLogic {
     rsOpen: false, rsContact: "", rsNote: "", rsError: "", rsDone: "",
     xfMode: "service", xfCommune: null,
     nrPhotoDataUrl: null, nrPath: [], nrLeaf: null, nrDesc: "", nrAddrText: "", nrAddrNum: "", nrStreetOpen: false, nrCommune: null, nrCommuneText: null, nrCommuneManual: false, nrLat: null, nrLon: null, nrGeoLoading: false, nrGeoError: "",
+    agWeek: 0, agSvc: "Tous les services", agWho: "", agShowDone: false,
+    pwOpen: false, pwId: null, pwReep: "", pwLock: false, pwDate: "", pwTime: "", pwType: "agent", pwAgent: "", pwService: "", pwNote: "", pwError: "",
     contactOpen: false, ctName: "", ctEmail: "", ctSubject: "Question générale", ctMessage: "", ctSent: false, ctError: ""
   };
 
   go = (screen) => { this._transition(() => this.setState({ screen, profileOpen: false })); };
   open = (id) => { this._transition(() => this.setState({ screen: "detail", sel: id, note: "", service: null, status: null, saved: false, closed: false, closePhotoDataUrl: null, agentsIn: [(Store.getSession() || FALLBACK_SESSION).initials], preview: false, xfMode: "service", xfCommune: null, detailSection: null, deleteReepConfirm: false, assignSelected: null, assignSaved: false, selPhotoIdx: 0, lightboxOpen: false })); };
+
+  // Ouvre au premier plan la fenêtre « Planifier des travaux » (nouveaux travaux ou modification).
+  openPlanWork = (o) => {
+    const session = Store.getSession() || FALLBACK_SESSION;
+    const w = o.work || null;
+    const r = w ? Store.getReep(w.reepId) : (o.reepId ? Store.getReep(o.reepId) : null);
+    const me = Store.getAccount(session.key) || session;
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    const tomorrow = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    this.setState({
+      pwOpen: true, pwError: "", pwId: w ? w.id : null, pwLock: !!(w || o.lock), pwReep: r ? r.id : "",
+      pwDate: w ? w.date : tomorrow, pwTime: w ? (w.time || "") : "",
+      pwType: w ? w.assigneeType : "agent",
+      pwAgent: w ? (w.assigneeKey || "") : (Store.workTier(me) === "agent" ? session.key : ""),
+      pwService: w ? w.service : (r ? r.service : (me.service || "")),
+      pwNote: w ? w.note : "", profileOpen: false
+    });
+  };
 
   _transition(fn) {
     if (!document.startViewTransition) { fn(); return; }
@@ -2706,10 +2925,158 @@ class Component extends DCLogic {
     const roleLc = (session.role || "").toLowerCase();
     const sxIsChef = !isAdmin && roleLc.indexOf("chef") >= 0;
     const canStats = isAdmin || sxIsChef;
+    // --- Agenda des travaux ---------------------------------------------------
+    const agMe = Store.getAccount(session.key) || session;
+    const agTier = Store.workTier(agMe);
+    const agMySvc = agMe.service || "";
+    const agYmd = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const agToday = agYmd(new Date());
+    const agDateLabel = (ymd, withDay) => {
+      if (!ymd) return "—";
+      const p = ymd.split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      return withDay ? d.toLocaleDateString("fr-CH", { weekday: "long", day: "numeric", month: "long" }) : d.toLocaleDateString("fr-CH", { weekday: "short", day: "2-digit", month: "2-digit" });
+    };
+    const agAccName = (k) => { const a = k && Store.getAccount(k); return a ? a.displayName : "Personne supprimée"; };
+    const agAllVisible = Store.worksVisibleTo(agMe);
+    const agCanEdit = (w) => agTier === "admin" || (agTier === "chef" && w.service === agMySvc) || w.createdByKey === session.key || w.assigneeKey === session.key;
+    const agStatusStyle = { "Planifié": ["var(--plan-soft)", "var(--plan)", "Planifié"], "Fait": ["var(--ok-soft)", "var(--ok)", "✓ Fait"], "Annulé": ["var(--surface-3)", "var(--ink-3)", "Annulé"] };
+    const agDecorate = (w) => {
+      const st = agStatusStyle[w.status] || agStatusStyle["Planifié"];
+      return {
+        ...w,
+        timeLabel: w.time || "Journée",
+        dateLabel: agDateLabel(w.date, false) + (w.time ? " · " + w.time : ""),
+        assigneeIcon: w.assigneeType === "service" ? "👥" : "👤",
+        assigneeLabel: w.assigneeType === "service" ? "Service " + w.service : agAccName(w.assigneeKey) + (w.service ? " · " + w.service : ""),
+        hasNote: !!w.note, statusBg: st[0], statusFg: st[1], statusLabel: st[2] + (w.status === "Fait" && w.doneBy ? " par " + w.doneBy : ""),
+        isPlanned: w.status === "Planifié", canUndo: w.status !== "Planifié",
+        strike: w.status === "Annulé" ? "line-through" : "none", opacity: w.status === "Planifié" ? "1" : ".62",
+        canEdit: agCanEdit(w),
+        onOpen: () => this.open(w.reepId),
+        onEdit: () => this.openPlanWork({ work: w }),
+        onDone: () => { Store.setWorkStatus(w.id, "Fait", agentName); this.setState({ syncToast: "Travaux marqués comme faits — pensez à clôturer le Reep si tout est réglé" }); },
+        onUndo: () => { Store.setWorkStatus(w.id, "Planifié", agentName); this.setState({}); }
+      };
+    };
+    // Filtres (administrateur : service + personne ; chef : personne de son service ; agent : aucun)
+    const agFiltered = agAllVisible.filter((w) => {
+      if (agTier === "admin" && s.agSvc !== "Tous les services" && w.service !== s.agSvc) return false;
+      if (agTier !== "agent" && s.agWho) {
+        if (s.agWho === "__svc") { if (w.assigneeType !== "service") return false; }
+        else if (w.assigneeKey !== s.agWho) return false;
+      }
+      return true;
+    });
+    const agSort = (a, b) => (a.date + (a.time || "99:99")).localeCompare(b.date + (b.time || "99:99"));
+    const agMonday = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + 7 * (s.agWeek || 0)); return d; })();
+    const agDays = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(agMonday.getFullYear(), agMonday.getMonth(), agMonday.getDate() + i);
+      const key = agYmd(d);
+      const items = agFiltered.filter((w) => w.date === key && (s.agShowDone || w.status === "Planifié")).sort(agSort).map(agDecorate);
+      if (i >= 5 && !items.length && key !== agToday) continue; // samedi / dimanche : seulement s'il y a des travaux
+      if (key < agToday && !items.length) continue; // jours déjà passés sans travaux : masqués
+      const isToday = key === agToday;
+      const planned = items.filter((w) => w.status === "Planifié").length;
+      agDays.push({
+        key, label: (() => { const l = agDateLabel(key, true); return l.charAt(0).toUpperCase() + l.slice(1); })(), isToday, items, empty: !items.length,
+        countLabel: items.length ? planned + " à faire" + (items.length > planned ? " · " + (items.length - planned) + " terminé(s)" : "") : "",
+        border: isToday ? "var(--accent-ring)" : "var(--line)", headBg: isToday ? "var(--accent-soft)" : "var(--surface-hover)"
+      });
+    }
+    const agLateAll = agFiltered.filter((w) => w.status === "Planifié" && w.date < agToday).sort(agSort);
+    const agTodayMine = agAllVisible.filter((w) => w.status === "Planifié" && w.date <= agToday && (agTier === "agent" || w.assigneeKey === session.key || (w.assigneeType === "service" && w.service === agMySvc))).length;
+    const agSunday = new Date(agMonday.getFullYear(), agMonday.getMonth(), agMonday.getDate() + 6);
+    const agWeekLabel = (s.agWeek === 0 ? "Cette semaine · " : "") + agMonday.toLocaleDateString("fr-CH", { day: "numeric", month: "short" }) + " – " + agSunday.toLocaleDateString("fr-CH", { day: "numeric", month: "short", year: "numeric" });
+    const agWhoPool = AGENTS.filter((a) => a.accountKey && (agTier === "admin" ? (s.agSvc === "Tous les services" || a.service === s.agSvc) : a.service === agMySvc));
+    const curWorks = Store.listWorks({ reepId: cur.id }).sort(agSort).map(agDecorate);
+
+    // --- Fenêtre « Planifier des travaux » ---
+    const pwOpenReeps = REEPS.filter((r) => !r.deleted && r.status !== "Traité" && r.status !== "Refusé").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const pwReepObj = s.pwReep ? Store.getReep(s.pwReep) : null;
+    const pwPeople = AGENTS.filter((a) => a.accountKey);
+    const pwEditing = s.pwId ? Store.listWorks({ commune }).find((w) => w.id === s.pwId) : null;
+    const pwQuick = [["Aujourd'hui", 0], ["Demain", 1], ["Après-demain", 2], ["Dans une semaine", 7]].map(([label, n]) => {
+      const d = new Date(); d.setDate(d.getDate() + n);
+      const v = agYmd(d);
+      return { label, border: s.pwDate === v ? "var(--plan)" : "var(--line-strong)", bg: s.pwDate === v ? "var(--plan-soft)" : "var(--surface)", onClick: () => this.setState({ pwDate: v, pwError: "" }) };
+    });
+    const agVals = {
+      isAgenda: s.screen === "agenda",
+      agScopeLabel: agTier === "admin" ? "Tous les travaux planifiés de la commune de " + commune
+        : agTier === "chef" ? "Travaux planifiés pour le service " + (agMySvc || "—")
+        : "Les travaux qui vous sont attribués, et ceux attribués à tout le service " + (agMySvc || "—"),
+      agNewWork: () => this.openPlanWork({}),
+      agPrevWeek: () => this.setState({ agWeek: (s.agWeek || 0) - 1 }),
+      agNextWeek: () => this.setState({ agWeek: (s.agWeek || 0) + 1 }),
+      agThisWeek: () => this.setState({ agWeek: 0 }),
+      agWeekLabel,
+      agShowSvcFilter: agTier === "admin",
+      agSvc: s.agSvc, agSvcOptions: ["Tous les services"].concat(serviceNames),
+      onAgSvc: (e) => this.setState({ agSvc: e.target.value, agWho: "" }),
+      agShowWhoFilter: agTier !== "agent",
+      agWho: s.agWho,
+      agWhoOptions: [{ value: "", label: "Toutes les personnes" }, { value: "__svc", label: "Attribués à tout un service" }].concat(agWhoPool.map((a) => ({ value: a.accountKey, label: a.first + " " + a.last }))),
+      onAgWho: (e) => this.setState({ agWho: e.target.value }),
+      agToggleDone: () => this.setState({ agShowDone: !s.agShowDone }),
+      agDoneLabel: s.agShowDone ? "✓ Travaux terminés affichés" : "Afficher les travaux terminés",
+      agDoneBg: s.agShowDone ? "var(--surface-2)" : "var(--surface)",
+      agDoneBorder: s.agShowDone ? "var(--ink)" : "var(--line-strong)",
+      agHasLate: s.agWeek === 0 && agLateAll.length > 0,
+      agLateText: agLateAll.length + (agLateAll.length > 1 ? " interventions prévues avant aujourd'hui et pas encore faites" : " intervention prévue avant aujourd'hui et pas encore faite"),
+      agLate: agLateAll.map(agDecorate),
+      agDays,
+      agHelp: agTier === "admin" ? "En tant qu'administrateur, vous voyez tous les travaux de la commune. Chaque chef de service voit ceux de son service ; chaque agent voit ceux qui lui sont attribués."
+        : agTier === "chef" ? "En tant que chef de service, vous voyez tous les travaux de votre service, qu'ils soient attribués à une personne ou à tout le service."
+        : "Vous voyez les travaux qui vous sont attribués et ceux attribués à tout votre service. Une fois sur place, marquez-les « Fait ».",
+      goAgenda: () => this.go("agenda"),
+      curHasWorks: curWorks.length > 0, curWorks,
+      openPlanWork: () => this.openPlanWork({ reepId: cur.id, lock: true }),
+
+      pwOpen: !!s.pwOpen,
+      pwClose: () => this.setState({ pwOpen: false }),
+      pwTitle: pwEditing ? "Modifier les travaux" : "Planifier des travaux",
+      pwReepLocked: !!s.pwLock && !!pwReepObj, pwReepFree: !(s.pwLock && pwReepObj),
+      pwReepTitle: pwReepObj ? pwReepObj.title : "", pwReepId: pwReepObj ? pwReepObj.id : "", pwReepPlace: pwReepObj ? (pwReepObj.place || "—") : "",
+      pwReep: s.pwReep || "",
+      pwReepOptions: [{ value: "", label: "— Choisir un Reep à traiter —" }].concat(pwOpenReeps.map((r) => ({ value: r.id, label: r.title + " · " + (r.place || "") + " (" + r.id + ")" }))),
+      onPwReep: (e) => { const r = Store.getReep(e.target.value); this.setState({ pwReep: e.target.value, pwService: s.pwService || (r ? r.service : ""), pwError: "" }); },
+      pwDate: s.pwDate, onPwDate: (e) => this.setState({ pwDate: e.target.value, pwError: "" }),
+      pwTime: s.pwTime, onPwTime: (e) => this.setState({ pwTime: e.target.value }),
+      pwDateCols: s.device === "Mobile" ? "1fr" : "1fr 1fr",
+      pwQuickDates: pwQuick,
+      pwTypeAgent: () => this.setState({ pwType: "agent", pwError: "" }),
+      pwTypeService: () => this.setState({ pwType: "service", pwError: "" }),
+      pwTypeAgentBg: s.pwType !== "service" ? "var(--surface)" : "transparent", pwTypeAgentFg: s.pwType !== "service" ? "var(--ink)" : "var(--muted)",
+      pwTypeServiceBg: s.pwType === "service" ? "var(--surface)" : "transparent", pwTypeServiceFg: s.pwType === "service" ? "var(--ink)" : "var(--muted)",
+      pwIsAgent: s.pwType !== "service", pwIsService: s.pwType === "service",
+      pwAgent: s.pwAgent || "",
+      pwAgentOptions: [{ value: "", label: "— Choisir la personne —" }].concat(pwPeople.map((a) => ({ value: a.accountKey, label: a.first + " " + a.last + " · " + a.service + (a.accountKey === session.key ? " (moi)" : "") }))),
+      onPwAgent: (e) => this.setState({ pwAgent: e.target.value, pwError: "" }),
+      pwService: s.pwService || "",
+      pwServiceOptions: [{ value: "", label: "— Choisir le service —" }].concat(serviceNames.map((n) => ({ value: n, label: n }))),
+      onPwService: (e) => this.setState({ pwService: e.target.value, pwError: "" }),
+      pwAssignHint: s.pwType === "service" ? "Tout le service voit ces travaux dans son agenda ; le chef de service est prévenu par la messagerie." : "La personne est prévenue par la messagerie et voit ces travaux dans son agenda. Elle est aussi ajoutée aux personnes attribuées du Reep.",
+      pwNote: s.pwNote, onPwNote: (e) => this.setState({ pwNote: e.target.value }),
+      pwHasError: !!s.pwError, pwError: s.pwError,
+      pwSubmitLabel: pwEditing ? "Enregistrer les changements" : "Planifier les travaux",
+      pwSubmit: () => {
+        const res = Store.planWork({ id: s.pwId || null, reepId: s.pwReep, date: s.pwDate, time: s.pwTime, assigneeType: s.pwType, assigneeKey: s.pwAgent, service: s.pwService, note: s.pwNote, who: agentName, whoKey: session.key });
+        if (!res.ok) { this.setState({ pwError: res.error }); return; }
+        const w = res.work;
+        const whoTxt = w.assigneeType === "service" ? "le service " + w.service : agAccName(w.assigneeKey);
+        this.setState({ pwOpen: false, pwError: "", status: null, syncToast: "Travaux planifiés le " + agDateLabel(w.date, true) + " pour " + whoTxt });
+      },
+      pwCanCancel: !!pwEditing && pwEditing.status !== "Annulé",
+      pwCancelWork: () => { Store.setWorkStatus(s.pwId, "Annulé", agentName); this.setState({ pwOpen: false, syncToast: "Travaux annulés" }); }
+    };
+
     const navDef = [
       { label: "Tableau de bord", key: "dash", badge: "" },
       { label: "Carte", key: "map", badge: String(REEPS.length) },
       { label: "Reeps", key: "list", badge: String(stats.byStatus["Nouveau"] || 0) },
+      { label: "Agenda", key: "agenda", badge: agTodayMine ? String(agTodayMine) : "" },
       { label: "Messagerie", key: "msg", badge: msgBadge },
       { label: "Contacts", key: "contacts", badge: "" }
     ].concat(canStats ? [{ label: "Statistiques", key: "stats", badge: "" }] : []).concat([
@@ -2748,7 +3115,7 @@ class Component extends DCLogic {
 
     const dev = s.device || "Bureau";
     const mobile = dev === "Mobile", tablet = dev === "Tablette", desk = dev === "Bureau";
-    const SHORT = { "Tableau de bord": "Tableau", "Carte": "Carte", "Reeps": "Liste", "Messagerie": "Messages", "Contacts": "Contacts", "Statistiques": "Stats", "Configuration": "Config" };
+    const SHORT = { "Tableau de bord": "Tableau", "Carte": "Carte", "Reeps": "Liste", "Agenda": "Agenda", "Messagerie": "Messages", "Contacts": "Contacts", "Statistiques": "Stats", "Configuration": "Config" };
     const STATUS_DOT = { Nouveau: "#D62839", "En cours": "#E8A33D", "Planifié (travaux)": "#7A6BC4", Traité: "#3F8F63", Refusé: "#9B1C2B" };
     const markersFor = (list) => JSON.stringify(list.map((d) => ({ id: d.id, lat: d.lat, lon: d.lon, color: STATUS_DOT[d.status] || "#D62839", label: d.title })));
 
@@ -2790,6 +3157,7 @@ class Component extends DCLogic {
     const rsContacts = kbAll.filter((c) => c.email);
 
     return {
+      ...agVals,
       communeName: commune,
       communeLabel: Store.communeLabel(commune),
       // Le nom de la commune est masqué sous 1200 px pour laisser la place aux onglets.

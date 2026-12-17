@@ -22,6 +22,7 @@
   --accent-ring:rgba(214,40,57,.16);
   --ok:#2F8F5F;   --ok-soft:#E9F6EF;
   --warn:#B4741A; --warn-soft:#FDF3DC;
+  --plan:#6D5FC0; --plan-soft:#EEEAF8;   /* travaux planifiés (agenda) */
 
   /* Surfaces */
   --bg:#F5F7FA;           /* fond de page */
