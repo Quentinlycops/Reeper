@@ -192,6 +192,26 @@
     };
   }
 
+  // Agenda des travaux : une ligne par intervention planifiée (date, personne ou service).
+  function workToRow(w) {
+    return {
+      id: w.id, commune: w.commune, reep_id: w.reepId || null, reep_title: w.reepTitle || "", place: w.place || "",
+      date: w.date || "", time: w.time || "", assignee_type: w.assigneeType || "agent", assignee_key: w.assigneeKey || null,
+      service: w.service || "", note: w.note || "", status: w.status || "Planifié",
+      created_by: w.createdBy || "", created_by_key: w.createdByKey || null, created_at: w.createdAt || null,
+      done_at: w.doneAt || null, done_by: w.doneBy || "", history: w.history || [], updated_at: Date.now()
+    };
+  }
+  function rowToWork(r) {
+    return {
+      id: r.id, commune: r.commune || "", reepId: r.reep_id || null, reepTitle: r.reep_title || "", place: r.place || "",
+      date: r.date || "", time: r.time || "", assigneeType: r.assignee_type || "agent", assigneeKey: r.assignee_key || null,
+      service: r.service || "", note: r.note || "", status: r.status || "Planifié",
+      createdBy: r.created_by || "", createdByKey: r.created_by_key || null, createdAt: r.created_at || 0,
+      doneAt: r.done_at || null, doneBy: r.done_by || "", history: r.history || []
+    };
+  }
+
   // --- Synchronisation incrémentale ------------------------------------------
   // data.syncSig = { u: { table: { pk: updated_at connu } }, h: { table: { pk: empreinte de la ligne } } }
   // Pull : une requête minuscule (pk + updated_at) par table ; seules les lignes modifiées sont
@@ -204,7 +224,9 @@
     { name: "contracts", pk: "commune", list: "contracts", toRow: contractToRow, fromRow: rowToContract },
     { name: "communes_meta", pk: "name", list: "communesMeta", toRow: communeMetaToRow, fromRow: rowToCommuneMeta },
     { name: "commune_config", pk: "commune", list: "communeConfigs", toRow: commConfigToRow, fromRow: rowToCommConfig },
-    { name: "contacts", pk: "id", list: "contacts", toRow: contactToRow, fromRow: rowToContact }
+    { name: "contacts", pk: "id", list: "contacts", toRow: contactToRow, fromRow: rowToContact },
+    // Table facultative : tant qu'elle n'existe pas dans Supabase, l'agenda reste local et le reste de la synchronisation continue.
+    { name: "works", pk: "id", list: "works", toRow: workToRow, fromRow: rowToWork, optional: true }
   ];
   var REEP_FRESH_COLS = "id,title,path,leaf,cat,service,status,commune,place,address,lat,lon,description,photos,close_photo_url,close_note,agents_in,assigned_to,reporter_account,created_at,closed_at,deleted,deleted_at,timeline,points_awarded,abuse,updated_at";
   var REEP_UPDATE_COLS = "id,title,path,leaf,cat,service,status,commune,place,address,lat,lon,description,close_photo_url,close_note,agents_in,assigned_to,reporter_account,created_at,closed_at,deleted,deleted_at,timeline,points_awarded,abuse,updated_at";
@@ -354,8 +376,10 @@
     var local0 = load();
     if (!local0.syncSig) return _fullPull();
     return Promise.all(SYNC_TABLES.map(function (t) { return sbSelect(t.name, "select=" + t.pk + ",updated_at"); })).then(function (lights) {
-      for (var q = 0; q < lights.length; q++) if (!lights[q]) return false;
+      for (var q = 0; q < lights.length; q++) if (!lights[q] && !SYNC_TABLES[q].optional) return false;
       var data = load();
+      var skip = {};
+      lights = lights.map(function (l, i) { if (!l) { skip[i] = true; return []; } return l; });
       var sig = sigOf(data);
       // Cloud wiped but we still have local data: push ours up instead of deleting local.
       if (lights[0].length === 0 && lights[1].length === 0 && (data.accounts.length > 0 || data.reeps.length > 0)) {
@@ -371,7 +395,7 @@
         return {
           t: t, cloud: cloud,
           changed: lights[i].filter(function (r) { return known[r[t.pk]] !== r.updated_at; }).map(function (r) { return r[t.pk]; }),
-          removed: Object.keys(known).filter(function (k) { return !(k in cloud); })
+          removed: skip[i] ? [] : Object.keys(known).filter(function (k) { return !(k in cloud); })
         };
       });
       // Reeps connus mais dont les photos manquent localement (IndexedDB vide ou autre appareil) : à re-télécharger.
@@ -611,6 +635,7 @@
     if (!data.emailLog) data.emailLog = [];
     if (!data.groups) data.groups = [];
     if (!data.contacts) data.contacts = [];
+    if (!data.works) data.works = [];
     if (data.seq == null) data.seq = 4900;
     if (!data.accounts.some(function (a) { return a.type === "gerant"; })) {
       var gerantSeed = DEFAULT_ACCOUNTS.filter(function (a) { return a.type === "gerant"; });
@@ -1705,6 +1730,112 @@
       });
       persist(data);
       return r;
+    },
+
+    // --- Agenda des travaux -------------------------------------------------
+    // Un « travail » = une intervention planifiée sur un Reep : une date (AAAA-MM-JJ),
+    // une heure facultative, et une personne OU un service entier.
+    // Visibilité : administrateur = toute la commune ; chef de service = son service ;
+    // agent = ce qui lui est attribué personnellement + ce qui est attribué à tout son service.
+    workTier: function (account) {
+      var r = String((account && account.role) || "").toLowerCase();
+      if (r.indexOf("administra") >= 0) return "admin";
+      if (r.indexOf("chef") >= 0) return "chef";
+      return "agent";
+    },
+    listWorks: function (o) {
+      o = o || {};
+      var data = load();
+      return (data.works || []).filter(function (w) {
+        if (o.commune && w.commune !== o.commune) return false;
+        if (o.reepId && w.reepId !== o.reepId) return false;
+        return true;
+      }).map(function (w) { return Object.assign({}, w); });
+    },
+    worksVisibleTo: function (account) {
+      if (!account || !account.commune) return [];
+      var tier = this.workTier(account);
+      var mySvc = account.service || "";
+      return this.listWorks({ commune: account.commune }).filter(function (w) {
+        if (tier === "admin") return true;
+        if (tier === "chef") return w.service === mySvc || w.assigneeKey === account.key;
+        return w.assigneeKey === account.key || (w.assigneeType === "service" && w.service === mySvc);
+      });
+    },
+    planWork: function (o) {
+      var data = load();
+      var i = findIndex(data, o.reepId);
+      if (i < 0) return { ok: false, error: "Choisissez le Reep concerné." };
+      var r = data.reeps[i];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || "")) return { ok: false, error: "Indiquez la date des travaux." };
+      var type = o.assigneeType === "service" ? "service" : "agent";
+      var acc = null, service = "";
+      if (type === "agent") {
+        acc = findAccount(data, o.assigneeKey);
+        if (!acc) return { ok: false, error: "Choisissez la personne qui fera les travaux." };
+        service = acc.service || r.service || "";
+      } else {
+        service = o.service || "";
+        if (!service) return { ok: false, error: "Choisissez le service qui fera les travaux." };
+      }
+      var who = o.who || "Agent commune";
+      var w = o.id ? (data.works || []).find(function (x) { return x.id === o.id; }) : null;
+      var isNew = !w;
+      if (isNew) {
+        w = { id: "w" + now().toString(36) + Math.random().toString(36).slice(2, 7), commune: r.commune, createdBy: who, createdByKey: o.whoKey || null, createdAt: now(), status: "Planifié", history: [] };
+        data.works.push(w);
+      }
+      var prevKey = w.assigneeKey;
+      w.reepId = r.id; w.reepTitle = r.title || ""; w.place = r.place || r.address || "";
+      w.date = o.date; w.time = o.time || "";
+      w.assigneeType = type; w.assigneeKey = type === "agent" ? acc.key : null; w.service = service;
+      w.note = (o.note || "").trim();
+      if (!isNew && w.status === "Annulé") w.status = "Planifié";
+      var whoFor = type === "agent" ? acc.displayName : "service " + service;
+      var dTxt = o.date.split("-").reverse().join(".") + (o.time ? " à " + o.time : "");
+      w.history = (w.history || []).concat([{ label: isNew ? "Travaux planifiés" : "Travaux modifiés", who: who, when: now(), note: dTxt + " · " + whoFor }]);
+      // Le Reep passe en « Planifié (travaux) » (le citoyen continue de voir « En cours »).
+      if (r.status === "Nouveau" || r.status === "En cours") r.status = "Planifié (travaux)";
+      r.timeline.push(timelineEntry(isNew ? "Travaux planifiés" : "Travaux replanifiés", who, now(), dTxt + " · " + whoFor + (w.note ? " — " + w.note : ""), true));
+      // La personne choisie est aussi ajoutée aux personnes attribuées du Reep et prévenue par la messagerie.
+      if (acc) {
+        r.assignedTo = r.assignedTo || [];
+        if (r.assignedTo.indexOf(acc.key) === -1) r.assignedTo.push(acc.key);
+      }
+      var notify = [];
+      if (acc && acc.key !== prevKey) notify.push(acc);
+      if (!acc) {
+        data.accounts.forEach(function (a) {
+          if (a.type === "agent" && a.status === "active" && a.commune === r.commune && a.service === service && String(a.role || "").toLowerCase().indexOf("chef") >= 0) notify.push(a);
+        });
+      }
+      notify.forEach(function (a) {
+        if (!o.whoKey || a.key === o.whoKey) return;
+        data.messages.push({ id: "m" + (data.seq = (data.seq || 4900) + 1), from: o.whoKey, to: a.key, text: "Travaux planifiés le " + dTxt + (acc ? "" : " pour le service " + service) + " : " + (r.title || r.id) + (w.note ? " — " + w.note : ""), when: now(), read: false, reep: r.id, transfer: false, file: null, files: [], contact: null });
+      });
+      persist(data);
+      return { ok: true, work: Object.assign({}, w) };
+    },
+    setWorkStatus: function (id, status, who) {
+      var data = load();
+      var w = (data.works || []).find(function (x) { return x.id === id; });
+      if (!w) return null;
+      if (["Planifié", "Fait", "Annulé"].indexOf(status) === -1) return null;
+      w.status = status;
+      if (status === "Fait") { w.doneAt = now(); w.doneBy = who || "Agent commune"; } else { w.doneAt = null; w.doneBy = ""; }
+      var label = status === "Fait" ? "Travaux réalisés" : status === "Annulé" ? "Travaux annulés" : "Travaux à refaire";
+      w.history = (w.history || []).concat([{ label: label, who: who || "Agent commune", when: now(), note: "" }]);
+      var i = findIndex(data, w.reepId);
+      if (i >= 0) {
+        var r = data.reeps[i];
+        r.timeline.push(timelineEntry(label, who || "Agent commune", now(), "Prévus le " + w.date.split("-").reverse().join("."), true));
+        // Plus aucun travail prévu : le Reep revient « En cours » (la clôture reste un geste séparé).
+        var stillPlanned = data.works.some(function (x) { return x.reepId === r.id && x.status === "Planifié"; });
+        if (!stillPlanned && r.status === "Planifié (travaux)") r.status = "En cours";
+        if (stillPlanned && r.status === "En cours") r.status = "Planifié (travaux)";
+      }
+      persist(data);
+      return Object.assign({}, w);
     },
 
     personalJournalFor: function (accountKey) {
