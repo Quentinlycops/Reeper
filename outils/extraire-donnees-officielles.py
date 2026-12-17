@@ -45,6 +45,14 @@ SERVEURS_IGNORES = r"ogc_vd_ch|geo_admin_ch|wmts|asitvd|^source for http|wms_fr|
 
 # Famille Reeper ← motif dans le nom de la couche
 FAMILLES = [
+    # Points d'intérêt Cartolacôte (thème « plan de ville ») : bâtiments et services publics
+    ("BATP",  r"^poi_poi_bat"),
+    ("CULT",  r"^poi_poi_culture"),
+    ("ECOLE", r"^poi_poi_ecole"),
+    ("ENF",   r"^poi_poi_enfance"),
+    ("SANTE", r"^poi_poi_sante"),
+    ("SPORT", r"^poi_poi_sport"),
+    ("TRANSP", r"^poi_poi_transport"),
     ("AVAL",  r"chambre_grille|avaloir|grille_route|sac_route|sacs_route|^eu_grille$"),
     ("REG",   r"regards?_visite|regard_|^eu_chambre_comm$"),
     ("FEU",   r"signal_lumineux|feux?_(tricolore|circulation|signalisation)|carrefour_feux"),
@@ -60,7 +68,7 @@ FAMILLES = [
     ("DEFI",  r"defibril"),
     ("RECH",  r"recharges?_electrique|borne.*recharge|ladestation"),
     ("HORO",  r"horodateur"),
-    ("TRI",   r"eco_points|enterres_publics|points_collecte|dechetterie|ecopoint"),
+    ("TRI",   r"^poi_poi_dechets|eco_points|enterres_publics|points_collecte|dechetterie|ecopoint"),
     ("PANN",  r"mobilier_panneaux|panneaux_affichage"),
     ("VELO",  r"support_2roues|velo_parking|velo_pompe|borne_outils"),
     ("BOITE", r"boites_echange"),
@@ -74,6 +82,8 @@ LIBELLES = {
     "HYD": "Borne hydrante", "ARBRE": "Arbre public", "DEFI": "Défibrillateur",
     "RECH": "Borne de recharge", "HORO": "Horodateur", "TRI": "Point de collecte / tri",
     "PANN": "Panneau d'affichage", "SPORT": "Installation sportive", "FEU": "Feux de signalisation", "ARRET": "Arrêt de transports publics", "VELO": "Équipement vélo", "BOITE": "Boîte d'échange",
+    "BATP": "Bâtiment public", "CULT": "Lieu culturel", "ECOLE": "École", "ENF": "Accueil de l'enfance",
+    "SANTE": "Santé et secours", "TRANSP": "Gare, parking, transport",
 }
 
 UA = {"User-Agent": "reeper-carte-vaud/1.0 (donnees publiques)"}
@@ -117,7 +127,7 @@ def famille(nom):
     return None
 
 
-CHAMPS_INFO = r"^(num|no_?$|numero|no_objet|no_ident|ident|id_|nom|name|ref|type|genre|essence|nom_rue|rue|adresse|commune|nom_commune)"
+CHAMPS_INFO = r"^(designation|libelle|categorie|num|no_?$|numero|no_objet|no_ident|ident|id_|nom|name|ref|type|genre|essence|nom_rue|rue|adresse|commune|nom_commune)"
 
 
 def objets(base, ogc, couche):
@@ -200,8 +210,14 @@ SPORTIF = re.compile(r"terrain|stade|patinoire|salle (de gym|multi)|centre sport
 
 
 def reclasser(it):
-    """Certaines couches « places de jeux » mêlent stades, salles et patinoires : on les range à part.
+    """Points d'intérêt Cartolacôte : les WC vont avec les WC, les défibrillateurs (déjà fournis par la couche
+    dédiée, plus complète) sont écartés.
+    Certaines couches « places de jeux » mêlent stades, salles et patinoires : on les range à part.
     Les codes numériques sans signification (ex. 5008 sur mapnv) sont retirés du détail."""
+    if it[0] == "BATP" and re.search(r"WC publi", it[4] or ""):
+        it[0] = "WC"
+    if it[0] == "SANTE" and re.search(r"D[ée]fibrillateur", it[4] or ""):
+        return None
     if it[0] == "JEUX":
         if re.fullmatch(r"\d+", it[4] or ""):
             it[4] = ""
@@ -243,7 +259,12 @@ def principal():
                         info = [v for k, v in attrs.items() if re.match(CHAMPS_INFO, k) and v and v.lower() not in ("null", "none")]
                         # Plusieurs communes derrière une adresse : le code du serveur (ai = Aigle…) évite les doublons d'identifiants.
                         prefixe = prefixe_portail + (re.sub(r"[^A-Z]", "", (ogc or "").split("-mapserver")[0].upper())[:6] if multi else "")
-                        items.append([code, lat, lon, f"{prefixe}{fid}", " · ".join(info[:3])[:90]])
+                        ident = f"{prefixe}{fid}"
+                        if couche.startswith("poi_poi_"):
+                            # Points d'intérêt Cartolacôte : la même couche existe en 5 versions (une par échelle)
+                            # et ses numéros internes se répètent. Identifiant stable tiré de la position (au mètre).
+                            ident = f"{prefixe}P{int(E) % 100000:05d}{int(N) % 100000:05d}"
+                        items.append([code, lat, lon, ident, " · ".join(info[:3])[:90]])
                         n += 1
                 except Exception as e:
                     print(f"  {couche} : {e}", file=sys.stderr)
@@ -252,15 +273,15 @@ def principal():
                 time.sleep(1)
 
     items += arrets_transports(journal)
-    items = [reclasser(it) for it in items]
+    items = [it for it in (reclasser(it) for it in items) if it]
 
     # Doublons exacts (même objet publié dans deux couches)
     uniques, deja = [], set()
     for it in items:
         k = (it[0], round(it[1], 5), round(it[2], 5))
-        if k in deja:
+        if k in deja or (it[0], it[3]) in deja:
             continue
-        deja.add(k)
+        deja.add(k); deja.add((it[0], it[3]))
         uniques.append(it)
 
     comptes = {}

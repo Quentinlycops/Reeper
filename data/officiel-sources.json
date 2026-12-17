@@ -243,9 +243,329 @@
   "portail": "Cartolacôte (district de Nyon)",
   "url": "https://map.cartolacote.ch",
   "serveur": "MapServer",
+  "couche": "poi_poi_bat_0",
+  "famille": "BATP",
+  "objets": 163
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_bat_1",
+  "famille": "BATP",
+  "objets": 163
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_bat_2",
+  "famille": "BATP",
+  "objets": 163
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_bat_3",
+  "famille": "BATP",
+  "objets": 163
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_bat_4_11",
+  "famille": "BATP",
+  "objets": 163
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_culture_0",
+  "famille": "CULT",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_culture_1",
+  "famille": "CULT",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_culture_2",
+  "famille": "CULT",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_culture_3",
+  "famille": "CULT",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_culture_4_11",
+  "famille": "CULT",
+  "objets": 62
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_dechets_0",
+  "famille": "TRI",
+  "objets": 188
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_dechets_1",
+  "famille": "TRI",
+  "objets": 188
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_dechets_2",
+  "famille": "TRI",
+  "objets": 188
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_dechets_3",
+  "famille": "TRI",
+  "objets": 188
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_dechets_4_11",
+  "famille": "TRI",
+  "objets": 200
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_ecole_0",
+  "famille": "ECOLE",
+  "objets": 64
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_ecole_1",
+  "famille": "ECOLE",
+  "objets": 64
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_ecole_2",
+  "famille": "ECOLE",
+  "objets": 64
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_ecole_3",
+  "famille": "ECOLE",
+  "objets": 64
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_ecole_4_11",
+  "famille": "ECOLE",
+  "objets": 64
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_enfance_0",
+  "famille": "ENF",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_enfance_1",
+  "famille": "ENF",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_enfance_2",
+  "famille": "ENF",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_enfance_3",
+  "famille": "ENF",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_enfance_4_11",
+  "famille": "ENF",
+  "objets": 37
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sante_0",
+  "famille": "SANTE",
+  "objets": 205
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sante_1",
+  "famille": "SANTE",
+  "objets": 205
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sante_2",
+  "famille": "SANTE",
+  "objets": 205
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sante_3",
+  "famille": "SANTE",
+  "objets": 205
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sante_4_11",
+  "famille": "SANTE",
+  "objets": 205
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sport_0",
+  "famille": "SPORT",
+  "objets": 334
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sport_1",
+  "famille": "SPORT",
+  "objets": 334
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sport_2",
+  "famille": "SPORT",
+  "objets": 334
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sport_3",
+  "famille": "SPORT",
+  "objets": 334
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_sport_4_11",
+  "famille": "SPORT",
+  "objets": 334
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_transport_0",
+  "famille": "TRANSP",
+  "objets": 227
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_transport_1",
+  "famille": "TRANSP",
+  "objets": 227
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_transport_2",
+  "famille": "TRANSP",
+  "objets": 227
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_transport_3",
+  "famille": "TRANSP",
+  "objets": 227
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
+  "couche": "poi_poi_transport_4_11",
+  "famille": "TRANSP",
+  "objets": 229
+ },
+ {
+  "portail": "Cartolacôte (district de Nyon)",
+  "url": "https://map.cartolacote.ch",
+  "serveur": "MapServer",
   "couche": "secu_defibrillateurs",
   "famille": "DEFI",
-  "objets": 1177
+  "objets": 1180
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -1141,7 +1461,7 @@
   "serveur": "ai-mapserver",
   "couche": "eu_grille",
   "famille": "AVAL",
-  "objets": 2398
+  "objets": 2389
  },
  {
   "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
