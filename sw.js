@@ -2,7 +2,7 @@
    Stratégie « réseau d'abord » : tant qu'il y a du réseau, on sert toujours la
    dernière version mise en ligne ; le cache ne sert qu'en cas de coupure.
    Les données (Supabase) et les autres sites ne passent jamais par ce fichier. */
-var CACHE = "reeper-v1";
+var CACHE = "reeper-v2";
 var SHELL = [
   "./offline.html",
   "./reeper-theme.css",

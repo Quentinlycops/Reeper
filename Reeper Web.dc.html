@@ -509,20 +509,15 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
               <sc-if value="{{ isAuthLogin }}" hint-placeholder-val="{{ true }}">
                 <form onSubmit="{{ onLoginSubmit }}">
                 <div>
-                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Compte</div>
-                  <select value="{{ account }}" onChange="{{ onAccountSelect }}" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;background:#fff">
-                    <option value="">Choisir un compte…</option>
-                    <sc-for list="{{ accountOptions }}" as="a" hint-placeholder-count="4">
-                      <option value="{{ a.key }}">{{ a.label }}</option>
-                    </sc-for>
-                  </select>
+                  <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Nom d'utilisateur ou e-mail</div>
+                  <input id="login-user" value="{{ loginUser }}" onChange="{{ onLoginUser }}" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="prenom.nom" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 15px;font-size:14px;outline:none">
                 </div>
                 <sc-if value="{{ showPwdFields }}" hint-placeholder-val="{{ true }}">
                 <div style="margin-top:14px">
                   <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Mot de passe</div>
                   <div style="position:relative">
-                    <input type="{{ pwdFieldType }}" value="{{ pwd }}" onChange="{{ onPwd }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 44px 13px 15px;font-size:14px;outline:none">
-                    <button onClick="{{ togglePwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ pwdToggleLabel }}</button>
+                    <input type="{{ pwdFieldType }}" value="{{ pwd }}" onChange="{{ onPwd }}" autocomplete="current-password" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 84px 13px 15px;font-size:14px;outline:none">
+                    <button onClick="{{ togglePwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;padding:0 14px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ pwdToggleLabel }}</button>
                   </div>
                 </div>
                 </sc-if>
@@ -554,8 +549,8 @@ a{color:var(--ink)}a:hover{color:var(--accent)}
                   <div>
                     <div style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px">Mot de passe</div>
                     <div style="position:relative">
-                      <input id="su-pwd" type="{{ suPwdFieldType }}" value="{{ suPwd }}" onChange="{{ onSuPwd }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 44px 13px 15px;font-size:14px;outline:none">
-                      <button onClick="{{ toggleSuPwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;width:40px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ suPwdToggleLabel }}</button>
+                      <input id="su-pwd" type="{{ suPwdFieldType }}" value="{{ suPwd }}" onChange="{{ onSuPwd }}" onKeyDown="{{ onSuPwdKeyDown }}" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:13px 84px 13px 15px;font-size:14px;outline:none">
+                      <button onClick="{{ toggleSuPwdVisible }}" type="button" style="position:absolute;top:0;right:0;bottom:0;padding:0 14px;border:none;background:none;color:var(--muted);font-size:12.5px;font-weight:600">{{ suPwdToggleLabel }}</button>
                     </div>
                   </div>
                   <div>
@@ -1201,7 +1196,7 @@ class Component extends DCLogic {
     const curRow = rows[s.sel] || rows[0];
     const curPhotos = curRow ? (curRow.photos && curRow.photos.length ? curRow.photos : (curRow.photoUrl ? [curRow.photoUrl] : [])) : [];
     const curPhotoActiveIdx = Math.min(s.selPhotoIdx || 0, Math.max(0, curPhotos.length - 1));
-    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Carte", "carte"], ["Mes Reeps", "track"]];
+    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Mes Reeps", "track"]];
 
     const goTrack = () => (loggedIn ? this.go("track") : this.setState({ view: "login", wantTrack: true, reportOpen: false }));
     const afterSignupContinue = () => {
@@ -1210,19 +1205,21 @@ class Component extends DCLogic {
     };
 
     const doLogin = () => {
-      if (!s.account) { this.setState({ loginError: "Choisissez un compte." }); return; }
-      const acc = Store.getAccount(s.account);
-      if (!acc) { this.setState({ loginError: "Compte introuvable." }); return; }
-      const pwdEl = document.querySelector('input[type="password"]');
+      const userEl = document.getElementById("login-user");
+      const user = (userEl ? userEl.value : s.loginUser || "").trim();
+      if (!user) { this.setState({ loginError: "Indiquez votre nom d'utilisateur ou votre e-mail." }); return; }
+      const pwdEl = document.querySelector('input[autocomplete="current-password"]') || document.querySelector('input[type="password"]');
       const pwd = pwdEl ? pwdEl.value : s.pwd;
-      Store.login(acc.username, pwd).then((res) => {
+      if (!pwd) { this.setState({ loginError: "Indiquez votre mot de passe." }); return; }
+      this.setState({ loginError: "" });
+      Store.login(user, pwd).then((res) => {
         if (!res.ok) { this.setState({ loginError: res.error }); return; }
         if (res.account.type === "agent" || res.account.type === "gerant") {
           const dest = res.account.type === "agent" ? "./Reeper Commune.dc.html" : "./Reeper Gerant.dc.html";
           Store.flushPush().then(() => { window.location.href = dest; });
           return;
         }
-        this.setState({ wantTrack: false, view: "track", loginError: "", pwd: "" });
+        this.setState({ wantTrack: false, view: "track", loginError: "", pwd: "", loginUser: "" });
       });
     };
     const doSignup = () => {
@@ -1257,10 +1254,11 @@ class Component extends DCLogic {
       settingsMsgColor: s.settingsMsgIsError ? "#D62839" : "#2E6B48",
       doSettingsCode: () => {
         if (!loggedIn) return;
-        const res = Store.requestCommuneUpgrade(session.key, s.settingsCode);
-        if (!res.ok) { this.setState({ settingsMsg: res.error, settingsMsgIsError: true }); return; }
-        if (res.bootstrap) { Store.flushPush().then(() => { window.location.href = "./Reeper Commune.dc.html"; }); return; }
-        this.setState({ settingsMsg: "Demande envoyée à la commune de " + res.commune + ". Vous serez averti une fois approuvée.", settingsMsgIsError: false, settingsCode: "" });
+        Store.requestCommuneUpgrade(session.key, s.settingsCode).then((res) => {
+          if (!res.ok) { this.setState({ settingsMsg: res.error, settingsMsgIsError: true }); return; }
+          if (res.bootstrap) { Store.flushPush().then(() => { window.location.href = "./Reeper Commune.dc.html"; }); return; }
+          this.setState({ settingsMsg: "Demande envoyée à la commune de " + res.commune + ". Vous serez averti une fois approuvée.", settingsMsgIsError: false, settingsCode: "" });
+        });
       },
 
       pwdOld: s.pwdOld, onPwdOld: (e) => this.setState({ pwdOld: e.target.value, pwdMsg: "" }),
@@ -1310,8 +1308,7 @@ class Component extends DCLogic {
         return { label, weight: on ? 700 : 600, fg: on ? "var(--ink)" : "var(--muted)",
           icon: NAV_ICONS[key] || NAV_ICONS.home,
           bg: on ? "var(--surface-2)" : "transparent",
-          // « Carte » ouvre la carte du canton (carte-vaud.html) : tous les objets publics identifiables
-          onClick: key === "track" ? goTrack : key === "carte" ? () => { window.location.href = "./carte-vaud.html"; } : () => this.go(key) };
+          onClick: key === "track" ? goTrack : () => this.go(key) };
       }),
       loggedIn, notLoggedIn: !loggedIn,
       authClick: () => { if (loggedIn) { Store.logout(); this.setState({ profileOpen: false }); this.go("home"); } else { this.setState({ view: "login" }); } },
@@ -1599,11 +1596,8 @@ class Component extends DCLogic {
       tabLoginBg: s.authTab !== "signup" ? "#fff" : "transparent", tabLoginFg: s.authTab !== "signup" ? "#1B2A41" : "#5A6B7E",
       tabSignupBg: s.authTab === "signup" ? "#fff" : "transparent", tabSignupFg: s.authTab === "signup" ? "#1B2A41" : "#5A6B7E",
 
-      account: s.account,
-      accountOptions: Store.listAccounts({ activeOnly: true }).map((a) => ({
-        key: a.key, label: a.displayName + (a.type === "citizen" ? " · Citoyen" : a.type === "gerant" ? " · Gérant" : " · " + a.commune)
-      })),
-      onAccountSelect: (e) => this.setState({ account: e.target.value, loginError: "" }),
+      loginUser: s.loginUser || "",
+      onLoginUser: (e) => this.setState({ loginUser: e.target.value, loginError: "" }),
       pwd: s.pwd, onPwd: (e) => this.setState({ pwd: e.target.value }),
       pwdFieldType: s.pwdVisible ? "text" : "password",
       pwdToggleLabel: s.pwdVisible ? "Masquer" : "Afficher",
