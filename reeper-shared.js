@@ -599,6 +599,29 @@
     if (isHashedPassword(stored)) return hashPassword(input).then(function (h) { return h === stored; });
     return Promise.resolve(String(input || "").trim() === String(stored || "").trim());
   }
+  // Depuis le durcissement du 18/12/2026 (supabase-securite.sql), les mots de passe
+  // ne sont plus lisibles dans la table publique des comptes : la vérification se fait
+  // côté serveur (fonctions reeper_check_password / reeper_change_password).
+  // Si ces fonctions n'existent pas encore (script non exécuté), on revient à
+  // l'ancienne vérification locale pour ne rien casser.
+  function sbRpc(name, args) {
+    if (!SYNC_ON) return Promise.resolve({ missing: true });
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, { method: "POST", headers: sbHeaders(), body: JSON.stringify(args) })
+      .then(function (r) {
+        if (r.status === 404) return { missing: true };
+        if (!r.ok) return { missing: true };
+        return r.json().then(function (v) { return { value: v }; });
+      })
+      .catch(function () { return { missing: true }; });
+  }
+  function verifyLogin(account, input) {
+    return hashPassword(input).then(function (h) {
+      return sbRpc("reeper_check_password", { p_username: account.username, p_hash: h }).then(function (res) {
+        if (res.missing) return account.password ? verifyPassword(input, account.password) : false;
+        return res.value === true;
+      });
+    });
+  }
   var REEPER_DEFAULT_PW_HASH = "9d6fe5301ca7581f618054c1372c3358a60eb841bb7438d6b4ac0ea94a7d00cd"; // sha256("Reeper")
 
   var DEFAULT_ACCOUNTS = [
@@ -1264,7 +1287,7 @@
         if (data.accounts[i].username.toLowerCase() === uname) { found = data.accounts[i]; break; }
       }
       if (!found) return Promise.resolve({ ok: false, error: "Identifiants incorrects." });
-      return (PASSWORDLESS ? Promise.resolve(true) : verifyPassword(password, found.password)).then(function (match) {
+      return (PASSWORDLESS ? Promise.resolve(true) : verifyLogin(found, password)).then(function (match) {
         if (!match) return { ok: false, error: "Identifiants incorrects." };
         if (found.status === "pending") return { ok: false, error: "Ce compte est en attente de validation par l'administrateur de la commune." };
         var upgrade = (PASSWORDLESS || isHashedPassword(found.password)) ? Promise.resolve() : hashPassword(password).then(function (h) { found.password = h; });
@@ -1396,14 +1419,22 @@
       var data = load();
       var acc = findAccount(data, key);
       if (!acc) return Promise.resolve({ ok: false, error: "Compte introuvable." });
-      return verifyPassword(oldPassword, acc.password).then(function (match) {
-        if (!match) return { ok: false, error: "Ancien mot de passe incorrect." };
-        var np = String(newPassword || "").trim();
-        if (!np) return { ok: false, error: "Le nouveau mot de passe ne peut pas être vide." };
-        return hashPassword(np).then(function (h) {
-          acc.password = h;
-          persist(data);
-          return { ok: true };
+      var np = String(newPassword || "").trim();
+      if (!np) return Promise.resolve({ ok: false, error: "Le nouveau mot de passe ne peut pas être vide." });
+      return Promise.all([hashPassword(oldPassword), hashPassword(np)]).then(function (hs) {
+        return sbRpc("reeper_change_password", { p_key: acc.key, p_old_hash: hs[0], p_new_hash: hs[1] }).then(function (res) {
+          if (!res.missing) {
+            if (res.value !== true) return { ok: false, error: "Ancien mot de passe incorrect." };
+            acc.password = hs[1];
+            persist(data);
+            return { ok: true };
+          }
+          return verifyPassword(oldPassword, acc.password).then(function (match) {
+            if (!match) return { ok: false, error: "Ancien mot de passe incorrect." };
+            acc.password = hs[1];
+            persist(data);
+            return { ok: true };
+          });
         });
       });
     },
@@ -2556,5 +2587,12 @@
   };
 
   photosInit();
+
+  // --- Application installable (PWA) : enregistre le service worker ----------
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function (e) { try { console.warn("[reeper-pwa]", e); } catch (x) {} });
+    });
+  }
   window.ReeperStore = Store;
 })();

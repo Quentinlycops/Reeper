@@ -1,0 +1,33 @@
+{
+  "id": "./Reeper%20Web.dc.html",
+  "name": "Reeper",
+  "short_name": "Reeper",
+  "description": "Signaler un problème dans votre commune et suivre son traitement.",
+  "lang": "fr-CH",
+  "start_url": "./Reeper%20Web.dc.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F7FA",
+  "theme_color": "#F5F7FA",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
