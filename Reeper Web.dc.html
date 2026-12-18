@@ -1201,7 +1201,7 @@ class Component extends DCLogic {
     const curRow = rows[s.sel] || rows[0];
     const curPhotos = curRow ? (curRow.photos && curRow.photos.length ? curRow.photos : (curRow.photoUrl ? [curRow.photoUrl] : [])) : [];
     const curPhotoActiveIdx = Math.min(s.selPhotoIdx || 0, Math.max(0, curPhotos.length - 1));
-    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Carte", "carte"], ["Mes Reeps", "track"]];
+    const navDef = [["Accueil", "home"], ["Signaler", "report"], ["Mes Reeps", "track"]];
 
     const goTrack = () => (loggedIn ? this.go("track") : this.setState({ view: "login", wantTrack: true, reportOpen: false }));
     const afterSignupContinue = () => {
@@ -1310,8 +1310,7 @@ class Component extends DCLogic {
         return { label, weight: on ? 700 : 600, fg: on ? "var(--ink)" : "var(--muted)",
           icon: NAV_ICONS[key] || NAV_ICONS.home,
           bg: on ? "var(--surface-2)" : "transparent",
-          // « Carte » ouvre la carte du canton (carte-vaud.html) : tous les objets publics identifiables
-          onClick: key === "track" ? goTrack : key === "carte" ? () => { window.location.href = "./carte-vaud.html"; } : () => this.go(key) };
+          onClick: key === "track" ? goTrack : () => this.go(key) };
       }),
       loggedIn, notLoggedIn: !loggedIn,
       authClick: () => { if (loggedIn) { Store.logout(); this.setState({ profileOpen: false }); this.go("home"); } else { this.setState({ view: "login" }); } },
