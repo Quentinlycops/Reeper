@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>Reeper — hors connexion</title>
+<link rel="stylesheet" href="./reeper-theme.css">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:var(--font-body);padding:24px;box-sizing:border-box}
+.box{max-width:420px;background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-card);padding:32px;text-align:center}
+img{width:72px;height:72px;border-radius:var(--r-lg)}
+h1{font-size:22px;margin:18px 0 8px}
+p{color:var(--ink-2);line-height:1.5;margin:0 0 22px}
+button{font:inherit;font-weight:700;border:0;border-radius:var(--r-md);background:var(--accent);color:var(--surface);padding:12px 22px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="./icons/icon-192.png" alt="">
+  <h1>Pas de connexion</h1>
+  <p>Reeper a besoin d'internet pour envoyer et recevoir les signalements. Vérifiez votre connexion, puis réessayez.</p>
+  <button type="button" id="retry">Réessayer</button>
+</div>
+<script>document.getElementById("retry").addEventListener("click", function () { location.reload(); });</script>
+</body>
+</html>
