@@ -218,6 +218,8 @@ def reclasser(it):
         it[0] = "WC"
     if it[0] == "SANTE" and re.search(r"D[ée]fibrillateur", it[4] or ""):
         return None
+    if it[0] == "TRANSP" and re.search(r"Voiture en libre", it[4] or "", re.I):
+        return None  # voitures en libre-service : inutiles pour Reeper (demande de Quentin, 17/12)
     if it[0] == "JEUX":
         if re.fullmatch(r"\d+", it[4] or ""):
             it[4] = ""
