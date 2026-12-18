@@ -14,28 +14,68 @@
 
   // Version test : connexion sans mot de passe. Mettre à false pour réactiver
   // la vérification (les mots de passe existants sont conservés tels quels).
-  var PASSWORDLESS = true;
+  var PASSWORDLESS = false;
 
   // --- Supabase sync (shared data across devices) ---------------------------
   var SUPABASE_URL = "https://vhvugbgjqhgwjyvsukds.supabase.co";
   var SUPABASE_KEY = "sb_publishable_D4Z3U17nFqt_i4HXvR71FA_yBIPiHXc";
   var SYNC_ON = !!(SUPABASE_URL && SUPABASE_KEY);
 
+  // Jeton de session délivré par le serveur à la connexion (fonction reeper_login) :
+  // envoyé avec chaque requête, il permet à la base de savoir qui demande.
+  var _token;
+  function sessionToken() {
+    if (_token === undefined) {
+      _token = null;
+      try { var raw = JSON.parse(window.localStorage.getItem(LS_KEY) || "null"); _token = (raw && raw.session && raw.session.token) || null; } catch (e) {}
+    }
+    return _token;
+  }
   function sbHeaders(extra) {
     var h = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+    var tok = sessionToken();
+    if (tok) h["x-reeper-token"] = tok;
     if (extra) for (var k in extra) h[k] = extra[k];
     return h;
   }
-  function sbUpsert(table, rows, pk) {
-    if (!SYNC_ON || !rows || !rows.length) return Promise.resolve(false);
+  function sbUpsertRaw(table, rows, pk) {
     return fetch(SUPABASE_URL + "/rest/v1/" + table + "?on_conflict=" + pk, {
       method: "POST",
       headers: sbHeaders({ Prefer: "resolution=merge-duplicates,return=minimal" }),
       body: JSON.stringify(rows)
     }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { try { console.warn("[reeper-sync] push rejected:", table, r.status, t); } catch (x) {} return false; });
-      return true;
-    }).catch(function (e) { try { console.warn("[reeper-sync] push failed:", table, e); } catch (x) {} return false; });
+      if (!r.ok) return r.text().then(function (t) { return { ok: false, status: r.status, text: t }; });
+      return { ok: true };
+    }).catch(function (e) { return { ok: false, status: 0, text: String(e) }; });
+  }
+  // Lignes refusées par le serveur (droits insuffisants) pendant cette visite : on ne les renvoie plus.
+  var _refused = {};
+  // Renvoie la liste des lignes réellement enregistrées. Si le lot entier est refusé (une ligne
+  // que la personne connectée n'a pas le droit d'écrire), chaque ligne est renvoyée séparément
+  // pour que les autres soient quand même enregistrées.
+  function sbUpsert(table, rows, pk) {
+    if (!SYNC_ON || !rows || !rows.length) return Promise.resolve([]);
+    return sbUpsertRaw(table, rows, pk).then(function (res) {
+      if (res.ok) return rows;
+      if (res.status === 0 || res.status >= 500) { try { console.warn("[reeper-sync] push failed:", table, res.status, res.text); } catch (x) {} return []; }
+      if (rows.length === 1) {
+        if (!_refused[table]) _refused[table] = {};
+        _refused[table][rows[0][pk]] = rowHash(rows[0]);
+        try { console.info("[reeper-sync] ligne non autorisée ignorée :", table, rows[0][pk]); } catch (x) {}
+        return [];
+      }
+      return Promise.all(rows.map(function (row) { return sbUpsert(table, [row], pk); })).then(function (parts) {
+        return parts.reduce(function (acc, p) { return acc.concat(p); }, []);
+      });
+    });
+  }
+  function sbRpcCall(name, args) {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, { method: "POST", headers: sbHeaders(), body: JSON.stringify(args || {}) })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { return { ok: false, status: r.status, text: t }; });
+        return r.text().then(function (t) { var v = null; try { v = t ? JSON.parse(t) : null; } catch (e) {} return { ok: true, value: v }; });
+      })
+      .catch(function (e) { return { ok: false, status: 0, text: String(e) }; });
   }
   function sbDelete(table, col, val) {
     if (!SYNC_ON) return Promise.resolve();
@@ -282,9 +322,10 @@
       var list = data[t.list] || [];
       // Un Reep dont les photos sont indisponibles localement n'est jamais envoyé (cela effacerait celles du cloud).
       if (t.name === "reeps") list = list.filter(hasPhotoData);
-      var changed = list.map(t.toRow).filter(function (row) { return known[row[t.pk]] !== rowHash(row); });
+      var refused = _refused[t.name] || {};
+      var changed = list.map(t.toRow).filter(function (row) { var h = rowHash(row); return known[row[t.pk]] !== h && refused[row[t.pk]] !== h; });
       if (!changed.length) return Promise.resolve({ t: t, rows: [] });
-      return sbUpsert(t.name, changed, t.pk).then(function (ok) { return { t: t, rows: ok ? changed : [] }; });
+      return sbUpsert(t.name, changed, t.pk).then(function (saved) { return { t: t, rows: saved }; });
     });
     return Promise.all(jobs).then(function (res) {
       var cur = load();
@@ -334,11 +375,6 @@
       var accRows = results[0], reepRows = results[1], msgRows = results[2], grpRows = results[3];
       if (!accRows || !reepRows || !msgRows || !grpRows) return false;
       var data = load();
-      // Cloud not seeded yet but we already have local data: push ours up instead of wiping local with empty cloud tables.
-      if (accRows.length === 0 && reepRows.length === 0 && (data.accounts.length > 0 || data.reeps.length > 0)) {
-        _schedulePush(data);
-        return false;
-      }
       var oldReepCount = data.reeps.length, oldMsgCount = data.messages.length;
       SYNC_TABLES.forEach(function (t, i) {
         var rows = results[i];
@@ -381,13 +417,6 @@
       var skip = {};
       lights = lights.map(function (l, i) { if (!l) { skip[i] = true; return []; } return l; });
       var sig = sigOf(data);
-      // Cloud wiped but we still have local data: push ours up instead of deleting local.
-      if (lights[0].length === 0 && lights[1].length === 0 && (data.accounts.length > 0 || data.reeps.length > 0)) {
-        data.syncSig = { u: {}, h: {} };
-        save(data);
-        _schedulePush(data);
-        return false;
-      }
       var plan = SYNC_TABLES.map(function (t, i) {
         var known = sig.u[t.name] || {};
         var cloud = {};
@@ -485,13 +514,47 @@
     });
   }
 
+  // Liste publique des communes (sans les codes d'inscription, réservés au gérant et aux agents).
+  function pullPublicCommunes() {
+    return sbSelect("communes_public", "select=*").then(function (rows) {
+      if (!rows || !rows.length) return;
+      var data = load();
+      data.publicCommunes = rows.map(function (r) { return { name: r.name, center: r.center, zip: r.zip || [], order: r.reep_order || null }; });
+      save(data);
+      migrate(data);
+      _notifySync(false);
+    });
+  }
+  // Vérifie auprès du serveur que la session est toujours valable (sinon : déconnexion).
+  function checkServerSession() {
+    if (!sessionToken()) return Promise.resolve(true);
+    return sbRpcCall("reeper_session", {}).then(function (res) {
+      if (!res.ok) return true; // serveur injoignable ou ancienne base : on ne déconnecte pas
+      if (res.value) {
+        var data = load();
+        var acc = rowToAcc(res.value);
+        var i = data.accounts.findIndex(function (a) { return a.key === acc.key; });
+        if (i < 0) { data.accounts.push(acc); save(data); }
+        return true;
+      }
+      Store.logout();
+      try { window.dispatchEvent(new CustomEvent("reeper:session-expired")); } catch (e) {}
+      if (!/Reeper%20Web|Reeper Web|index\.html|\/$/.test(window.location.pathname)) window.location.href = "./Reeper Web.dc.html";
+      else window.location.reload();
+      return false;
+    });
+  }
   var _syncStarted = false;
   function startAutoSync() {
     if (!SYNC_ON || _syncStarted) return;
     _syncStarted = true;
     // Version test : une seule récupération au chargement de la page (chaque pull
     // télécharge toutes les photos, ce qui consomme l'egress Supabase).
-    syncPull();
+    checkServerSession().then(function (ok) {
+      if (!ok) return;
+      pullPublicCommunes();
+      syncPull();
+    });
   }
   // --- end Supabase sync ------------------------------------------------------
 
@@ -653,14 +716,15 @@
   function pad(n, len) { var s = String(n); while (s.length < len) s = "0" + s; return s; }
 
   function migrate(data) {
-    if (!data.accounts) data.accounts = DEFAULT_ACCOUNTS.map(function (a) { return Object.assign({}, a); });
+    // Avec la base en ligne, les comptes viennent uniquement du serveur (après connexion).
+    if (!data.accounts) data.accounts = SYNC_ON ? [] : DEFAULT_ACCOUNTS.map(function (a) { return Object.assign({}, a); });
     if (!data.messages) data.messages = [];
     if (!data.emailLog) data.emailLog = [];
     if (!data.groups) data.groups = [];
     if (!data.contacts) data.contacts = [];
     if (!data.works) data.works = [];
     if (data.seq == null) data.seq = 4900;
-    if (!data.accounts.some(function (a) { return a.type === "gerant"; })) {
+    if (!SYNC_ON && !data.accounts.some(function (a) { return a.type === "gerant"; })) {
       var gerantSeed = DEFAULT_ACCOUNTS.filter(function (a) { return a.type === "gerant"; });
       gerantSeed.forEach(function (a) { data.accounts.push(Object.assign({}, a)); });
     }
@@ -687,7 +751,10 @@
     }
     data.communesMeta.forEach(function (m) {
       COMMUNES[m.name] = { center: m.center, zip: m.zip || [] };
-      COMMUNE_CODES[m.code] = m.name;
+      if (m.code) COMMUNE_CODES[m.code] = m.name;
+    });
+    (data.publicCommunes || []).forEach(function (m) {
+      if (m && m.name && m.center && !COMMUNES[m.name]) COMMUNES[m.name] = { center: m.center, zip: m.zip || [] };
     });
     data.communesMeta.forEach(function (m) {
       if (m.order == null) {
@@ -718,7 +785,7 @@
       if (!c.documents) c.documents = [];
       if (c.contractFileUrl && !c.documents.some(function (d) { return d.fileUrl === c.contractFileUrl; })) {
         c.documents.unshift({
-          id: "doc" + (data.seq = (data.seq || 4900) + 1), type: "Contrat",
+          id: "doc" + nextSeq(data), type: "Contrat",
           title: c.contractFileName || "Contrat signé", note: "",
           fileUrl: c.contractFileUrl, fileName: c.contractFileName || "contrat.pdf", uploadedAt: now()
         });
@@ -812,7 +879,7 @@
   function sendEmail(data, to, kind, o) {
     var tpl = emailFor(kind, o || {});
     if (!tpl || !to) return null;
-    var mail = { id: "e" + (data.seq = (data.seq || 4900) + 1), from: EMAIL_SENDER, to: to, subject: tpl.subject, body: tpl.body, when: now(), kind: kind };
+    var mail = { id: "e" + nextSeq(data), from: EMAIL_SENDER, to: to, subject: tpl.subject, body: tpl.body, when: now(), kind: kind };
     data.emailLog.push(mail);
     try { console.info("[reeper] email simulé →", to, "—", tpl.subject); } catch (e) {}
     return mail;
@@ -1003,17 +1070,29 @@
   // + reeps) rather than a separate stored counter, so two devices computing
   // them from the same data always agree.
   function communeReepOrder(data, commune) {
-    var m = data.communesMeta.find(function (x) { return x.name === commune; });
+    // Les visiteurs et citoyens ne lisent pas la table complète des communes : on complète avec la liste publique.
+    var metas = (data.communesMeta || []).slice();
+    (data.publicCommunes || []).forEach(function (p) {
+      var i = metas.findIndex(function (x) { return x.name === p.name; });
+      if (i < 0) metas.push(p); else if (p.order) metas[i] = Object.assign({}, metas[i], { order: p.order });
+    });
+    var m = metas.find(function (x) { return x.name === commune; });
     if (m && m.order) return m.order;
-    var maxServed = data.communesMeta.reduce(function (mx, x) { return Math.max(mx, x.order || 0); }, 0);
+    var maxServed = metas.reduce(function (mx, x) { return Math.max(mx, x.order || 0); }, 0);
     var firstSeen = {};
     data.reeps.forEach(function (r) {
-      if (!r.commune || data.communesMeta.some(function (x) { return x.name === r.commune; })) return;
+      if (!r.commune || metas.some(function (x) { return x.name === r.commune; })) return;
       if (!(r.commune in firstSeen) || r.createdAt < firstSeen[r.commune]) firstSeen[r.commune] = r.createdAt;
     });
     var unservedNames = Object.keys(firstSeen).sort(function (a, b) { return firstSeen[a] - firstSeen[b]; });
     var pos = unservedNames.indexOf(commune);
     return maxServed + (pos >= 0 ? pos + 1 : unservedNames.length + 1);
+  }
+  // Identifiant unique : compteur local + suffixe aléatoire, pour que deux appareils ne
+  // produisent jamais le même identifiant (sinon l'un écraserait, ou se verrait refuser, l'autre).
+  function nextSeq(data) {
+    data.seq = (data.seq || 4900) + 1;
+    return data.seq + "_" + Math.random().toString(36).slice(2, 6);
   }
   function nextReepId(data, commune) {
     var order = communeReepOrder(data, commune);
@@ -1280,91 +1359,140 @@
     },
 
     login: function (username, password) {
-      var data = load();
-      var uname = String(username || "").trim().toLowerCase();
-      var found = null;
-      for (var i = 0; i < data.accounts.length; i++) {
-        if (data.accounts[i].username.toLowerCase() === uname) { found = data.accounts[i]; break; }
-      }
-      if (!found) return Promise.resolve({ ok: false, error: "Identifiants incorrects." });
-      return (PASSWORDLESS ? Promise.resolve(true) : verifyLogin(found, password)).then(function (match) {
-        if (!match) return { ok: false, error: "Identifiants incorrects." };
-        if (found.status === "pending") return { ok: false, error: "Ce compte est en attente de validation par l'administrateur de la commune." };
-        var upgrade = (PASSWORDLESS || isHashedPassword(found.password)) ? Promise.resolve() : hashPassword(password).then(function (h) { found.password = h; });
-        return upgrade.then(function () {
-          data.session = { accountKey: found.key, at: now() };
-          persist(data);
+      // Transition : tant que le script supabase-connexion.sql n'a pas été exécuté, la
+      // fonction de connexion du serveur n'existe pas encore (erreur 404) ; on utilise
+      // alors l'ancienne vérification pour que personne ne soit bloqué.
+      function legacyLogin(uname, pwd) {
+        var data = load();
+        var found = data.accounts.find(function (a) { return (a.username || "").toLowerCase() === uname || (a.email || "").toLowerCase() === uname; });
+        if (!found) return { ok: false, error: "Identifiants incorrects." };
+        return verifyLogin(found, pwd).then(function (match) {
+          if (!match) return { ok: false, error: "Identifiants incorrects." };
+          if (found.status === "pending") return { ok: false, error: "Ce compte est en attente de validation par l'administrateur de la commune." };
+          var d = load();
+          d.session = { accountKey: found.key, at: now(), token: "transition" };
+          _token = "transition";
+          save(d);
           return { ok: true, account: found };
         });
+      }
+      var uname = String(username || "").trim().toLowerCase();
+      if (!uname) return Promise.resolve({ ok: false, error: "Indiquez votre nom d'utilisateur ou votre e-mail." });
+      if (!SYNC_ON) return Promise.resolve({ ok: false, error: "Connexion indisponible." });
+      return hashPassword(password).then(function (h) {
+        return sbRpcCall("reeper_login", { p_username: uname, p_hash: h });
+      }).then(function (res) {
+        if (!res.ok && res.status === 404) return legacyLogin(uname, password);
+        if (!res.ok) return { ok: false, error: "Connexion impossible pour le moment. Vérifiez votre connexion internet et réessayez." };
+        var v = res.value || {};
+        if (!v.ok) {
+          if (v.error === "pending") return { ok: false, error: "Ce compte est en attente de validation par l'administrateur de la commune." };
+          if (v.error === "locked") return { ok: false, error: "Trop d'essais. Patientez 15 minutes avant de réessayer." };
+          return { ok: false, error: "Identifiants incorrects." };
+        }
+        var data = load();
+        var acc = rowToAcc(v.account);
+        var i = data.accounts.findIndex(function (a) { return a.key === acc.key; });
+        if (i >= 0) data.accounts[i] = acc; else data.accounts.push(acc);
+        data.session = { accountKey: acc.key, at: now(), token: v.token };
+        _token = v.token;
+        // Le compte vient du serveur : il est déjà à jour, inutile de le renvoyer.
+        var sig = sigOf(data);
+        if (!sig.h.accounts) sig.h.accounts = {};
+        sig.h.accounts[acc.key] = rowHash(accToRow(acc));
+        save(data);
+        return syncPull().then(function () { return { ok: true, account: findAccount(load(), acc.key) || acc }; }, function () { return { ok: true, account: acc }; });
       });
     },
     logout: function () {
       var data = load();
+      if (sessionToken()) sbRpcCall("reeper_logout", {});
       data.session = null;
-      persist(data);
+      _token = null;
+      // On efface de cet appareil les données réservées à la personne connectée.
+      ["accounts", "messages", "groups", "works", "contacts", "contracts", "emailLog"].forEach(function (k) { data[k] = []; });
+      delete data.communesMeta;
+      if (data.syncSig) {
+        ["accounts", "messages", "groups", "works", "contacts", "contracts", "communes_meta"].forEach(function (t) {
+          if (data.syncSig.u) delete data.syncSig.u[t];
+          if (data.syncSig.h) delete data.syncSig.h[t];
+        });
+      }
+      _refused = {};
+      save(migrate(data));
     },
     getSession: function () {
       var data = load();
       if (!data.session) return null;
+      if (SYNC_ON && !data.session.token) return null;
       return findAccount(data, data.session.accountKey);
     },
 
     signup: function (o) {
-      var self = this;
-      var data = load();
       var firstName = String(o.firstName || "").trim();
       var lastName = String(o.lastName || "").trim();
       var email = String(o.email || "").trim().toLowerCase();
       if (!firstName || !lastName || !email) return Promise.resolve({ ok: false, error: "Prénom, nom et adresse e-mail sont requis." });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Promise.resolve({ ok: false, error: "Adresse e-mail invalide." });
-      if (data.accounts.some(function (a) { return (a.email || "").toLowerCase() === email; })) return Promise.resolve({ ok: false, error: "Cette adresse e-mail est déjà utilisée." });
+      var pwd = String(o.password || "").trim();
+      if (pwd.length < 8) return Promise.resolve({ ok: false, error: "Choisissez un mot de passe d'au moins 8 caractères." });
       var displayName = (firstName + " " + lastName).trim();
-      var uname = String(o.username || "").trim().toLowerCase() || email.split("@")[0];
-      var base = uname, n = 1;
-      while (data.accounts.some(function (a) { return a.username.toLowerCase() === uname; })) { n++; uname = base + n; }
+      var data0 = load();
       var code = String(o.communeCode || "").trim().toUpperCase();
-      var commune = code ? COMMUNE_CODES[code] : null;
-      if (code && !commune) return Promise.resolve({ ok: false, error: "Code commune invalide." });
-      return hashPassword(String(o.password || "").trim() || "Reeper").then(function (password) {
-        var key = (commune ? "agent_" : "citizen_") + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
-        var avBg = AV_COLORS[data.accounts.length % AV_COLORS.length];
-        var common = { key: key, username: uname, password: password, displayName: displayName, firstName: firstName, lastName: lastName, email: email, phone: String(o.phone || "").trim(), address: String(o.address || "").trim(), initials: initialsOf(displayName), avBg: avBg };
-        var account;
-        if (commune) {
-          var isBootstrap = self.agentsForCommune(commune).length === 0;
-          account = Object.assign({}, common, { type: "agent", commune: commune, role: isBootstrap ? "Agent commune · Administrateur" : "Agent", status: isBootstrap ? "active" : "pending" });
-          data.accounts.push(account);
-          if (isBootstrap) data.session = { accountKey: key, at: now() };
-          var mail1 = sendEmail(data, email, isBootstrap ? "commune_active" : "commune_pending", { firstName: firstName, commune: commune });
-          persist(data);
-          return { ok: true, account: account, pending: !isBootstrap, email: mail1 };
+      return hashPassword(pwd).then(function (h) {
+        return sbRpcCall("reeper_signup", { p: {
+          first_name: firstName, last_name: lastName, email: email,
+          username: String(o.username || "").trim().toLowerCase(), password_hash: h, commune_code: code,
+          phone: String(o.phone || "").trim(), address: String(o.address || "").trim(),
+          initials: initialsOf(displayName), av_bg: AV_COLORS[(data0.seq || 0) % AV_COLORS.length],
+          key: (code ? "agent_" : "citizen_") + slugify(displayName) + "_" + Date.now().toString(36)
+        } });
+      }).then(function (res) {
+        if (!res.ok) return { ok: false, error: "Création du compte impossible pour le moment. Réessayez dans un instant." };
+        var v = res.value || {};
+        if (!v.ok) {
+          var errs = { email: "Cette adresse e-mail est déjà utilisée.", code: "Code commune invalide.", password: "Mot de passe invalide.", invalid: "Prénom, nom et adresse e-mail valides sont requis." };
+          return { ok: false, error: errs[v.error] || "Création du compte impossible." };
         }
-        account = Object.assign({}, common, { type: "citizen", role: "Espace citoyen", status: "active", pendingCommune: null, points: 0 });
+        var data = load();
+        var account = rowToAcc(v.account);
+        data.accounts = data.accounts.filter(function (a) { return a.key !== account.key; });
         data.accounts.push(account);
-        data.session = { accountKey: key, at: now() };
-        var mail0 = sendEmail(data, email, "citizen_welcome", { firstName: firstName });
-        persist(data);
-        return { ok: true, account: account, pending: false, email: mail0 };
+        var sig = sigOf(data);
+        if (!sig.h.accounts) sig.h.accounts = {};
+        sig.h.accounts[account.key] = rowHash(accToRow(account));
+        if (v.token) { data.session = { accountKey: account.key, at: now(), token: v.token }; _token = v.token; }
+        var tpl = account.type === "agent" ? (v.pending ? "commune_pending" : "commune_active") : "citizen_welcome";
+        var mail = sendEmail(data, email, tpl, { firstName: firstName, commune: account.commune });
+        save(data);
+        return { ok: true, account: account, pending: !!v.pending, email: mail };
       });
     },
 
+    // Renvoie une promesse : la vérification du code se fait sur le serveur.
     requestCommuneUpgrade: function (citizenKey, communeCode) {
-      var data = load();
-      var acc = findAccount(data, citizenKey);
-      if (!acc || acc.type !== "citizen") return { ok: false, error: "Compte citoyen introuvable." };
+      var data0 = load();
+      var acc0 = findAccount(data0, citizenKey);
+      if (!acc0 || acc0.type !== "citizen") return Promise.resolve({ ok: false, error: "Compte citoyen introuvable." });
       var code = String(communeCode || "").trim().toUpperCase();
-      var commune = COMMUNE_CODES[code];
-      if (!commune) return { ok: false, error: "Code commune invalide." };
-      if (this.agentsForCommune(commune).length === 0) {
-        acc.type = "agent"; acc.commune = commune; acc.role = "Agent commune · Administrateur"; acc.status = "active"; acc.pendingCommune = null;
-        sendEmail(data, acc.email, "commune_active", { firstName: acc.firstName || acc.displayName, commune: commune });
-        persist(data);
-        return { ok: true, commune: commune, bootstrap: true };
-      }
-      acc.pendingCommune = commune;
-      sendEmail(data, acc.email, "commune_pending", { firstName: acc.firstName || acc.displayName, commune: commune });
-      persist(data);
-      return { ok: true, commune: commune, bootstrap: false };
+      if (!code) return Promise.resolve({ ok: false, error: "Code commune invalide." });
+      return sbRpcCall("reeper_request_commune", { p_code: code }).then(function (res) {
+        if (!res.ok) return { ok: false, error: "Vérification du code impossible pour le moment. Réessayez dans un instant." };
+        var v = res.value || {};
+        if (!v.ok) return { ok: false, error: v.error === "code" ? "Code commune invalide." : "Connectez-vous pour utiliser un code commune." };
+        var data = load();
+        var acc = findAccount(data, citizenKey);
+        if (acc) {
+          if (v.bootstrap) { acc.type = "agent"; acc.commune = v.commune; acc.role = "Agent commune · Administrateur"; acc.status = "active"; acc.pendingCommune = null; }
+          else acc.pendingCommune = v.commune;
+          var sig = sigOf(data);
+          if (!sig.h.accounts) sig.h.accounts = {};
+          sig.h.accounts[acc.key] = rowHash(accToRow(acc));
+          sendEmail(data, acc.email, v.bootstrap ? "commune_active" : "commune_pending", { firstName: acc.firstName || acc.displayName, commune: v.commune });
+          save(data);
+        }
+        return { ok: true, commune: v.commune, bootstrap: !!v.bootstrap };
+      });
     },
 
     inviteAgent: function (commune, o) {
@@ -1377,7 +1505,7 @@
       var displayName = (firstName + " " + lastName).trim();
       var uname = email.split("@")[0], base = uname, n = 1;
       while (data.accounts.some(function (a) { return a.username.toLowerCase() === uname; })) { n++; uname = base + n; }
-      var key = "agent_" + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
+      var key = "agent_" + slugify(displayName) + "_" + nextSeq(data);
       var avBg = AV_COLORS[data.accounts.length % AV_COLORS.length];
       var role = o.role === "Administrateur" ? "Agent commune · Administrateur" : o.role === "Chef de service" ? "Chef de service" : "Agent";
       var account = { key: key, type: "agent", username: uname, password: "Reeper", displayName: displayName, firstName: firstName, lastName: lastName, email: email, phone: "", address: "", initials: initialsOf(displayName), avBg: avBg, commune: commune, role: role, status: "active", service: o.service || "Voirie", notifyByEmail: o.notifyByEmail !== false };
@@ -1455,7 +1583,7 @@
     sendMessage: function (o) {
       var data = load();
       var files = o.files && o.files.length ? o.files.slice() : (o.file ? [o.file] : []);
-      var msg = { id: "m" + (data.seq = (data.seq || 4900) + 1), from: o.from, to: o.to, text: o.text || "", when: now(), read: false, reep: o.reep || null, transfer: !!o.transfer, file: files[0] || null, files: files, contact: o.contact || null };
+      var msg = { id: "m" + nextSeq(data), from: o.from, to: o.to, text: o.text || "", when: now(), read: false, reep: o.reep || null, transfer: !!o.transfer, file: files[0] || null, files: files, contact: o.contact || null };
       data.messages.push(msg);
       persist(data);
       return msg;
@@ -1492,7 +1620,7 @@
 
     createGroup: function (name, memberKeys, creatorKey) {
       var data = load();
-      var id = "grp" + (data.seq = (data.seq || 4900) + 1);
+      var id = "grp" + nextSeq(data);
       var members = [];
       [creatorKey].concat(memberKeys || []).forEach(function (k) { if (k && members.indexOf(k) === -1) members.push(k); });
       var group = { id: id, name: String(name || "Groupe").trim() || "Groupe", members: members, createdBy: creatorKey, createdWhen: now() };
@@ -1511,7 +1639,7 @@
     sendGroupMessage: function (o) {
       var data = load();
       var files = o.files && o.files.length ? o.files.slice() : (o.file ? [o.file] : []);
-      var msg = { id: "m" + (data.seq = (data.seq || 4900) + 1), from: o.from, toGroup: o.groupId, text: o.text || "", when: now(), readBy: [o.from], reep: o.reep || null, transfer: !!o.transfer, file: files[0] || null, files: files, contact: o.contact || null };
+      var msg = { id: "m" + nextSeq(data), from: o.from, toGroup: o.groupId, text: o.text || "", when: now(), readBy: [o.from], reep: o.reep || null, transfer: !!o.transfer, file: files[0] || null, files: files, contact: o.contact || null };
       data.messages.push(msg);
       persist(data);
       return msg;
@@ -1757,7 +1885,7 @@
         var acc = findAccount(data, key);
         if (!acc) return;
         if (!acc.personalJournal) acc.personalJournal = [];
-        acc.personalJournal.unshift({ id: "pj" + (data.seq = (data.seq || 4900) + 1), reepId: r.id, reepTitle: r.title, by: who || "Agent commune", at: now() });
+        acc.personalJournal.unshift({ id: "pj" + nextSeq(data), reepId: r.id, reepTitle: r.title, by: who || "Agent commune", at: now() });
       });
       persist(data);
       return r;
@@ -1842,7 +1970,7 @@
       }
       notify.forEach(function (a) {
         if (!o.whoKey || a.key === o.whoKey) return;
-        data.messages.push({ id: "m" + (data.seq = (data.seq || 4900) + 1), from: o.whoKey, to: a.key, text: "Travaux planifiés le " + dTxt + (acc ? "" : " pour le service " + service) + " : " + (r.title || r.id) + (w.note ? " — " + w.note : ""), when: now(), read: false, reep: r.id, transfer: false, file: null, files: [], contact: null });
+        data.messages.push({ id: "m" + nextSeq(data), from: o.whoKey, to: a.key, text: "Travaux planifiés le " + dTxt + (acc ? "" : " pour le service " + service) + " : " + (r.title || r.id) + (w.note ? " — " + w.note : ""), when: now(), read: false, reep: r.id, transfer: false, file: null, files: [], contact: null });
       });
       persist(data);
       return { ok: true, work: Object.assign({}, w) };
@@ -1983,7 +2111,7 @@
       if (o.id && (!c || (c.commune || "") !== scope)) return { ok: false, error: "Contact introuvable." };
       if (c) Object.assign(c, fields);
       else {
-        c = Object.assign({ id: "ct" + (data.seq = (data.seq || 4900) + 1), history: [], createdAt: now(), commune: scope }, fields);
+        c = Object.assign({ id: "ct" + nextSeq(data), history: [], createdAt: now(), commune: scope }, fields);
         data.contacts.push(c);
       }
       persist(data);
@@ -2029,7 +2157,7 @@
       var desc = (r.abuse && r.abuse.status === "masked") ? "[Texte masqué par Reeper]" : (r.desc || "—");
       if (email) {
         data.emailLog.push({
-          id: "e" + (data.seq = (data.seq || 4900) + 1), from: EMAIL_SENDER, to: email, kind: "reep_forward", when: now(), simulated: true,
+          id: "e" + nextSeq(data), from: EMAIL_SENDER, to: email, kind: "reep_forward", when: now(), simulated: true,
           subject: "Reep " + r.id + " — " + r.title,
           body: "Bonjour,\n\n" + who + " (" + (scope ? communeLabel(scope) : "Reeper") + ") vous transmet le signalement suivant.\n\n" +
             "Référence : " + r.id + "\nCatégorie : " + r.cat + "\nCommune : " + r.commune + "\nLieu : " + (r.place || r.address || "—") + "\n\n" +
@@ -2039,7 +2167,7 @@
       r.timeline.push(timelineEntry("Reep transmis à " + name, who, now(), (email ? email : "") + (note ? (email ? " — " : "") + note : ""), true));
       if (contact) {
         contact.history = contact.history || [];
-        contact.history.unshift({ id: "h" + (data.seq = (data.seq || 4900) + 1), reepId: r.id, reepTitle: r.title, when: now(), by: who, note: note, email: email });
+        contact.history.unshift({ id: "h" + nextSeq(data), reepId: r.id, reepTitle: r.title, when: now(), by: who, note: note, email: email });
       }
       persist(data);
       if (account) this.sendMessage({ from: o.whoKey, to: account.key, text: "Reep " + r.id + " — " + r.title + " vous est transmis." + (note ? " " + note : ""), reep: r.id });
@@ -2071,7 +2199,7 @@
       if (!c) return null;
       if (!c.documents) c.documents = [];
       c.documents.unshift({
-        id: "doc" + (data.seq = (data.seq || 4900) + 1),
+        id: "doc" + nextSeq(data),
         title: o.title || "", note: o.note || "", fileUrl: o.fileUrl, fileName: o.fileName, fileSize: o.fileSize || 0, uploadedAt: now()
       });
       persist(data);
@@ -2089,7 +2217,7 @@
       var data = load();
       var c = data.contracts.find(function (x) { return x.commune === commune; });
       if (!c) return null;
-      c.budget5.projects.push({ id: "bp" + (data.seq = (data.seq || 4900) + 1), name: o.name || "", amount: Number(o.amount) || 0, date: o.date || now() });
+      c.budget5.projects.push({ id: "bp" + nextSeq(data), name: o.name || "", amount: Number(o.amount) || 0, date: o.date || now() });
       persist(data);
       return c;
     },
@@ -2113,7 +2241,7 @@
       var data = load();
       var c = data.contracts.find(function (x) { return x.commune === commune; });
       if (!c) return null;
-      c.invoices.push({ id: "inv" + (data.seq = (data.seq || 4900) + 1), label: o.label || "", amount: Number(o.amount) || 0, date: o.date || now(), status: o.status || "En attente" });
+      c.invoices.push({ id: "inv" + nextSeq(data), label: o.label || "", amount: Number(o.amount) || 0, date: o.date || now(), status: o.status || "En attente" });
       persist(data);
       return c;
     },
@@ -2138,7 +2266,7 @@
       var data = load();
       var c = data.contracts.find(function (x) { return x.commune === commune; });
       if (!c || !text || !text.trim()) return null;
-      c.journal.unshift({ id: "jn" + (data.seq = (data.seq || 4900) + 1), when: now(), text: text.trim(), who: who || "", dueDate: dueDate || null });
+      c.journal.unshift({ id: "jn" + nextSeq(data), when: now(), text: text.trim(), who: who || "", dueDate: dueDate || null });
       persist(data);
       return c;
     },
@@ -2218,7 +2346,8 @@
     },
     isServedCommune: function (name) {
       var data = load();
-      return data.communesMeta.some(function (m) { return m.name === name; });
+      return data.communesMeta.some(function (m) { return m.name === name; }) ||
+        (data.publicCommunes || []).some(function (m) { return m.name === name; });
     },
     communeCodeFor: function (name) {
       var data = load();
@@ -2519,7 +2648,7 @@
             var displayName = (firstName + " " + lastName).trim();
             var uname = email.split("@")[0], base = uname, n = 1;
             while (data.accounts.some(function (a) { return a.username.toLowerCase() === uname; })) { n++; uname = base + n; }
-            var newKey = "agent_" + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
+            var newKey = "agent_" + slugify(displayName) + "_" + nextSeq(data);
             var avBg = AV_COLORS[data.accounts.length % AV_COLORS.length];
             data.accounts.push({ key: newKey, type: "agent", username: uname, password: "Reeper", displayName: displayName, firstName: firstName, lastName: lastName, email: email, phone: "", address: "", initials: initialsOf(displayName), avBg: avBg, commune: acc.commune, role: "Agent commune · Administrateur", status: "active" });
           } else {
@@ -2551,10 +2680,10 @@
         var common = { username: uname, password: password, displayName: displayName, firstName: firstName, lastName: lastName, email: email, phone: String(o.phone || "").trim(), address: String(o.address || "").trim(), initials: initialsOf(displayName), avBg: avBg };
         var account;
         if (o.role === "citizen") {
-          var ckey = "citizen_" + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
+          var ckey = "citizen_" + slugify(displayName) + "_" + nextSeq(data);
           account = Object.assign({ key: ckey }, common, { type: "citizen", role: "Espace citoyen", status: "active", pendingCommune: null, points: 0 });
         } else {
-          var akey = "agent_" + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
+          var akey = "agent_" + slugify(displayName) + "_" + nextSeq(data);
           var agentRole = o.role === "admin" ? "Agent commune · Administrateur" : o.role === "chef" ? "Chef de service" : "Agent";
           account = Object.assign({ key: akey }, common, { type: "agent", commune: o.commune, role: agentRole, status: "active" });
         }
@@ -2577,7 +2706,7 @@
       var displayName = (firstName + " " + lastName).trim();
       var uname = email.split("@")[0], base = uname, n = 1;
       while (data.accounts.some(function (a) { return a.username.toLowerCase() === uname; })) { n++; uname = base + n; }
-      var key = "gerant_" + slugify(displayName) + "_" + (data.seq = (data.seq || 4900) + 1);
+      var key = "gerant_" + slugify(displayName) + "_" + nextSeq(data);
       var avBg = AV_COLORS[data.accounts.length % AV_COLORS.length];
       var account = { key: key, type: "gerant", username: uname, password: "Reeper", displayName: displayName, firstName: firstName, lastName: lastName, email: email, phone: "", address: "", initials: initialsOf(displayName), avBg: avBg, role: "Gérant", status: "active", primary: false };
       data.accounts.push(account);
