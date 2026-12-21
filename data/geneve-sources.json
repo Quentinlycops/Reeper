@@ -1,0 +1,193 @@
+{
+ "maj": "2026-12-21",
+ "couches": [
+  {
+   "couche": "OBS_EQUIPEMENTS_ESPACES_PUB",
+   "objets": 3271,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/obs-equipements-espaces-pub"
+  },
+  {
+   "couche": "VDG_CORBEILLES_DECHETS",
+   "objets": 3206,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/vdg-corbeilles-dechets"
+  },
+  {
+   "couche": "VDG_CANINETTES",
+   "objets": 704,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/vdg-caninettes"
+  },
+  {
+   "couche": "FFP_CHIENS",
+   "objets": 76,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/ffp-chiens"
+  },
+  {
+   "couche": "VDG_SEV_BANCS",
+   "objets": 2851,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/vdg-sev-bancs"
+  },
+  {
+   "couche": "VDG_WC_PUBLIC",
+   "objets": 80,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/vdg-wc-public"
+  },
+  {
+   "couche": "DEAS_144_DEFIBRILLATEURS",
+   "objets": 587,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/deas-144-defibrillateurs"
+  },
+  {
+   "couche": "ECO_PLAGES",
+   "objets": 35,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/eco-plages"
+  },
+  {
+   "couche": "FFP_PLACES_PIQUE_NIQUE",
+   "objets": 9,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/ffp-places-pique-nique"
+  },
+  {
+   "couche": "FFP_PANNEAUX",
+   "objets": 1472,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/ffp-panneaux"
+  },
+  {
+   "couche": "GOL_DECHETTERIE",
+   "objets": 1011,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/gol-dechetterie"
+  },
+  {
+   "couche": "CAD_OBJETDIVERS_POLY",
+   "objets": 1578,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/cad-objetdivers-poly"
+  },
+  {
+   "couche": "DCS_OEUVRES_ART_ESPACE_PUBLIC",
+   "objets": 168,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/dcs-oeuvres-art-espace-public"
+  },
+  {
+   "couche": "OTC_SL_EQUIPEMENT_CARREFOUR",
+   "objets": 1159,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-sl-equipement-carrefour"
+  },
+  {
+   "couche": "OTC_PARKING",
+   "objets": 515,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-parking"
+  },
+  {
+   "couche": "OTC_STATION_TAXI",
+   "objets": 77,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-station-taxi"
+  },
+  {
+   "couche": "OTC_PLACE_HANDICAPE",
+   "objets": 600,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-place-handicape"
+  },
+  {
+   "couche": "OTC_STATIONNEMENT_V_PUBLIQUE",
+   "objets": 4452,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-stationnement-v-publique"
+  },
+  {
+   "couche": "GMO_DEBARCADERE",
+   "objets": 49,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/gmo-debarcadere"
+  },
+  {
+   "couche": "POL_POSTE_POLICE",
+   "objets": 17,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/pol-poste-police"
+  },
+  {
+   "couche": "VDG_POSTE_POLICE_MUNI",
+   "objets": 9,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/vdg-poste-police-muni"
+  },
+  {
+   "couche": "GEO_POSTE_PT",
+   "objets": 70,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/geo-poste-pt"
+  },
+  {
+   "couche": "DAS_HOPITAUX_CLINIQUES",
+   "objets": 40,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/das-hopitaux-cliniques"
+  },
+  {
+   "couche": "DIP_INFRASTRUCTURE_CULTURELLE",
+   "objets": 308,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/dip-infrastructure-culturelle"
+  },
+  {
+   "couche": "TPG_ARRETS",
+   "objets": 1964,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/tpg-arrets"
+  },
+  {
+   "couche": "RAE_GRILLE_SAC",
+   "objets": 42233,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/rae-grille-sac"
+  },
+  {
+   "couche": "RAE_REGARD_CHAMBRE",
+   "objets": 74345,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/rae-regard-chambre"
+  },
+  {
+   "couche": "OTC_SV_SUPPORT",
+   "objets": 33217,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-sv-support"
+  },
+  {
+   "couche": "SIPV_ICA_ARBRE_ISOLE",
+   "objets": 84576,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/sipv-ica-arbre-isole"
+  },
+  {
+   "couche": "FFP_ARBRES_REMARQUABLES",
+   "objets": null,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/ffp-arbres-remarquables",
+   "note": "compté avec ARBRE"
+  },
+  {
+   "couche": "OTC_SV_SIGNAL",
+   "objets": null,
+   "acces": "A - Accès libre",
+   "fiche": "https://sitg.ge.ch/jeudonnees/otc-sv-signal",
+   "note": "panneaux rattachés aux supports"
+  }
+ ]
+}

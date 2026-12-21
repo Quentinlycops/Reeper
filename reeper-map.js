@@ -11,7 +11,9 @@
     plan: { nom: "Plan", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg", natif: 18 }
   };
   // Objets publics : chargés une seule fois pour toute la page, à partir du zoom ZOOM_OBJETS.
-  var FICHIERS_OBJETS = ["./data/plans-communaux.json", "./data/officiel-vaud.json", "./data/mobilier-vaud.json"];
+  // (Vaud et Genève ; les couches très denses — regards, arbres… — restent sur la carte du canton.)
+  var FICHIERS_OBJETS = ["./data/plans-communaux.json", "./data/officiel-vaud.json", "./data/mobilier-vaud.json",
+    "./data/officiel-geneve.json", "./data/mobilier-geneve.json"];
   var ZOOM_OBJETS = 16;
   var MAX_OBJETS = 1500;
 
@@ -48,7 +50,7 @@
       liste.forEach(function (d) {
         if (!d) return;
         d.items.forEach(function (it) {
-          var id = "VD-" + it[0] + "-" + it[3];
+          var id = (d.canton || "VD") + "-" + it[0] + "-" + it[3];
           if (vus[id]) return;
           vus[id] = 1;
           var cle = Math.floor(it[1] * 100) + ":" + Math.floor(it[2] * 100);
@@ -61,7 +63,9 @@
   }
 
   function chargerCommunes() {
-    if (!window.__reeperCommunes) window.__reeperCommunes = fetch("./data/communes-vaud.json").then(function (r) { return r.json(); }).catch(function () { return []; });
+    if (!window.__reeperCommunes) window.__reeperCommunes = Promise.all(["./data/communes-vaud.json", "./data/communes-geneve.json"].map(function (u) {
+      return fetch(u).then(function (r) { return r.json(); }).catch(function () { return []; });
+    })).then(function (l) { return l[0].concat(l[1]); });
     return window.__reeperCommunes;
   }
 
@@ -92,7 +96,7 @@
         '<link rel="stylesheet" href="' + LEAFLET_CSS + '">' +
         '<div class="wrap"><div class="map" style="width:100%;height:100%"></div></div>' +
         '<div class="fonds"></div><span class="aide" hidden></span>' +
-        '<span class="attr">© swisstopo · OFT · contributeurs OpenStreetMap · communes et géoportails vaudois</span>';
+        '<span class="attr">© swisstopo · OFT · contributeurs OpenStreetMap · communes et géoportails vaudois · Données SITG</span>';
       this._container = root.querySelector(".map");
       this._fonds = root.querySelector(".fonds");
       this._aide = root.querySelector(".aide");

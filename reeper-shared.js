@@ -1228,6 +1228,16 @@
     });
   }
 
+  // --- Communes de référence (Vaud et Genève) : centre et NPA, pour créer une commune au bon endroit ---
+  var COMMUNES_REF = {};
+  if (typeof fetch === "function" && typeof window !== "undefined") {
+    ["./data/communes-vaud.json", "./data/communes-geneve.json"].forEach(function (u) {
+      fetch(u).then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+        (l || []).forEach(function (c) { COMMUNES_REF[normStreet(c[0])] = { name: c[0], lat: c[1], lon: c[2], zip: c[3] || [] }; });
+      }).catch(function () {});
+    });
+  }
+
   // --- Rues d'une commune (liste fixe reeper-streets.js : rues seulement, sans numéros) ---------
   var _diacritics = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g");
   function normStreet(s) {
@@ -1273,7 +1283,56 @@
     return first.concat(rest);
   }
 
+  // Canton de Genève : adresse officielle la plus proche (mensuration officielle, données SITG),
+  // plus précise que le service collaboratif. Le fichier n'est téléchargé que si un point tombe à Genève.
+  function dansGeneve(lat, lon) { return lat > 46.12 && lat < 46.38 && lon > 5.95 && lon < 6.32; }
+  var _adressesGE = null;
+  function adressesGeneve() {
+    if (!_adressesGE) {
+      _adressesGE = fetch("./data/adresses-geneve.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          var grille = {};
+          d.rues.forEach(function (rue) {
+            rue[3].forEach(function (a) {
+              var cle = Math.floor(a[1] * 500) + ":" + Math.floor(a[2] * 500);
+              (grille[cle] = grille[cle] || []).push({ rue: rue[0], commune: d.communes[rue[1]] || "", npa: rue[2], no: a[0], lat: a[1], lon: a[2] });
+            });
+          });
+          return grille;
+        }).catch(function () { _adressesGE = null; return null; });
+    }
+    return _adressesGE;
+  }
+  function adresseOfficielleGeneve(lat, lon) {
+    return adressesGeneve().then(function (grille) {
+      if (!grille) return null;
+      var gy = Math.floor(lat * 500), gx = Math.floor(lon * 500), best = null, bestD = Infinity;
+      var kx = Math.cos(lat * Math.PI / 180);
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+        (grille[(gy + dy) + ":" + (gx + dx)] || []).forEach(function (a) {
+          var d = Math.pow(a.lat - lat, 2) + Math.pow((a.lon - lon) * kx, 2);
+          if (d < bestD) { bestD = d; best = a; }
+        });
+      }
+      // au-delà d'environ 80 m, l'adresse la plus proche ne décrit plus l'endroit : on laisse le service général répondre
+      if (!best || Math.sqrt(bestD) * 111320 > 80) return null;
+      var line = [best.rue, best.no].filter(Boolean).join(" ");
+      return {
+        address: line + ", " + [best.npa, best.commune].filter(Boolean).join(" "),
+        commune: communeFromText(best.commune) || communeFromText(best.npa) || null,
+        town: best.commune, street: best.rue, houseNumber: best.no, official: true
+      };
+    });
+  }
+
   function reverseGeocode(lat, lon) {
+    if (dansGeneve(lat, lon)) {
+      return adresseOfficielleGeneve(lat, lon).then(function (res) { return res || reverseGeocodeOsm(lat, lon); });
+    }
+    return reverseGeocodeOsm(lat, lon);
+  }
+
+  function reverseGeocodeOsm(lat, lon) {
     var url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&zoom=18&addressdetails=1";
     return fetch(url, { headers: { "Accept": "application/json" } }).then(function (r) {
       if (!r.ok) throw new Error("geocode HTTP " + r.status);
@@ -2329,6 +2388,9 @@
         code = baseCode + n + "-" + year;
         n++;
       }
+      // Commune vaudoise ou genevoise connue : on reprend son centre (et ses NPA pour Genève) plutôt que celui d'une autre commune.
+      var ref = COMMUNES_REF[normStreet(name)];
+      if (ref && !opts.center) { opts.center = { lat: ref.lat, lon: ref.lon }; if (!opts.zip && ref.zip.length) opts.zip = ref.zip; }
       var center = opts.center || (data.communesMeta[0] ? data.communesMeta[0].center : { lat: 46.5197, lon: 6.6323 });
       var maxOrder = data.communesMeta.reduce(function (mx, x) { return Math.max(mx, x.order || 0); }, 0);
       var meta = { name: name, code: code, center: center, zip: opts.zip || [], order: maxOrder + 1 };

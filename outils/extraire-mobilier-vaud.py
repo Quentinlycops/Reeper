@@ -2,6 +2,7 @@
 """
 Extrait d'OpenStreetMap le mobilier urbain du canton de Vaud et l'écrit dans
 data/mobilier-vaud.json, le fichier lu par carte-vaud.html.
+Avec l'argument GE : même chose pour le canton de Genève → data/mobilier-geneve.json.
 
 Lancé par l'action GitHub « Données de la carte vaudoise » (chaque lundi, ou à la
 main depuis l'onglet Actions). Aucune clé n'est nécessaire : l'API Overpass est publique.
@@ -64,10 +65,15 @@ def interroger(requete):
     raise RuntimeError(f"Overpass injoignable : {derniere}")
 
 
+CANTONS = {"VD": ("CH-VD", "data/mobilier-vaud.json"), "GE": ("CH-GE", "data/mobilier-geneve.json")}
+
+
 def principal():
+    canton = (sys.argv[1] if len(sys.argv) > 1 else "VD").upper()
+    iso, fichier = CANTONS[canton]
     items, comptes = [], {}
     for code, (libelle, filtre) in TYPES.items():
-        q = f'[out:json][timeout:240];area["ISO3166-2"="CH-VD"]->.v;({filtre});out center tags qt;'
+        q = f'[out:json][timeout:240];area["ISO3166-2"="{iso}"]->.v;({filtre});out center tags qt;'
         print(f"{libelle}…", file=sys.stderr)
         res = interroger(q)
         n = 0
@@ -91,13 +97,14 @@ def principal():
 
     sortie = {
         "maj": date.today().isoformat(),
+        "canton": canton,
         "libelle": "OpenStreetMap",
         "source": "© contributeurs OpenStreetMap (ODbL)",
         "types": {c: v[0] for c, v in TYPES.items()},
         "comptes": comptes,
         "items": items,
     }
-    with open("data/mobilier-vaud.json", "w", encoding="utf-8") as f:
+    with open(fichier, "w", encoding="utf-8") as f:
         json.dump(sortie, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Total : {len(items)} éléments", file=sys.stderr)
 

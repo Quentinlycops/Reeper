@@ -1,13 +1,14 @@
 name: Données de la carte vaudoise
 
-# Met à jour data/mobilier-vaud.json (mobilier urbain du canton de Vaud, OpenStreetMap).
+# Met à jour data/mobilier-vaud.json (mobilier urbain du canton de Vaud, OpenStreetMap)
+# et les données des géoportails vaudois. Genève : voir donnees-carte-geneve.yml.
 on:
   workflow_dispatch:
   schedule:
     - cron: "30 3 * * 1"   # chaque lundi, 4h30 heure suisse
   push:
     branches: ["claude/**"]
-    paths: ["outils/**"]
+    paths: ["outils/extraire-mobilier-vaud.py", "outils/extraire-donnees-officielles.py", "outils/nommer-places-jeux.py"]
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   extraire:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
