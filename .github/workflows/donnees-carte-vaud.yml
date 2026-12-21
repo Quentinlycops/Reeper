@@ -1,6 +1,7 @@
 name: Données de la carte vaudoise
 
-# Met à jour data/mobilier-vaud.json (mobilier urbain du canton de Vaud, OpenStreetMap).
+# Met à jour les données de la carte : canton de Vaud (OpenStreetMap, géoportails communaux)
+# et canton de Genève (SITG, OpenStreetMap, rues et adresses officielles).
 on:
   workflow_dispatch:
   schedule:
@@ -36,12 +37,21 @@ jobs:
         # En cas d'échec, on garde les noms de la semaine précédente.
         continue-on-error: true
         run: python outils/nommer-places-jeux.py
+      - name: Extraire le mobilier urbain genevois (OpenStreetMap)
+        continue-on-error: true
+        run: python outils/extraire-mobilier-vaud.py GE
+      - name: Extraire les données publiques genevoises (SITG, rues, adresses, communes)
+        # En cas de panne du SITG, on garde les données de la semaine précédente.
+        continue-on-error: true
+        run: python outils/extraire-geneve.py
       - name: Enregistrer si quelque chose a changé
         run: |
           git config user.name "reeper-donnees"
           git config user.email "actions@users.noreply.github.com"
           git add data/mobilier-vaud.json data/officiel-vaud.json data/officiel-vaud-reseaux.json data/officiel-sources.json
           git add data/noms-places-jeux.json 2>/dev/null || true
+          git add data/mobilier-geneve.json data/officiel-geneve.json data/geneve-*.json data/communes-geneve.json \
+                  data/canton-geneve.geojson data/adresses-geneve.json reeper-streets-geneve.js 2>/dev/null || true
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
-          git commit -m "Carte vaudoise : mise à jour du mobilier urbain (OpenStreetMap)"
+          git commit -m "Carte Vaud et Genève : mise à jour des données publiques"
           git push

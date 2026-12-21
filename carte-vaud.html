@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Reeper · Vaud en 2D</title>
+<title>Reeper · Vaud et Genève en 2D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -113,10 +113,10 @@
 </style>
 </head>
 <body>
-<div id="carte" aria-label="Carte du canton de Vaud"></div>
+<div id="carte" aria-label="Carte des cantons de Vaud et de Genève"></div>
 
 <header class="bandeau">
-  <a class="logo verre" href="./Reeper Web.dc.html"><b>Reeper<i>.</i></b><span>Vaud 2D</span></a>
+  <a class="logo verre" href="./Reeper Web.dc.html"><b>Reeper<i>.</i></b><span>Vaud · Genève 2D</span></a>
   <div class="recherche">
     <input class="verre" id="recherche" type="search" placeholder="Rechercher une adresse, une commune…" autocomplete="off">
     <div class="resultats verre" id="resultats"></div>
@@ -146,14 +146,15 @@
 
   var GROUPES = [
     ["Éclairage et réseaux", ["ECL", "AVAL", "REG", "HYD"]],
-    ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "FEU", "BOITE", "HORO", "ARRET", "ABRI", "VELO"]],
+    ["Mobilier urbain", ["BANC", "POUB", "CHIEN", "PANN", "INFO", "FEU", "SIGN", "BOITE", "HORO", "ARRET", "ABRI", "VELO"]],
     ["Loisirs et services", ["JEUX", "SPORT", "FONT", "EAU", "WC", "TRI", "DEFI", "RECH"]],
-    ["Bâtiments et services publics", ["BATP", "ECOLE", "ENF", "CULT", "SANTE", "TRANSP"]],
+    ["Bâtiments et services publics", ["BATP", "ECOLE", "ENF", "CULT", "SANTE", "TRANSP", "CIMET"]],
+    ["Espaces publics", ["PARC", "PLACE", "PONT", "MONU"]],
     ["Lac et baignade", ["PLAGE", "DOUCHE", "BOUEE", "SECOURS", "MISE"]],
     ["Nature", ["ARBRE"]]
   ];
   // Couches très denses : masquées au départ (on les allume à la demande)
-  var MASQUES = { REG: true, HYD: true, ARBRE: true, VELO: true, PANN: true };
+  var MASQUES = { REG: true, HYD: true, ARBRE: true, VELO: true, PANN: true, SIGN: true, INFO: true, PLACE: true };
 
   var FONDS = {
     sat: { nom: "Satellite", url: "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg", natif: 20, classe: "fond-sombre" },
@@ -176,7 +177,9 @@
   toast.className = "toast verre"; document.body.appendChild(toast);
   function annoncer(t) { toast.textContent = t; toast.classList.add("visible"); clearTimeout(annoncer._t); annoncer._t = setTimeout(function () { toast.classList.remove("visible"); }, 4000); }
   var moi = null, moiPrecision = null, boutonLoc = null;
-  function dansVaud(lat, lon) { return lat > 46.17 && lat < 47.0 && lon > 6.05 && lon < 7.26; }
+  function dansZone(lat, lon) {
+    return (lat > 46.17 && lat < 47.0 && lon > 6.05 && lon < 7.26) || (lat > 46.12 && lat < 46.38 && lon > 5.95 && lon < 6.32);
+  }
   function localiser(auto) {
     if (!navigator.geolocation) { if (!auto) annoncer("La localisation n'est pas disponible sur cet appareil."); return; }
     boutonLoc.classList.add("attente");
@@ -187,7 +190,7 @@
         moi = L.marker([lat, lon], { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: "", html: '<div class="moi"></div>', iconSize: [0, 0] }) }).addTo(carte);
         moiPrecision = L.circle([lat, lon], { radius: prec, interactive: false, color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), weight: 1, opacity: .5, fillOpacity: .08 }).addTo(carte);
       } else { moi.setLatLng([lat, lon]); moiPrecision.setLatLng([lat, lon]).setRadius(prec); }
-      if (!dansVaud(lat, lon)) { if (!auto) annoncer("Vous êtes en dehors du canton de Vaud."); return; }
+      if (!dansZone(lat, lon)) { if (!auto) annoncer("Vous êtes en dehors des cantons de Vaud et de Genève."); return; }
       boutonLoc.classList.add("actif");
       carte.flyTo([lat, lon], 18, { duration: auto ? 1.2 : 0.8 });
     }, function (err) {
@@ -210,7 +213,7 @@
   carte.on("dragstart", function () { if (boutonLoc) boutonLoc.classList.remove("actif"); });
   if (!location.hash) localiser(true);
   carte.attributionControl.setPrefix(false);
-  carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Arrêts © OFT · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a> · Objets © communes et géoportails régionaux (<a href="#" class="voir-sources">sources et droits</a>)');
+  carte.attributionControl.addAttribution('Fonds © <a href="https://www.swisstopo.admin.ch" target="_blank" rel="noopener">swisstopo</a> · Arrêts © OFT · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a> · Objets © communes, géoportails régionaux et SITG (<a href="#" class="voir-sources">sources et droits</a>)');
   document.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest(".voir-sources")) return;
     e.preventDefault();
@@ -254,18 +257,25 @@
     interrupteur(document.getElementById("options"), s.nom, s.actif, null, null, function (on) { if (on) carte.addLayer(couche); else carte.removeLayer(couche); });
   });
 
-  // Contour du canton et voile sur l'extérieur
-  fetch("./data/canton-vaud.geojson").then(function (r) { return r.json(); }).then(function (f) {
-    var monde = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
-    var trous = f.geometry.coordinates.map(function (poly) { return poly[0].map(function (p) { return [p[1], p[0]]; }); });
+  // Contours des cantons couverts (Vaud, Genève) et voile sur l'extérieur
+  Promise.all(["./data/canton-vaud.geojson", "./data/canton-geneve.geojson"].map(function (u) {
+    return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; });
+  })).then(function (liste) {
+    var monde = [[-89, -179], [-89, 179], [89, 179], [89, -179]], trous = [];
+    liste.forEach(function (f) {
+      if (!f) return;
+      f.geometry.coordinates.forEach(function (poly) { trous.push(poly[0].map(function (p) { return [p[1], p[0]]; })); });
+      L.geoJSON(f, { style: { color: v("--map-glass-text"), weight: 1.5, opacity: .8, fill: false }, interactive: false }).addTo(carte);
+    });
     L.polygon([monde].concat(trous), { stroke: false, fillColor: v("--map-night"), fillOpacity: .55, interactive: false }).addTo(carte);
-    L.geoJSON(f, { style: { color: v("--map-glass-text"), weight: 1.5, opacity: .8, fill: false }, interactive: false }).addTo(carte);
   });
 
   // Noms des communes, en transparence, pour se repérer
   var noms = L.layerGroup();
-  fetch("./data/communes-vaud.json").then(function (r) { return r.json(); }).then(function (liste) {
-    liste.forEach(function (c) {
+  Promise.all(["./data/communes-vaud.json", "./data/communes-geneve.json"].map(function (u) {
+    return fetch(u).then(function (r) { return r.json(); }).catch(function () { return []; });
+  })).then(function (deux) {
+    deux[0].concat(deux[1]).forEach(function (c) {
       L.marker([c[1], c[2]], { interactive: false, keyboard: false, icon: L.divIcon({ className: "", html: '<div class="nom-commune">' + echapper(c[0]) + "</div>", iconSize: [0, 0] }) }).addTo(noms);
     });
     majNoms();
@@ -278,7 +288,8 @@
   carte.on("zoomend", majNoms);
 
   function echapper(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function identifiant(it) { return "VD-" + it[0] + "-" + it[3]; }
+  // Identifiant affiché : canton (VD ou GE, ajouté au chargement en it[5]) - type - source et numéro
+  function identifiant(it) { return (it[5] || "VD") + "-" + it[0] + "-" + it[3]; }
   function lienSignaler(it, libelle) {
     var objet = libelle + " " + identifiant(it) + (it[4] ? " (" + it[4] + ")" : "");
     return "./Reeper%20Web.dc.html?signaler=1&lat=" + it[1] + "&lon=" + it[2] + "&objet=" + encodeURIComponent(objet);
@@ -324,7 +335,21 @@
   var PORTAILS = { CAR: "Cartolacôte (district de Nyon)", VIL: "Ville de Lausanne", NOR: "Géoportail du Nord vaudois", ROL: "Commune de Rolle, plan d'éclairage 2013", OFT: "Office fédéral des transports",
     COU: "Géoportail communal (Carto Ouest)", CJL: "CartoJuraLéman (région de Morges)", RIV: "Cartoriviera (Riviera)", BRO: "Cartobroye (Broye)", VDJ: "Géoportail communal (geocommunes)",
     GC: "Géoportail communal (geocommunes)", GN: "Géoportail communal (geocommunes)", LUT: "Géoportail de Lutry", PAY: "Géoportail de Payerne", SSE: "Géoportail des SITSE", SIG: "SIGIP" };
-  function nomSource(it, src) { return (!src.osm && (PORTAILS[it[3].slice(0, 3)] || PORTAILS[it[3].slice(0, 2)])) || src.nom; }
+  // Genève : couche SITG d'origine, selon le préfixe de l'identifiant
+  var COUCHES_GE = { OBS: "Équipements et espaces publics (SITG)", VDC: "Ville de Genève, corbeilles (SITG)", VCA: "Ville de Genève, caninettes (SITG)",
+    FCH: "Zones pour chiens, Office cantonal de l'agriculture et de la nature (SITG)", VBA: "Ville de Genève, bancs des parcs (SITG)", VWC: "Ville de Genève, WC publics (SITG)",
+    DEF: "Défibrillateurs, Fondation Genève Cœur / 144 (SITG)", PLA: "Plages, qualité des eaux de baignade (SITG)", PIQ: "Places de pique-nique (SITG)",
+    PAN: "Panneaux nature et forêt (SITG)", ECO: "Écopoints (SITG)", MO: "Mensuration officielle, objets divers (SITG)", ART: "Œuvres d'art dans l'espace public (SITG)",
+    CAR: "Carrefours à feux, Office cantonal des transports (SITG)", PRK: "Parkings, Office cantonal des transports (SITG)", TAX: "Stations de taxis (SITG)",
+    PMR: "Places pour personnes handicapées (SITG)", STV: "Stationnement vélos et deux-roues (SITG)", DEB: "Débarcadères (SITG)", POL: "Postes de police (SITG)",
+    PMU: "Police municipale de la Ville de Genève (SITG)", PTT: "Offices de poste (SITG)", HOP: "Hôpitaux et cliniques (SITG)", CUL: "Infrastructures culturelles (SITG)",
+    TPG: "Arrêts des Transports publics genevois (SITG)", RAE: "Réseau d'assainissement des eaux (SITG)", SV: "Signalisation verticale, Office cantonal des transports (SITG)",
+    REM: "Arbres remarquables (SITG)", ICA: "Inventaire cantonal des arbres (SITG)" };
+  function nomSource(it, src) {
+    if (src.osm) return src.nom;
+    if (it[5] === "GE") return COUCHES_GE[it[3].slice(0, 3)] || COUCHES_GE[it[3].slice(0, 2)] || src.nom;
+    return PORTAILS[it[3].slice(0, 3)] || PORTAILS[it[3].slice(0, 2)] || src.nom;
+  }
 
   function ouvrir(m, it, libelle, src) {
     var html = '<div class="fiche"><div class="type"><span class="point" style="background:' + couleur(it[0]) + '"></span>' + echapper(libelle) + "</div>" +
@@ -357,48 +382,72 @@
   var SOURCES = [
     { fichier: "./data/officiel-vaud.json", nom: "Géoportail communal", officiel: true },
     { fichier: "./data/plans-communaux.json", nom: "Plan officiel de la commune", officiel: true },
-    { fichier: "./data/mobilier-vaud.json", nom: "OpenStreetMap", osm: true }
+    { fichier: "./data/mobilier-vaud.json", nom: "OpenStreetMap", osm: true },
+    { fichier: "./data/officiel-geneve.json", nom: "SITG (Genève)", officiel: true },
+    { fichier: "./data/mobilier-geneve.json", nom: "OpenStreetMap (Genève)", osm: true }
   ];
 
   Promise.all(SOURCES.map(function (s) {
     return fetch(s.fichier).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   })).then(function (res) {
-    var types = {}, parType = {}, parId = {}, actifs = {}, differes = {}, chargement = null;
+    var types = {}, parType = {}, parId = {}, actifs = {}, differes = {}, chargements = {};
     var detailSources = [];
+    // Renvoie les nouveaux points par type (pour les couches chargées après coup)
     function ajouter(d, src) {
+      var nouveaux = {};
       d.items.forEach(function (it) {
+        if (d.canton && d.canton !== "VD") it[5] = d.canton;
         var id = identifiant(it);
         if (parId[id]) return;
         var lib = d.types[it[0]] || it[0];
         var m = L.circleMarker([it[1], it[2]], { radius: src.officiel ? 5.5 : 5, color: couleur(it[0]), opacity: .35, weight: 5, fillColor: couleur(it[0]), fillOpacity: .95 });
         m.on("click", function () { ouvrir(m, it, lib, src); });
         (parType[it[0]] = parType[it[0]] || []).push(m);
+        (nouveaux[it[0]] = nouveaux[it[0]] || []).push(m);
         parId[id] = { m: m, it: it, lib: lib, src: src };
       });
+      return nouveaux;
     }
     res.forEach(function (d, i) {
       if (!d) return;
       var src = SOURCES[i];
-      if (d.libelle) src.nom = d.libelle;
+      if (d.libelle) src.nom = d.libelle + (src.osm && d.canton === "GE" ? " (Genève)" : "");
       Object.keys(d.types).forEach(function (k) { types[k] = types[k] || d.types[k]; });
       var nbTotal = d.items.length;
-      Object.keys(d.differes || {}).forEach(function (c) { differes[c] = { nb: d.differes[c], fichier: d.fichier_differe, src: src }; nbTotal += d.differes[c]; });
+      // Couches lourdes : un fichier commun (Vaud) ou un fichier par type (Genève) ; un type peut en avoir plusieurs
+      Object.keys(d.differes || {}).forEach(function (c) {
+        var f = (d.fichiers_differes || {})[c] || d.fichier_differe;
+        (differes[c] = differes[c] || []).push({ nb: d.differes[c], fichier: f, src: src });
+        nbTotal += d.differes[c];
+      });
       detailSources.push("<li><strong>" + echapper(src.nom) + "</strong> : " + nbTotal.toLocaleString("fr-CH") + " objets</li>");
       ajouter(d, src);
     });
-    // Couches lourdes (regards, hydrants, arbres) : téléchargées au premier affichage
+    // Couches lourdes (regards, hydrants, arbres, avaloirs genevois…) : téléchargées au premier affichage.
+    // Les points déjà présents restent visibles pendant le téléchargement ; les nouveaux s'ajoutent ensuite.
+    function nbDifferes(code) { return (differes[code] || []).reduce(function (n, x) { return n + x.nb; }, 0); }
     function chargerDifferes(code) {
-      var info = differes[code];
-      if (!info) return Promise.resolve();
-      if (!chargement) chargement = fetch(info.fichier).then(function (r) { return r.json(); }).then(function (d) {
-        ajouter(d, info.src);
-        Object.keys(differes).forEach(function (c) { if (differes[c].fichier === info.fichier) delete differes[c]; });
-      });
-      return chargement;
+      var liste = differes[code];
+      if (!liste) return Promise.resolve();
+      return Promise.all(liste.map(function (info) {
+        if (!chargements[info.fichier]) chargements[info.fichier] = fetch(info.fichier).then(function (r) { return r.json(); }).then(function (d) {
+          var nouveaux = ajouter(d, info.src);
+          Object.keys(differes).forEach(function (c) {
+            differes[c] = differes[c].filter(function (x) { return x.fichier !== info.fichier; });
+            if (!differes[c].length) delete differes[c];
+          });
+          Object.keys(nouveaux).forEach(function (c) { if (actifs[c]) tous.addLayers(nouveaux[c]); });
+          majTotal();
+        }).catch(function () {});
+        return chargements[info.fichier];
+      }));
     }
 
     function afficher(code, on) {
-      if (on && differes[code]) { document.getElementById("total").textContent = "…"; chargerDifferes(code).then(function () { afficher(code, true); }); return; }
+      if (on && differes[code]) {
+        chargerDifferes(code);
+        if (!parType[code]) { document.getElementById("total").textContent = "…"; actifs[code] = true; parType[code] = []; return; }
+      }
       if (!!actifs[code] === on || !parType[code]) return;
       actifs[code] = on;
       if (on) tous.addLayers(parType[code]); else tous.removeLayers(parType[code]);
@@ -415,7 +464,7 @@
       div.innerHTML = "<h3>" + g[0] + "</h3>";
       g[1].forEach(function (code) {
         if (!types[code]) return;
-        var nb = (parType[code] || []).length + (differes[code] ? differes[code].nb : 0), on = nb > 0 && !MASQUES[code];
+        var nb = (parType[code] || []).length + nbDifferes(code), on = nb > 0 && !MASQUES[code];
         places[code] = interrupteur(div, echapper(types[code]), on, nb, code, function (x) { afficher(code, x); });
         if (on) afficher(code, true);
       });
@@ -435,6 +484,9 @@
       "<li>Région de Morges : © CartoJuraLéman</li>" +
       "<li>Chablais, Pays-d'Enhaut, Nord vaudois, Vallée de Joux, Ouest lausannois : © communes concernées, géodonnées État de Vaud, geocommunes</li>" +
       "<li>Rolle : plan de l'éclairage public © Commune de Rolle ; bâtiments © OFS (RegBL)</li>" +
+      "<li>Canton de Genève : Données SITG (Système d'information du territoire à Genève), extraction hebdomadaire, niveau d'accès A (Open Data) ; " +
+      "Ville de Genève, Office cantonal des transports, Office cantonal de l'eau, Office cantonal de l'agriculture et de la nature, TPG, Fondation Genève Cœur. " +
+      "Traitement par Reeper : positions converties en WGS84, polygones ramenés à leur centre, catégories regroupées.</li>" +
       "</ul>Informations dépourvues de foi publique. Données reprises pour démonstration ; chaque fiche indique sa source.";
 
     document.getElementById("chargement").remove();

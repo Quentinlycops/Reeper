@@ -86,6 +86,13 @@
   --map-enf:#F48FB1;      /* accueil de l'enfance */
   --map-sante:#00897B;    /* santé */
   --map-transp:#5E35B1;   /* gares, parkings */
+  --map-parc:#7CB342;     /* parcs, espaces verts */
+  --map-place:#8D99AE;    /* places, espaces piétons */
+  --map-cimet:#90A4AE;    /* cimetières */
+  --map-monu:#BC8A5F;     /* monuments, œuvres d'art */
+  --map-pont:#A1887F;     /* ponts, passerelles */
+  --map-sign:#EF6C00;     /* signalisation routière */
+  --map-info:#9575CD;     /* panneaux d'information (nature, forêt) */
   /* Carte en vue satellite : panneaux sombres translucides */
   --map-glass:rgba(12,18,28,.78);
   --map-glass-2:rgba(255,255,255,.06);

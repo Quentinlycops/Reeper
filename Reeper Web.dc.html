@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./reeper-theme.css">
 <script src="./reeper-streets.js"></script>
+<script src="./reeper-streets-geneve.js"></script>
 <script src="./reeper-shared.js"></script>
 <script src="./reeper-map.js"></script>
 <script src="./support.js"></script>
@@ -949,7 +950,7 @@ const deco = (r) => {
   };
 };
 
-// Objets de la carte vaudoise : icône et catégorie Reeper choisie d'office.
+// Objets de la carte (Vaud et Genève) : icône et catégorie Reeper choisie d'office.
 const OBJETS = {
   ECL: { icon: "💡", path: ["Éclairage", "Poteau éclairage"] },
   AVAL: { icon: "🌀", path: ["Voirie", "Avaloir"] },
@@ -984,11 +985,18 @@ const OBJETS = {
   DOUCHE: { icon: "🚿", path: ["Lac / rivière", "Douche de plage"] },
   BOUEE: { icon: "🛟", path: ["Lac / rivière", "Bouée de sauvetage"] },
   SECOURS: { icon: "🛟", path: ["Lac / rivière", "Poste de sauvetage"] },
-  MISE: { icon: "⛵", path: ["Lac / rivière", "Mise à l'eau"] }
+  MISE: { icon: "⛵", path: ["Lac / rivière", "Mise à l'eau"] },
+  PARC: { icon: "🌿", path: ["Plantation"] },
+  PLACE: { icon: "🏙️", path: ["Voirie"] },
+  CIMET: { icon: "🕊️", path: ["Plantation"] },
+  MONU: { icon: "🗿", path: ["Monument"] },
+  PONT: { icon: "🌉", path: ["Voirie"] },
+  SIGN: { icon: "⛔", path: ["Signalisation", "Panneaux"] },
+  INFO: { icon: "🪧", path: ["Signalisation", "Panneaux"] }
 };
 // « Éclairage public VD-ECL-ROL181 (Lampadaire n° 181) » → { label, id, type, info }
 const parseObjet = (txt) => {
-  const m = /^(.*?)\s*(VD-([A-Z]+)-\S+)(?:\s*\((.*)\))?\s*$/.exec(txt || "");
+  const m = /^(.*?)\s*((?:VD|GE)-([A-Z]+)-\S+)(?:\s*\((.*)\))?\s*$/.exec(txt || "");
   if (!m) return txt ? { label: txt, id: "", type: "", info: "" } : null;
   return { label: m[1] || "Élément", id: m[2], type: m[3], info: m[4] || "" };
 };
@@ -1091,7 +1099,7 @@ class Component extends DCLogic {
       // La catégorie est proposée d'office tant que la personne n'en a pas choisi une elle-même.
       el.addEventListener("reeper-map:object-picked", (e) => {
         const o = e.detail;
-        const type = o.type || ((/^VD-([A-Z]+)-/.exec(o.id || "") || [])[1]) || "";
+        const type = o.type || ((/^(?:VD|GE)-([A-Z]+)-/.exec(o.id || "") || [])[1]) || "";
         const objet = { label: o.label || "Élément", id: o.id || "", type, info: o.info || "" };
         const keepCat = this.state.leaf && !this.state.catAuto;
         this.setState({ geoLat: o.lat, geoLon: o.lon, geo: true, objet, catError: "", ...(keepCat ? {} : autoCat(type)) });
@@ -1146,7 +1154,7 @@ class Component extends DCLogic {
     const gen = (this._geoGen = (this._geoGen || 0) + 1);
     const knownCommune = !skipCommune && this.state.communeGuess;
     const fullQuery = knownCommune ? query + ", " + knownCommune : query;
-    fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ch&addressdetails=1&viewbox=6.05,46.65,6.95,46.20&q=" + encodeURIComponent(fullQuery))
+    fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ch&addressdetails=1&viewbox=5.95,46.65,6.95,46.12&q=" + encodeURIComponent(fullQuery))
       .then((r) => r.json()).then((list) => {
         if (gen !== this._geoGen) return;
         if (!list || !list[0]) {
