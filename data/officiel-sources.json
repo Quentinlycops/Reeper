@@ -5,7 +5,7 @@
   "serveur": "MapServer",
   "couche": "ass_regards_visite_geo",
   "famille": "REG",
-  "objets": 26036
+  "objets": 26052
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -13,7 +13,7 @@
   "serveur": "MapServer",
   "couche": "ass_chambre_grille_geo",
   "famille": "AVAL",
-  "objets": 13568
+  "objets": 13583
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -101,7 +101,7 @@
   "serveur": "MapServer",
   "couche": "ep_mobilier_panneaux_plan",
   "famille": "PANN",
-  "objets": 0
+  "objets": 6
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -197,7 +197,7 @@
   "serveur": "MapServer",
   "couche": "ev_arbres_communaux_fruitiers",
   "famille": "ARBRE",
-  "objets": 201
+  "objets": 220
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -229,7 +229,7 @@
   "serveur": "MapServer",
   "couche": "mob_recharges_electriques",
   "famille": "RECH",
-  "objets": 157
+  "objets": 70
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -557,7 +557,7 @@
   "serveur": "MapServer",
   "couche": "poi_poi_transport_4_11",
   "famille": "TRANSP",
-  "objets": 229
+  "objets": 238
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -565,7 +565,7 @@
   "serveur": "MapServer",
   "couche": "secu_defibrillateurs",
   "famille": "DEFI",
-  "objets": 1180
+  "objets": 1183
  },
  {
   "portail": "Cartolacôte (district de Nyon)",
@@ -829,7 +829,7 @@
   "serveur": "BDBH_ECA",
   "couche": "borne_hydrante",
   "famille": "HYD",
-  "objets": 24581
+  "objets": 24586
  },
  {
   "portail": "Nord vaudois",
@@ -1093,7 +1093,7 @@
   "serveur": "source for image/jpeg",
   "couche": "cjl_ldi_defibrillateur_public",
   "famille": "DEFI",
-  "objets": 131
+  "objets": 133
  },
  {
   "portail": "CartoJuraLéman (région de Morges)",
@@ -1301,7 +1301,7 @@
   "serveur": "ol-mapserver",
   "couche": "ep_hydrante_sec",
   "famille": "HYD",
-  "objets": 508
+  "objets": 509
  },
  {
   "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
@@ -1573,7 +1573,7 @@
   "serveur": "rs-mapserver",
   "couche": "ep_hydrante",
   "famille": "HYD",
-  "objets": 51
+  "objets": 52
  },
  {
   "portail": "geocommunes (Chablais, Pays-d'Enhaut)",
@@ -1597,7 +1597,7 @@
   "serveur": "rs-mapserver",
   "couche": "eu_grille",
   "famille": "AVAL",
-  "objets": 91
+  "objets": 92
  },
  {
   "portail": "geocommunes (Nord vaudois)",
@@ -2773,7 +2773,7 @@
   "serveur": "vl-mapserver",
   "couche": "eu_fontaine",
   "famille": "FONT",
-  "objets": 0
+  "objets": 34
  },
  {
   "portail": "geocommunes (Nord vaudois)",
@@ -2797,6 +2797,6 @@
   "serveur": null,
   "couche": "ch.bav.haltestellen-oev",
   "famille": "ARRET",
-  "objets": 2909
+  "objets": 2910
  }
 ]
