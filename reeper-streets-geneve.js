@@ -1,4 +1,4 @@
-/* Rues officielles des 45 communes genevoises — source : Répertoire officiel des rues (swisstopo), état du 2026-12-21.
+/* Rues officielles des 45 communes genevoises — source : Répertoire officiel des rues (swisstopo), état du 2026-12-28.
    Généré par outils/extraire-geneve.py. Complète window.REEPER_STREETS (reeper-streets.js). */
 window.REEPER_STREETS = window.REEPER_STREETS || {};
 (function (s) {
